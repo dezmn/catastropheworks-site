@@ -1,51 +1,43 @@
-# site/ — the studio hub
+# site/ — catastropheworks.com
 
-Static HTML + one stylesheet, page style A (paper field, ink type, one coral accent — brand-kit §4.1).
-No framework, no build step, no external requests, no JavaScript.
+**One job:** the studio's home page and the source every other profile copies from. Page style A
+(paper field, ink type, one coral accent — brand-kit §4.1), Titillium Web + Space Mono, both OFL and
+served locally. No framework, no JavaScript, no external requests.
 
-## Preview
+## Edit → build → look
 
 ```sh
-cd ~/Documents/Catastrophe/site && python3 -m http.server 8099
-# then open http://localhost:8099/
+cd ~/Documents/Catastrophe/site
+python3 build.py                                  # pages/*.html -> public/, prints the draft count
+cd public && python3 -m http.server 8099          # then open http://localhost:8099/
 ```
 
-## Deploy (Cloudflare Pages)
-
-The site is plain static files, so Pages serves it as-is:
-
-1. Put this directory in a git repo (or point Pages at the repo path).
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → connect the repo; build command *none*,
-   output directory `/` (the site root).
-3. Point the zone's apex at the Pages project (A/AAAA or the Pages CNAME — never a home port).
-
-`Done when:` `curl -sL https://catastropheworks.com` returns 200 and the hub links are tagged.
+- **Edit `pages/` and `build.py`, never `public/`** — the build wipes and rewrites it.
+- The header (nav: Games / Tools / Other projects) and footer exist only in `build.py`. Each page is a
+  fragment whose first line is `<!-- {"title": …, "desc": …, "nav": "games|tools|projects"} -->`.
+- `class="draft"` marks copy that is not approved. The build prints the count and says
+  `NOT ready to deploy` while any remain.
+- Images are real in-engine frames only (kit §5). They live in `assets/shots/` as WebP at 1600 and 800 px,
+  made from `GodotParkourStarter/docs/itch/shots/` — never upscaled, never painted over.
 
 ## Pages
 
-| file | state |
+| page | what it is |
 |---|---|
-| `index.html` | real — studio name, the approved tagline, the three products, support + AI lines. Two product one-liners are TODOs. |
-| `press.html` | real, minus the file downloads (see TODOs) |
-| `tick-perfect.html` | real copy sourced from `page-copy.md`; licence claim withheld (undecided) |
-| `toon-ink.html` | stub — needs the pack's own copy file |
-| `404.html` | real |
+| `index.html` | landing: 01 studio (tagline, itch bio, facts), 02 six SF Beta stills, 03 thanks, 04 most recent releases (3 slots) |
+| `games.html` | Catastrophe: loglines, SF Beta copy from `docs/itch/sf_beta.md`, controls, known limits, gallery |
+| `tools.html` | Toon Ink, Tick Perfect, Headless Godot CI — copy from each product's own copy file/README |
+| `projects.html` | Other projects — empty state, waiting on the list |
+| `press.html` | usage terms + contact; files not served yet (footer link, not in the nav) |
+| `404.html` | Cloudflare Pages serves it for unknown paths |
 
-## TODO (copy slots — nothing here is invented, so these are marked in the page)
+## Before deploy
 
-- **Catastrophe one-line job** — from the project's own copy file (`docs/itch/sf_beta.md`).
-- **Toon Ink one-line job + short description** — from `docs/itch/shader_pack_page.md`.
-- **GitHub link** — no public repository exists yet (API said 0 public repos on 2026-12-07).
-- **itch profile URL** — assumed `https://catastropheworks.itch.io/`; verify before deploy.
-- **Press downloads** — the kit in `../press/` is not served here yet.
-- **UTM rule (kit §8)** — every outbound link on a *post* is tagged `?utm_source=<platform>_<post>`; the
-  site's own outbound links should carry `?utm_source=site` once they exist.
+1. Clear every `draft` marker (`python3 build.py` must print `0 draft marker(s)`).
+2. Release slots on `index.html`: each itch page is a draft, so the links 404 for visitors. Swap
+   "Coming soon" for the date as each page is published.
+3. Commit `public/`, push the repo, then Cloudflare → Workers & Pages → Create → Pages → connect the repo;
+   build command **none**, output directory **`public`**. Point the apex at the Pages project (never a
+   home port).
 
-## Known gaps
-
-- **Space Mono's licence file is not in the repo** (`fonts/OFL.txt` does not exist). Titillium's OFL was
-  copied alongside its TTF into `assets/fonts/`. Rule from the kit: a font without its licence is a font
-  nobody may ship — fetch and commit Space Mono's OFL before this is deployed.
-- **No visual check yet.** The pages were verified by fetching them locally and reading the served bytes;
-  the browser route in this session was unavailable (`browser_exec` needs a Chromium default), so nobody has
-  looked at the rendered page. Look at it once in a real browser before pointing DNS at it.
+`Done when:` `curl -sL https://catastropheworks.com` returns 200.
