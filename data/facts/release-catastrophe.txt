@@ -1,0 +1,7 @@
+# facts/release-catastrophe.txt — spec table in the landing release list.
+@aria = Catastrophe release facts
+
+Kind    = Game · beta
+Build   = 0.2.1
+Runs on = Windows, Linux
+Engine  = Godot 4.7.1

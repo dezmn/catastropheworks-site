@@ -1,0 +1,9 @@
+# facts/studio.txt — the studio key/value table on the landing page.
+# Format: key = value, one per line, in the order it prints. Wraps to <dl class="kv">.
+@aria = Studio facts
+
+Studio  = Catastrophe Works
+Based   = California's Central Valley
+Engine  = Godot 4.4+
+Making  = [Catastrophe](games.html) · [Toon Ink](tools.html#toon-ink) · [Tick Perfect](tools.html#tick-perfect)
+Contact = [hello@catastropheworks.com](mailto:hello@catastropheworks.com)

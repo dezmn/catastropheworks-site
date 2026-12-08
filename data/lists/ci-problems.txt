@@ -1,0 +1,5 @@
+# lists/ci-problems.txt — "The problems it solves" on tools.html.
+**A cold checkout exports a broken build.** The pipeline runs --import first, every time, and stops if it fails.
+**--export-release can exit 0 when it failed.** The pipeline checks the artifacts instead: the executable and its .pck must exist and be non-empty.
+**Data files silently miss the PCK.** The build loads, runs, and has an empty world — the smoke test catches it.
+**Nobody runs the build before a tester does.** The exported Linux build has to print SMOKE PASS headless before you get a zip.

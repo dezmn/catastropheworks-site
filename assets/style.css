@@ -181,6 +181,45 @@ pre {
 }
 .empty { border: 1px dashed var(--muted); padding: clamp(1.5rem, 4vw, 3rem); max-width: 44rem; }
 
+/* ---- data tables: the controls sheet and any pipe table ------------------------------------ */
+/* Rendered from data/tables/*.txt — a key table (.keys) or one with a header row (.spec). */
+.keys, .spec {
+  width: 100%; max-width: 40rem; border-collapse: collapse; margin: 0 0 1.25rem;
+  font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5;
+}
+.keys tbody tr:first-child th { padding-top: 0; }
+.keys tr.grp th {
+  padding: 1.1rem 0 0.45rem; text-align: left; border-bottom: 1px solid var(--type);
+  font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brick);
+}
+.keys th[scope="row"] {
+  padding: 0.4rem 1.5rem 0.4rem 0; text-align: left; font-weight: 700; white-space: nowrap;
+  vertical-align: top; border-bottom: 1px solid var(--hair);
+}
+.keys td { padding: 0.4rem 0; border-bottom: 1px solid var(--hair); }
+.spec th, .spec td { padding: 0.45rem 0.9rem 0.45rem 0; text-align: left; border-bottom: 1px solid var(--hair); }
+.spec thead th {
+  font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brick);
+  border-bottom-color: var(--type);
+}
+
+/* two-up plates, for a before/after pair */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap);
+        margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* the day-cycle strip: three frames in one row, so it needs its own ratio and the full width */
+figure.strip { grid-column: 1 / -1; }
+figure.strip img { aspect-ratio: 16 / 3; }
+
+/* press logo sheet */
+.logo-grid { list-style: none; margin: 0; padding: 0; display: grid;
+             grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.logo-grid .swatch { display: flex; align-items: center; justify-content: center; min-height: 10rem;
+                     padding: 1.5rem; background: var(--paper); border: 1px solid var(--hair);
+                     text-decoration: none; }
+.logo-grid .swatch img { max-width: 100%; max-height: 5rem; height: auto; width: auto; }
+.logo-grid p { margin: 0.35rem 0 0; max-width: none; }
+
 /* ---- draft markers: visible in the draft, removed before deploy (see site/README.md) ------ */
 .draft { font: 700 0.75rem/1.5 var(--mono); color: var(--brick); }
 .draft::before { content: "DRAFT · "; letter-spacing: 0.12em; }
@@ -211,5 +250,16 @@ pre {
   .gallery figure, .gallery figure.wide { grid-column: auto; }
   .brand img { height: 28px; }
   .kv div { grid-template-columns: 6.5rem 1fr; }
+}
+@media (max-width: 900px) {
+  .logo-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .pair, .logo-grid { grid-template-columns: 1fr; }
+  /* the day-cycle strip would be a 73 px sliver at this width: let it be swiped instead */
+  figure.strip { overflow-x: auto; }
+  figure.strip > a { min-width: 760px; }
+  .keys, .spec { font-size: 0.78rem; }
+  .keys th[scope="row"] { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

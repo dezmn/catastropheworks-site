@@ -1,0 +1,16 @@
+# press-files.txt — logo files the press page serves for download.
+#
+# Columns: id | source | label | dims | note
+#   source  path relative to site/ (copied into assets/press/ at build time)
+#   dims    the real pixel size of the file, printed next to the link
+#
+# These are the approved files from the brand kit (§5). Do not recolour, crop or rebuild them.
+# The vector rows use press/logos/*.svg — the same masters the PNGs were exported from; the
+# working files in logo/ are drafts and are not served.
+
+press-mark-512    | ../press/logos/catastropheworks-mark-512.png               | The mark, paper on ink | 512×512   | Transparent PNG. Minimum size 128 px; clear space = half the C's height.
+press-mark-svg    | ../press/logos/catastropheworks-mark.svg                  | The mark, vector | SVG       | The master. Use this for anything printed or larger than 512 px.
+press-mark-32     | ../press/logos/catastropheworks-mark-32.png               | The mark, favicon size | 32×32     | For favicons and small avatars only.
+press-lockup-1024 | ../press/logos/catastropheworks-lockup-horizontal-1024.png | Lock-up, horizontal | 1024×199 | The mark plus the wordmark, ink on paper.
+press-lockup-512  | ../press/logos/catastropheworks-lockup-horizontal-512.png  | Lock-up, horizontal, small | 512×99 | For footers and credits.
+press-lockup-svg  | ../press/logos/catastropheworks-lockup-horizontal.svg      | Lock-up, vector | SVG       | The master. Scale it; never rebuild it from a typeface.

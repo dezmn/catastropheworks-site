@@ -1,0 +1,30 @@
+# Catastrophe Works — shared one-liners. Pages reference these as {{str:key}}.
+# Format: key = value, one per line. [text](url) links and **bold** render; everything else is literal.
+# Keep one line per value (no wrapping). Edit here, not in the HTML.
+
+studio.tagline = Games and Godot tools. Built by hand, tested in-engine.
+studio.bio = One-person studio in California's Central Valley. I make a comic sci-fi rat-invasion platformer and the Godot tools I needed to build it. Everything is built and tested in-engine; art and audio are hand-made. Dated devlogs and changelogs on every release.
+studio.stills = Every frame on this site is a real in-engine capture. No paint-overs, no mock-ups.
+studio.thanks = Every download, bug report and note to [hello@catastropheworks.com](mailto:hello@catastropheworks.com) is read by the person who built the thing. If something here breaks, say so — that is how it gets fixed.
+
+game.name = Catastrophe
+game.logline = The city hired you. The arms corp built you. Nobody expected the rats to be three stories tall.
+game.twist = Rats are standable terrain; the ground is what kills you. The beta is the movement half of that.
+game.short = Free roam across a baked, landmark-accurate San Francisco around Twin Peaks. Run, wall-run, grind rails and skate across the city with photo mode, a day cycle and weather.
+game.beta = The first public build is free roam only: a movement proof of concept, version 0.2.1. There are no rats, no fights and no levels yet — those menu entries are greyed out as UNDER CONSTRUCTION. A demo and the full release get their own downloads.
+game.controls.note = Movement, camera and photo mode are live in the SF Beta. The weapon rows are bound but their features are greyed in this build, so they are listed last.
+
+toon-ink.name = Toon Ink
+toon-ink.logline = Your 3D Godot game, drawn like a comic book.
+toon-ink.short = A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, and runs the whole city in Catastrophe.
+tick-perfect.name = Tick Perfect
+tick-perfect.logline = Your jump felt wrong after the last patch. The build exported fine. QA missed it for two weeks.
+tick-perfect.short = A determinism harness for Godot 4: audits the scripts, records the last seconds of play with one key, replays the capture headless on every push, and fails the build at the tick where the drift started.
+headless-ci.name = Headless Godot CI & Export
+headless-ci.logline = From a clean checkout to shippable builds on a machine with no display.
+headless-ci.short = Three bash scripts around the Godot binary: import, export every preset, verify the artifacts, smoke-test the build, zip. The same scripts run on a laptop and on GitHub Actions.
+
+meta.index = One-person studio in California's Central Valley making a comic sci-fi rat-invasion platformer and the Godot tools built for it. Games and Godot tools, built by hand and tested in-engine.
+meta.games = Catastrophe — a comic-book rat invasion on a skateable San Francisco. SF Beta 0.2.1: free roam across a baked, landmark-accurate city, in-game photo mode, day cycle and weather.
+meta.tools = Godot 4 tools from Catastrophe Works: Toon Ink (toon shading and ink outlines), Tick Perfect (deterministic replay and CI), Headless Godot CI & Export.
+meta.press = Press kit for Catastrophe Works: logos, stills, usage terms and contact.

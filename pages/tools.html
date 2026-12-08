@@ -1,12 +1,12 @@
-<!-- {"title": "Tools", "desc": "Godot 4 tools from Catastrophe Works: Toon Ink (toon shading and ink outlines), Tick Perfect (deterministic replay and CI), Headless Godot CI & Export.", "nav": "tools"} -->
+<!-- {"title": "Tools", "desc": "{{str:meta.tools}}", "nav": "tools"} -->
 
 <section class="page-head">
   <div class="wrap">
     <span class="tick" aria-hidden="true"></span>
     <p class="label">Tools</p>
     <h1>The Godot tools I needed to build the game.</h1>
-    <p class="lede">Each one came out of <a href="games.html">Catastrophe</a> and runs in it every day. Every claim
-    below names its evidence.</p>
+    <p class="lede">Each one came out of <a href="games.html">Catastrophe</a> and runs in it every day.
+    Every claim below names its evidence.</p>
     <ul class="toc">
       <li><a href="#toon-ink">Toon Ink</a></li>
       <li><a href="#tick-perfect">Tick Perfect</a></li>
@@ -20,41 +20,26 @@
     <div class="section-head"><p class="label">T-01 · Toon Ink · shader pack</p></div>
     <div class="product">
       <div>
-        <h2>Toon Ink</h2>
-        <p class="logline">Your 3D Godot game, drawn like a comic book.</p>
-        <p>Most toon packs show one character on a grey plane. This one runs a whole city, and converts your
-        scene in one click: depth ink on every mesh, screentone hatch, and one global look, on Forward+ and
-        Compatibility.</p>
+        <h2>{{str:toon-ink.name}}</h2>
+        <p class="logline">{{str:toon-ink.logline}}</p>
+        <p>{{str:toon-ink.short}}</p>
         <h3>Three steps</h3>
-        <ul>
-          <li>Enable the plugin. It adds its project-wide look settings itself.</li>
-          <li><code>Project › Tools › Toon Ink: Convert Scene</code>. Every standard material becomes a toon
-          material, keeping its colour, texture, UV scale, vertex colours, emission and alpha cutout.</li>
-          <li>Add one <code>ToonInkOutline</code> node. Every opaque mesh is outlined, in the editor viewport too.</li>
-        </ul>
+        {{list:toon-ink-steps}}
         <h3>What is in it</h3>
-        <ul>
-          <li>Banded toon lighting with hard specular and rim light.</li>
-          <li>Screentone in the shadows — hatch lines or Ben-Day dots, sized in screen pixels.</li>
-          <li>Depth-based ink: silhouettes and creases from the depth buffer, no inverted hulls.</li>
-          <li>Comic sky, a demo project with a live settings panel, and fully commented shader source.</li>
-        </ul>
+        {{list:toon-ink-features}}
       </div>
       <aside>
-        <figure>
-          <img src="assets/shots/toon-ink-demo-800.webp" loading="lazy" width="800" height="500"
-               alt="An isometric city block in toon shading: purple and green buildings, trees and a fountain, every edge inked black.">
-          <figcaption><b>Fig. T1</b> — The pack's demo scene, Kenney's City Builder models, converted in one click.</figcaption>
-        </figure>
-        <dl class="kv">
-          <div><dt>Version</dt><dd>1.0.0 · coming soon</dd></div>
-          <div><dt>Godot</dt><dd>4.4 or newer</dd></div>
-          <div><dt>Tested</dt><dd>4.4.1, 4.5.2, 4.6.3, 4.7.1 — Forward+ and Compatibility</dd></div>
-          <div><dt>Licence</dt><dd>Commercial use; source included</dd></div>
-          <div><dt>Demo</dt><dd>Free, in the browser</dd></div>
-        </dl>
+        {{facts:toon-ink}}
       </aside>
     </div>
+
+    <div class="pair">
+      {{fig:toon-ink-off}}
+      {{fig:toon-ink-on}}
+    </div>
+    <p class="meta" style="margin-top:.75rem">The browser demo, same camera and the same models, with
+    the look toggled off and on. No paint-over: the right-hand frame is what the shader does to stock
+    Godot materials.</p>
   </div>
 </section>
 
@@ -63,31 +48,17 @@
     <div class="section-head"><p class="label">T-02 · Tick Perfect · replay + CI</p></div>
     <div class="product">
       <div>
-        <h2>Tick Perfect</h2>
-        <p class="logline">Your jump felt wrong after the last patch. The build exported fine. QA missed it for
-        two weeks.</p>
-        <p>Tick Perfect turns that into a red build. It finds what makes your Godot game non-deterministic,
-        records the last few seconds of play with one keypress, and replays that capture headless on every
-        push. If the jump changed, the run exits 1 and the trace names the tick where it happened.</p>
+        <h2>{{str:tick-perfect.name}}</h2>
+        <p class="logline">{{str:tick-perfect.logline}}</p>
+        <p>{{str:tick-perfect.short}}</p>
         <h3>What it does</h3>
-        <ul>
-          <li><b>Find the problem.</b> The Determinism Auditor scans every script for 18 patterns that break
-          replays — wall-clock time, unseeded random, <code>Timer</code> for gameplay — with line numbers and the fix.</li>
-          <li><b>Fix it.</b> <code>SimClock</code>, <code>DeterministicTimer</code> and <code>SeededRNG</code>.</li>
-          <li><b>Record anything.</b> F5 saves the last six seconds of input and a snapshot of your player.</li>
-          <li><b>Verify on CI</b> (Pro). Replay headless, measure drift every tick, fail the build past your limit.</li>
-        </ul>
-<pre>exit 0  pass
-exit 1  drift — the trace names the tick
-exit 2  could not run</pre>
+        {{list:tick-perfect-does}}
+        {{pre:ticks}}
       </div>
       <aside>
-        <dl class="kv">
-          <div><dt>Status</dt><dd>In development — no release yet</dd></div>
-          <div><dt>Tiers</dt><dd>Lite · Pro · Co-op</dd></div>
-          <div><dt>Godot</dt><dd>4.4+</dd></div>
-        </dl>
-        <p class="draft">licence (MIT both tiers, or MIT Lite + per-seat Pro) is undecided, so no licence or price line is printed here yet.</p>
+        {{facts:tick-perfect}}
+        <p class="draft">licence (MIT both tiers, or MIT Lite + per-seat Pro) is undecided, so no
+        licence or price line is printed here yet.</p>
       </aside>
     </div>
   </div>
@@ -98,35 +69,15 @@ exit 2  could not run</pre>
     <div class="section-head"><p class="label">T-03 · Headless Godot CI &amp; Export · build pipeline</p></div>
     <div class="product">
       <div>
-        <h2>Headless Godot CI &amp; Export</h2>
-        <p class="logline">From a clean checkout to shippable builds on a machine with no display.</p>
-<pre>import
-  -&gt; export every preset
-  -&gt; verify the artifacts
-  -&gt; smoke-test the build
-  -&gt; zip</pre>
-        <p>No editor, no add-on, no Python, no third-party action. Bash, <code>zip</code> and the Godot binary.
-        The same three scripts run on a laptop and on a GitHub Actions runner.</p>
+        <h2>{{str:headless-ci.name}}</h2>
+        <p class="logline">{{str:headless-ci.logline}}</p>
+        {{pre:ci-pipeline}}
+        <p>{{str:headless-ci.short}}</p>
         <h3>The problems it solves</h3>
-        <ul>
-          <li><b>A cold checkout exports a broken build.</b> The pipeline runs <code>--import</code> first, every
-          time, and stops if it fails.</li>
-          <li><b><code>--export-release</code> can exit 0 when it failed.</b> The pipeline checks the artifacts
-          instead: the executable and its <code>.pck</code> must exist and be non-empty.</li>
-          <li><b>Data files silently miss the PCK.</b> The build loads, runs, and has an empty world — the
-          smoke test catches it.</li>
-          <li><b>Nobody runs the build before a tester does.</b> The exported Linux build has to print
-          <code>SMOKE PASS</code> headless before you get a zip.</li>
-        </ul>
+        {{list:ci-problems}}
       </div>
       <aside>
-        <dl class="kv">
-          <div><dt>Version</dt><dd>0.1 · coming soon</dd></div>
-          <div><dt>Godot</dt><dd>4.2+</dd></div>
-          <div><dt>Runs on</dt><dd>Linux, GitHub Actions</dd></div>
-          <div><dt>Needs</dt><dd>bash, zip, the Godot binary</dd></div>
-          <div><dt>Example</dt><dd>A four-file project that runs the whole pipeline in about a minute</dd></div>
-        </dl>
+        {{facts:headless-ci}}
       </aside>
     </div>
   </div>

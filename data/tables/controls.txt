@@ -1,0 +1,33 @@
+# Catastrophe — controls, as the game reads them out of project.godot (keyboard + mouse)
+# plus the keys the scripts add themselves. Rendered as a table on games.html.
+#
+# Columns: group | input | action
+# Leave the group blank to keep the row under the group above it.
+# Every row here was checked against project.godot and the scripts, not written from memory.
+#   1) source of the key bindings:  [input] in project.godot (move_*, jump, crouch, dive, …)
+#   2) Ctrl-as-crouch:              scripts/Player.gd lines ~1236, ~2345, crater_slam_component.gd
+#   3) Tab = dive dash:             InputMap "dive"  (physical_keycode 4194306)
+#   4) Shift = crouch / slide:      InputMap "crouch" (physical_keycode 4194325)
+#   5) gamepad:                     scripts/input/gamepad_input.gd, autoload "Gamepad", layouts A/B/C
+#   6) F3 debug menu, F12 photo:    scripts/pause_menu.gd, scripts/DebugHandUI.gd
+
+MOVEMENT        | W A S D    | move
+                | Mouse      | look
+                | Space      | jump
+                | Shift      | crouch / slide (Ctrl also crouches)
+                | Tab        | dive dash
+
+CAMERA & PHOTO  | V          | action cam: picture-in-picture view, records
+                | Esc        | pause · photo mode: orbit the camera
+                | F12        | save the photo and a one-line note, while paused
+                | F3         | debug & settings menu: time of day, weather, spawns
+                | F9         | cycle gamepad layout (debug builds only)
+
+WEAPONS: greyed in the SF Beta | Left mouse | left hand
+                | Right mouse | right hand
+                | Wheel      | next / previous hand
+                | R          | reload
+                | F          | rampage
+
+GAMEPAD         | Sticks     | move and look (three layouts, A/B/C — default B)
+                | Buttons    | jump, crouch, dive, hands, aim, reload, pause

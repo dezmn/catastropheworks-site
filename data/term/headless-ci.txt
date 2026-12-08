@@ -1,0 +1,9 @@
+# data/term/headless-ci.txt — the terminal card in the landing release list.
+# One line per line on the card. "~" = dim line, "!" = accent line, plain = as is.
+
+~ # headless-godot-ci 0.1
+import
+  -> export every preset
+  -> verify the artifacts
+  -> smoke-test the build
+!  -> zip

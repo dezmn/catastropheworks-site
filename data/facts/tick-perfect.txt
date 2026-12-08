@@ -1,0 +1,6 @@
+# facts/tick-perfect.txt — the Tick Perfect spec block on tools.html.
+@aria = Tick Perfect facts
+
+Status = In development · no release yet
+Tiers  = Lite · Pro · Co-op
+Godot  = 4.4 or newer

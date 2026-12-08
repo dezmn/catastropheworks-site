@@ -1,0 +1,10 @@
+# facts/game.txt — the Catastrophe spec block on games.html.
+@aria = Catastrophe facts
+
+Status  = SF Beta · coming soon
+Build   = 0.2.1
+Runs on = Windows, Linux
+Engine  = Godot 4.7.1
+Input   = Keyboard and mouse, or a gamepad (three layouts)
+Art     = Toon bands + ink outlines, [Toon Ink](tools.html#toon-ink)
+Size    = ~2 GB on disk, 6 GB RAM recommended

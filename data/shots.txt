@@ -1,0 +1,48 @@
+# Catastrophe Works — image manifest. THE list of which captures the site uses.
+#
+# Edit this file, not the HTML, then run:
+#     python3 tools/export_shots.py && python3 build.py
+#
+# Columns (pipe-separated, one row per capture):
+#   id      slug — becomes assets/shots/<id>-800.webp and <id>-1600.webp
+#   status  use  = exported and shown on the site
+#           hold = kept in this file, NOT exported, NOT shown (say why in note)
+#   sets    which galleries include it, comma separated (index, game, tools, press)
+#   source  path to the master PNG, relative to site/ — or composite:<cycle>:<frames>
+#   fit     centre crop before export: 16:9, 63:50, native
+#   dims    size of the largest export, WxH (the -800 file is derived from it)
+#   cls     extra class on the <figure>: strip | pair | (blank)
+#   alt     alt text, one sentence, describes what is IN the frame
+#   caption the figcaption line after "Fig. N —"
+#   note    why it is held back, or where it came from
+#
+# @root <name> = <path>   lets source say game:/works: instead of ../../..
+
+@root game  = ../../GodotProjects/GodotParkourStarter/docs/itch/shots
+@root photos = ../../../../.local/share/Catastrophe/photos
+
+# id               | status | sets              | source                                                  | fit    | dims      | cls  | alt | caption | note
+sf-golden-hour     | use    | index-lead,game-lead,press | game:sf_beta/1_golden_hour_street_1920x1080.png         | 16:9   | 1600x900  |      | A San Francisco street at golden hour seen from a rooftop: the sun low over the skyline, flat orange clouds with inked edges, the road running straight to the horizon. | Golden-hour street. | photo mode, 1920x1080
+sf-sunset-bay      | use    | index,game,press   | game:sf_beta/2_sunset_bay_1920x1080.png                 | 16:9   | 1600x900  |      | Sunset over the Bay: the sun on the water, the Bay Bridge across the horizon, a hand-drawn cloud hanging overhead. | Sunset over the Bay. | photo mode, 1920x1080
+sf-night-ferry     | use    | index,game,press   | game:sf_beta/3_night_ferry_building_1920x1080.png       | 16:9   | 1600x900  |      | The waterfront at night: a violet sky, the Ferry Building clock tower lit at the end of the road, towers on the left. | Night, toward the Ferry Building. | photo mode, 1920x1080
+sf-twin-peaks-bench| use    | index,game,press   | game:sf_beta/4_twin_peaks_bench_1920x1080.png           | 16:9   | 1600x900  |      | A wooden bench in long grass on Twin Peaks, rows of painted houses below. | Twin Peaks, a bench. | photo mode, 1920x1080
+sf-redbrick        | use    | index,game,press   | game:sf_beta/5_redbrick_street_1920x1080.png            | 16:9   | 1600x900  |      | A red-brick building on a corner, a road with a yellow centre line running down the hill past it. | Red-brick street. | photo mode, 1920x1080
+sf-rooftops        | use    | index,game,press   | game:sf_beta/6_rooftop_skyline_1920x1080.png            | 16:9   | 1600x900  |      | Rooftops across the city in daylight, rows of coloured houses running to the radio tower on the hill. | Rooftop skyline. | photo mode, 1920x1080
+sf-day-cycle       | use    | game               | composite:2026-12-06_13-29-32_twin-peaks_cycle:24,60,84 | strip  | 1600x300  | strip| The same bench on Twin Peaks, three times of day side by side: night with lit windows, flat midday, then low orange sunset. | One bench, three times of day. | 3 frames of one photo-mode sweep, F3 day cycle
+toon-ink-off       | use    | tools              | game:web_demo_toon_off.png                               | 16:9   | 1600x900  | pair | The browser demo scene with Toon Ink off: flat default Godot materials, buildings in plain blue and green, no outline. | Toon Ink off — stock Godot materials. | web demo, panels hidden
+toon-ink-on        | use    | tools              | game:web_demo_panel.png                                  | 16:9   | 1600x900  | pair | The same demo scene with Toon Ink on: banded light, screentone in the shadows, black ink on every silhouette, the settings panel open on the left. | Toon Ink on — same camera, same models. | web demo with the live settings panel
+toon-ink-demo      | use    | releases           | game:toon_ink_demo_scene.png                             | 16:9   | 1600x900  |      | An isometric city block in toon shading: purple and green buildings, trees and a fountain, every edge inked black. | The pack's demo scene, one-click converted. | the only finished Toon Ink plate; the browser-demo pair uses the same scene
+cover-catastrophe  | use    | releases           | game:sf_beta/cover_1260x1000.png                   | 63:50  | 1260x1000 |      | A magenta San Francisco at dusk under an inked lavender sky, the words CATASTROPHE SF BETA across the top, the sun setting behind the downtown towers. | Catastrophe: SF Beta — store cover. | the finished cover, 1260x1000
+cover-toon-ink     | hold   | not-used           | ../assets/out/cover-toon-ink-demo-630.png          | 63:50  | 630x500   |      | A paper-coloured card with the word TOON INK and an empty hatched panel. | Toon Ink cover template. | placeholder template: the art zone is still hatched, not ready to ship
+
+# ---- held back: real captures that do not match the shipped look, or are not site material ----
+hero-belgrave      | hold   | not-used           | game:hero_BelgraveAv.png                         | native | 1440x900 | | | | earlier ink preset: heavy outlines + halftone vs the shipped photo-mode look; flip to use for a second street gallery
+hero-cole          | hold   | not-used           | game:hero_ColeStreet.png                         | native | 1440x900 | | | | same, and near-duplicate framing of hero-belgrave
+hero-crown-terra   | hold   | not-used           | game:hero_CrownTerra.png                         | native | 1440x900 | | | | same preset; nearest duplicate of hero-cole
+hero-shrader       | hold   | not-used           | game:hero_ShraderStr.png                         | native | 1440x900 | | | | same preset, strongest of the six if that gallery is turned on
+hero-twin-peaks    | hold   | not-used           | game:hero_TwinPeaksB.png                         | native | 1440x900 | | | | same preset; view down to the Bay
+hero-mountain      | hold   | not-used           | game:hero_MountainSp.png                         | native | 1440x900 | | | | same preset; overlaps foliage-MountainSp
+foliage-mountain   | hold   | not-used           | game:foliage_MountainSp.png                      | native | 1440x900 | | | | same preset, foliage pass study
+hud-gameplay       | hold   | not-used           | game:reference_gameplay_BelgraveAv.png           | native | 1440x900 | | | | the real HUD (minimap, compass, charge/armor/speed, action-cam PIP) — but earlier ink preset; use only with the caveat in its caption
+character-closeup  | hold   | not-used           | game:character_closeup.png                       | native | 1440x900 | | | | early player model, cropped at the knees, heavy ink: not store material yet
+repro-sunset       | hold   | not-used           | game:repro_sunset_pyramid.png                    | native | 1920x1080| | | | bug repro (sky pyramid artefact), never site material

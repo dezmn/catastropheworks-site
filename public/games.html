@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games — Catastrophe Works</title>
-<meta name="description" content="Catastrophe — a comic-book rat invasion on a skateable San Francisco. The SF Beta is free roam across a baked, landmark-accurate city.">
+<meta name="description" content="Catastrophe — a comic-book rat invasion on a skateable San Francisco. SF Beta 0.2.1: free roam across a baked, landmark-accurate city, in-game photo mode, day cycle and weather.">
 <meta property="og:title" content="Games — Catastrophe Works">
-<meta property="og:description" content="Catastrophe — a comic-book rat invasion on a skateable San Francisco. The SF Beta is free roam across a baked, landmark-accurate city.">
+<meta property="og:description" content="Catastrophe — a comic-book rat invasion on a skateable San Francisco. SF Beta 0.2.1: free roam across a baked, landmark-accurate city, in-game photo mode, day cycle and weather.">
 <meta property="og:site_name" content="Catastrophe Works">
 <meta name="theme-color" content="#ece6d8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,58 +32,77 @@
     <span class="tick" aria-hidden="true"></span>
     <p class="label">Games</p>
     <h1>A cat, a city, and a rat the size of a building.</h1>
+    <p class="lede">Free roam across a baked, landmark-accurate San Francisco around Twin Peaks. Run, wall-run, grind rails and skate across the city with photo mode, a day cycle and weather.</p>
   </div>
 </section>
 
-<section class="section" id="catastrophe" style="padding-top:clamp(2rem,4vw,3rem)">
+<section class="section" id="catastrophe" style="padding-top:clamp(1.5rem,3vw,2.5rem)">
   <div class="wrap">
-    <figure>
-      <img src="assets/shots/sf-golden-hour-1600.webp"
-           srcset="assets/shots/sf-golden-hour-800.webp 800w, assets/shots/sf-golden-hour-1600.webp 1600w"
-           sizes="(max-width: 74rem) 100vw, 72rem" width="1600" height="900"
-           alt="A San Francisco street at golden hour, seen from a rooftop: the sun low over the skyline, flat orange clouds with inked edges, the road running straight to the horizon.">
-      <figcaption><b>Fig. 1</b> — Golden-hour street. SF Beta, in-game photo mode, 1920×1080.</figcaption>
-    </figure>
+    <div class="hero-fig" style="margin-top:0"><figure>
+  <a href="assets/shots/sf-golden-hour-1600.webp"><img src="assets/shots/sf-golden-hour-800.webp" srcset="assets/shots/sf-golden-hour-800.webp 800w, assets/shots/sf-golden-hour-1600.webp 1600w" sizes="(max-width: 74rem) 100vw, 72rem"
+       width="800" height="450" fetchpriority="high" alt="A San Francisco street at golden hour seen from a rooftop: the sun low over the skyline, flat orange clouds with inked edges, the road running straight to the horizon."></a>
+  <figcaption><b>Fig. 1</b> — Golden-hour street.</figcaption>
+</figure></div>
 
     <div class="section-head" style="margin-top:var(--section)"><p class="label">Catastrophe · in development</p></div>
     <div class="product">
       <div>
         <h2>Catastrophe</h2>
-        <p class="logline">The city hired you. The arms corp built you. Nobody expected the rats to be three
-        stories tall.</p>
-        <p>Rats are standable terrain. Ground is danger; air is safe.</p>
+        <p class="logline">The city hired you. The arms corp built you. Nobody expected the rats to be three stories tall.</p>
+        <p>Rats are standable terrain; the ground is what kills you. The beta is the movement half of that.</p>
 
         <h3>The SF Beta</h3>
-        <p>The first public build is free roam only. Explore a baked, landmark-accurate San Francisco around
-        Twin Peaks: run, wall-run, grind rails and skate across the city. Change the time of day and the
-        weather (F3), then hit Esc for photo mode and F12 to save the picture.</p>
-        <p>This beta is the movement proof of concept. The rats, the level and the fights are coming — you'll
-        see them greyed out as UNDER CONSTRUCTION in the menus. A demo and the full release will get their own
-        downloads.</p>
+        <p>The first public build is free roam only: a movement proof of concept, version 0.2.1. There are no rats, no fights and no levels yet — those menu entries are greyed out as UNDER CONSTRUCTION. A demo and the full release get their own downloads.</p>
 
         <h3>Controls</h3>
-<pre>WASD   move            Esc   pause / photo mode
-Space  jump            F3    settings + world (time, weather)
-Ctrl   crouch / slide  F12   save a screenshot + note
-Shift  dive            Gamepad supported</pre>
+        <p class="meta">Movement, camera and photo mode are live in the SF Beta. The weapon rows are bound but their features are greyed in this build, so they are listed last.</p>
+        <table class="keys">
+  <tbody>
+    <tr class="grp"><th colspan="2">MOVEMENT</th></tr>
+    <tr><th scope="row">W A S D</th><td>move</td></tr>
+    <tr><th scope="row">Mouse</th><td>look</td></tr>
+    <tr><th scope="row">Space</th><td>jump</td></tr>
+    <tr><th scope="row">Shift</th><td>crouch / slide (Ctrl also crouches)</td></tr>
+    <tr><th scope="row">Tab</th><td>dive dash</td></tr>
+    <tr class="grp"><th colspan="2">CAMERA &amp; PHOTO</th></tr>
+    <tr><th scope="row">V</th><td>action cam: picture-in-picture view, records</td></tr>
+    <tr><th scope="row">Esc</th><td>pause · photo mode: orbit the camera</td></tr>
+    <tr><th scope="row">F12</th><td>save the photo and a one-line note, while paused</td></tr>
+    <tr><th scope="row">F3</th><td>debug &amp; settings menu: time of day, weather, spawns</td></tr>
+    <tr><th scope="row">F9</th><td>cycle gamepad layout (debug builds only)</td></tr>
+    <tr class="grp"><th colspan="2">WEAPONS: greyed in the SF Beta</th></tr>
+    <tr><th scope="row">Left mouse</th><td>left hand</td></tr>
+    <tr><th scope="row">Right mouse</th><td>right hand</td></tr>
+    <tr><th scope="row">Wheel</th><td>next / previous hand</td></tr>
+    <tr><th scope="row">R</th><td>reload</td></tr>
+    <tr><th scope="row">F</th><td>rampage</td></tr>
+    <tr class="grp"><th colspan="2">GAMEPAD</th></tr>
+    <tr><th scope="row">Sticks</th><td>move and look (three layouts, A/B/C — default B)</td></tr>
+    <tr><th scope="row">Buttons</th><td>jump, crouch, dive, hands, aim, reload, pause</td></tr>
+  </tbody>
+</table>
 
         <h3>Known limits</h3>
         <ul>
-          <li>The Windows build is unsigned. SmartScreen: More info → Run anyway.</li>
-          <li>About 2 GB on disk; 6 GB RAM recommended.</li>
-        </ul>
+  <li>The Windows build is unsigned. SmartScreen: More info → Run anyway.</li>
+  <li>About 2 GB on disk; 6 GB RAM recommended — the city stream is what costs it.</li>
+  <li>The Windows build boots and passes the full smoke test under Wine and on a CI runner. It has not been played on a Windows machine with a real GPU yet.</li>
+  <li>Combat, levels and rats are in the menus but greyed. This build is the movement half.</li>
+  <li>No cloud saves, no account, no telemetry.</li>
+</ul>
       </div>
       <aside>
-        <dl class="kv">
-          <div><dt>Status</dt><dd>SF Beta · coming soon</dd></div>
-          <div><dt>Build</dt><dd>0.2.1</dd></div>
-          <div><dt>Runs on</dt><dd>Windows, Linux</dd></div>
-          <div><dt>Engine</dt><dd>Godot 4.7.1</dd></div>
-          <div><dt>Input</dt><dd>Keyboard, gamepad</dd></div>
-          <div><dt>Art</dt><dd>Toon bands + ink outlines, <a href="tools.html#toon-ink">Toon Ink</a></dd></div>
-        </dl>
-        <p class="meta">The Windows build boots and loads on a real Windows runner and passes the full smoke
-        test under Wine; it has not been run on a Windows machine with a real GPU yet.</p>
+        <dl class="kv" aria-label="Catastrophe facts">
+  <div><dt>Status</dt><dd>SF Beta · coming soon</dd></div>
+  <div><dt>Build</dt><dd>0.2.1</dd></div>
+  <div><dt>Runs on</dt><dd>Windows, Linux</dd></div>
+  <div><dt>Engine</dt><dd>Godot 4.7.1</dd></div>
+  <div><dt>Input</dt><dd>Keyboard and mouse, or a gamepad (three layouts)</dd></div>
+  <div><dt>Art</dt><dd>Toon bands + ink outlines, <a href="tools.html#toon-ink">Toon Ink</a></dd></div>
+  <div><dt>Size</dt><dd>~2 GB on disk, 6 GB RAM recommended</dd></div>
+</dl>
+        <p class="meta">The Windows build boots and passes the full smoke test on a CI runner and
+        under Wine. It has not been played on a Windows machine with a real GPU yet.</p>
         <p><a class="more" href="https://catastropheworks.itch.io/catastrophe">Catastrophe on itch.io</a></p>
       </aside>
     </div>
@@ -94,32 +113,40 @@ Shift  dive            Gamepad supported</pre>
   <div class="wrap">
     <div class="section-head"><p class="label">From the SF Beta</p></div>
     <div class="gallery">
-      <figure class="wide">
-        <a href="assets/shots/sf-sunset-bay-1600.webp"><img src="assets/shots/sf-sunset-bay-800.webp" loading="lazy" width="800" height="450"
-          alt="Sunset over the Bay: the sun on the water, the Bay Bridge across the horizon, a hand-drawn cloud hanging overhead."></a>
-        <figcaption><b>Fig. 2</b> — Sunset over the Bay.</figcaption>
-      </figure>
-      <figure class="wide">
-        <a href="assets/shots/sf-night-ferry-1600.webp"><img src="assets/shots/sf-night-ferry-800.webp" loading="lazy" width="800" height="450"
-          alt="The waterfront at night: a violet sky, the Ferry Building clock tower lit at the end of the road, towers on the left."></a>
-        <figcaption><b>Fig. 3</b> — Night, toward the Ferry Building.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/shots/sf-twin-peaks-bench-1600.webp"><img src="assets/shots/sf-twin-peaks-bench-800.webp" loading="lazy" width="800" height="450"
-          alt="A wooden bench in long grass on Twin Peaks, rows of painted houses below."></a>
-        <figcaption><b>Fig. 4</b> — Twin Peaks, a bench.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/shots/sf-redbrick-1600.webp"><img src="assets/shots/sf-redbrick-800.webp" loading="lazy" width="800" height="450"
-          alt="A red-brick building on a corner, a road with a yellow centre line running down the hill past it."></a>
-        <figcaption><b>Fig. 5</b> — Red-brick street.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/shots/sf-rooftops-1600.webp"><img src="assets/shots/sf-rooftops-800.webp" loading="lazy" width="800" height="450"
-          alt="Rooftops across the city in daylight, rows of coloured houses running to the radio tower on the hill."></a>
-        <figcaption><b>Fig. 6</b> — Rooftop skyline.</figcaption>
-      </figure>
-    </div>
+<figure class="wide">
+  <a href="assets/shots/sf-sunset-bay-1600.webp"><img src="assets/shots/sf-sunset-bay-800.webp" srcset="assets/shots/sf-sunset-bay-800.webp 800w, assets/shots/sf-sunset-bay-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="450" loading="lazy" alt="Sunset over the Bay: the sun on the water, the Bay Bridge across the horizon, a hand-drawn cloud hanging overhead."></a>
+  <figcaption><b>Fig. 2</b> — Sunset over the Bay.</figcaption>
+</figure>
+<figure class="wide">
+  <a href="assets/shots/sf-night-ferry-1600.webp"><img src="assets/shots/sf-night-ferry-800.webp" srcset="assets/shots/sf-night-ferry-800.webp 800w, assets/shots/sf-night-ferry-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="450" loading="lazy" alt="The waterfront at night: a violet sky, the Ferry Building clock tower lit at the end of the road, towers on the left."></a>
+  <figcaption><b>Fig. 3</b> — Night, toward the Ferry Building.</figcaption>
+</figure>
+<figure>
+  <a href="assets/shots/sf-twin-peaks-bench-1600.webp"><img src="assets/shots/sf-twin-peaks-bench-800.webp" srcset="assets/shots/sf-twin-peaks-bench-800.webp 800w, assets/shots/sf-twin-peaks-bench-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="450" loading="lazy" alt="A wooden bench in long grass on Twin Peaks, rows of painted houses below."></a>
+  <figcaption><b>Fig. 4</b> — Twin Peaks, a bench.</figcaption>
+</figure>
+<figure>
+  <a href="assets/shots/sf-redbrick-1600.webp"><img src="assets/shots/sf-redbrick-800.webp" srcset="assets/shots/sf-redbrick-800.webp 800w, assets/shots/sf-redbrick-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="450" loading="lazy" alt="A red-brick building on a corner, a road with a yellow centre line running down the hill past it."></a>
+  <figcaption><b>Fig. 5</b> — Red-brick street.</figcaption>
+</figure>
+<figure>
+  <a href="assets/shots/sf-rooftops-1600.webp"><img src="assets/shots/sf-rooftops-800.webp" srcset="assets/shots/sf-rooftops-800.webp 800w, assets/shots/sf-rooftops-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="450" loading="lazy" alt="Rooftops across the city in daylight, rows of coloured houses running to the radio tower on the hill."></a>
+  <figcaption><b>Fig. 6</b> — Rooftop skyline.</figcaption>
+</figure>
+<figure class="strip">
+  <a href="assets/shots/sf-day-cycle-1600.webp"><img src="assets/shots/sf-day-cycle-800.webp" srcset="assets/shots/sf-day-cycle-800.webp 800w, assets/shots/sf-day-cycle-1600.webp 1600w" sizes="(max-width: 74rem) 100vw, 72rem"
+       width="800" height="150" loading="lazy" alt="The same bench on Twin Peaks, three times of day side by side: night with lit windows, flat midday, then low orange sunset."></a>
+  <figcaption><b>Fig. 7</b> — One bench, three times of day.</figcaption>
+</figure>
+</div>
+    <p class="meta" style="margin-top:1.25rem">Photo mode frames are 1920×1080 in-game captures; the
+    strip is three frames of one day-cycle sweep at the Twin Peaks bench, taken without leaving the
+    build.</p>
   </div>
 </section>
 </main>

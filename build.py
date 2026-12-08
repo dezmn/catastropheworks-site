@@ -1,27 +1,51 @@
 #!/usr/bin/env python3
-"""Build the Catastrophe Works site: pages/*.html fragments -> public/*.html.
+"""Build the Catastrophe Works site: pages/*.html + data/*.txt -> public/*.html.
 
-ONE job: wrap each page fragment in the shared <head>, header (nav) and footer, and copy the static
-assets, so the nav and footer exist in exactly one place (this file). Stdlib only, no dependencies.
+ONE job: wrap each page fragment in the shared head, nav and footer, and expand the data tokens, so
+every table, list, image and one-liner lives in site/data/ as plain text and the HTML holds only
+structure. Nav and footer exist in exactly one place (this file).
 
-    python3 build.py          # writes public/, prints one line per page + the draft-marker count
+    python3 tools/export_shots.py && python3 build.py     # full pass: images, then pages
+    python3 build.py                                      # pages only (data/text edits)
 
-Fragment format — the first line of pages/<name>.html is an HTML comment holding JSON:
-    <!-- {"title": "Games", "desc": "...", "nav": "games"} -->
-`nav` is the key of the NAV item to mark aria-current (omit for pages outside the nav).
+Page fragment format — the first line is an HTML comment holding JSON:
+    <!-- {"title": "Games", "desc": "{{str:meta.games}}", "nav": "games"} -->
+`nav` is the key of the NAV item to mark aria-current (omit on pages outside the nav).
+`title` and `desc` take tokens too.
 
+Tokens (all resolved from site/data/):
+    {{str:key}}        one line from strings.txt
+    {{facts:name}}     the key/value table from facts/<name>.txt
+    {{list:name}}      the bullet list from lists/<name>.txt
+    {{table:name}}     the pipe table from tables/<name>.txt  (@header = a | b for a real thead)
+    {{fig:shot-id}}    one figure from shots.txt, numbered Fig. N; add :lead for the main image
+    {{gallery:set}}    every shown shot whose sets include <set>, in manifest order
+    {{releases}}       the landing release list from releases.txt
+    {{press-files}}    the logo sheet from press-files.txt (also copies the files into public/)
+
+Text in data files is plain: [label](url), **bold** and `code` render; everything else is literal.
 Footguns:
-- Edit pages/ and this file, never public/ — public/ is wiped and rewritten on every build.
+- Edit pages/ and data/, never public/ — public/ is wiped and rewritten on every build.
+- A token that names a missing file or key stops the build; a shown image with no alt text stops
+  tools/export_shots.py. Both errors name the file and line.
+- `class="draft"` marks copy that is not approved yet. The build prints the count; a deploy with a
+  non-zero count ships visible DRAFT labels. That is deliberate: nothing unapproved goes out.
 - Cloudflare Pages serves public/ as-is (build command: none, output dir: public). Run this and
   commit public/ before pushing, or the live site lags the source.
-- `class="draft"` marks copy that is not approved yet. The build prints the count; a deploy with a
-  non-zero count ships visible DRAFT labels. That is deliberate: nothing unapproved goes out silently.
 """
-import json, re, shutil
+import json
+import re
+import shutil
+import sys
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PAGES, OUT = ROOT / "pages", ROOT / "public"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import catalog  # noqa: E402 — tools/ is on sys.path now
+
+PAGES, OUT, DATA = ROOT / "pages", ROOT / "public", ROOT / "data"
 STATIC = ["assets", "favicon.png", "favicon.svg", "_headers"]
 
 NAV = [("games", "Games", "games.html"),
@@ -33,10 +57,10 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<title>@TITLE@</title>
+<meta name="description" content="@DESC@">
+<meta property="og:title" content="@TITLE@">
+<meta property="og:description" content="@DESC@">
 <meta property="og:site_name" content="Catastrophe Works">
 <meta name="theme-color" content="#ece6d8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,7 +74,7 @@ HEAD = """<!doctype html>
     <a class="brand" href="index.html"><img src="assets/lockup-ink.svg" width="1339" height="260"
        alt="Catastrophe Works — home"></a>
     <nav class="nav" aria-label="Main">
-{nav}
+@NAV@
     </nav>
   </div>
 </header>
@@ -93,12 +117,249 @@ FOOT = """</main>
 """
 
 META_RE = re.compile(r"\A\s*<!--\s*(\{.*?\})\s*-->\s*", re.S)
+TOKEN_RE = re.compile(r"\{\{\s*([^{}]+?)\s*\}\}")
+CODE_RE = re.compile(r"`([^`]+)`")
+BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
+LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+LEAD_SIZES = "(max-width: 74rem) 100vw, 72rem"
+GALLERY_SIZES = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
 
 
+# ---- text ------------------------------------------------------------------------------------
 def esc(s: str) -> str:
-    return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 
 
+def md(s: str) -> str:
+    """The three pieces of markup data files are allowed, applied to already-escaped text."""
+    s = CODE_RE.sub(lambda m: f"<code>{m.group(1)}</code>", s)
+    s = BOLD_RE.sub(lambda m: f"<b>{m.group(1)}</b>", s)
+    return LINK_RE.sub(lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
+
+
+def t(s: str) -> str:
+    return md(esc(s))
+
+
+# ---- data ------------------------------------------------------------------------------------
+@lru_cache(maxsize=None)
+def strings() -> dict:
+    items, _ = catalog.load_kv(DATA / "strings.txt")
+    return dict(items)
+
+
+@lru_cache(maxsize=None)
+def shots():
+    return catalog.load_shots(DATA / "shots.txt")
+
+
+@lru_cache(maxsize=None)
+def shot_by_id(sid: str) -> dict:
+    for row in shots()[0]:
+        if row["id"] == sid:
+            return row
+    raise SystemExit(f"shots.txt: no row with id {sid!r}")
+
+
+def widths_for(dims_w: int) -> list[int]:
+    return sorted({w for w in (dims_w, 800, 1600) if w <= dims_w})
+
+
+class Ctx:
+    def __init__(self, page: str):
+        self.page = page
+        self.figs = 0
+        self.used = {"str": set(), "facts": set(), "list": set(), "table": set(), "pre": set(),
+                     "shot": set()}
+
+    def head(self, text: str) -> str:
+        return text
+
+
+# ---- renderers -------------------------------------------------------------------------------
+def figure(row: dict, ctx: Ctx, lead: bool = False, wide: bool = False) -> str:
+    ctx.used["shot"].add(row["id"])
+    if row["status"] != "use":
+        raise SystemExit(f"{ctx.page}: figure {row['id']} is status=hold — flip it to use first")
+    dw, dh = (int(v) for v in row["dims"].split("x"))
+    widths = widths_for(dw)
+    src, big = widths[0], widths[-1]
+    srcset = ", ".join(f"assets/shots/{row['id']}-{w}.webp {w}w" for w in widths)
+    cls = " ".join(c for c in (row["cls"], "wide" if wide else "") if c)
+    cls_attr = f' class="{cls}"' if cls else ""
+    sizes = LEAD_SIZES if (lead or row["cls"] == "strip") else GALLERY_SIZES
+    prio = ' fetchpriority="high"' if lead else ' loading="lazy"'
+    ctx.figs += 1
+    cap = f' — {t(row["caption"])}' if row["caption"] else ""
+    return (
+        f'<figure{cls_attr}>\n'
+        f'  <a href="assets/shots/{row["id"]}-{big}.webp">'
+        f'<img src="assets/shots/{row["id"]}-{src}.webp" srcset="{srcset}" sizes="{sizes}"\n'
+        f'       width="{src}" height="{round(dh * src / dw)}"{prio} alt="{esc(row["alt"])}"></a>\n'
+        f'  <figcaption><b>Fig. {ctx.figs}</b>{cap}</figcaption>\n'
+        f'</figure>')
+
+
+def gallery(name: str, ctx: Ctx) -> str:
+    rows = [r for r in shots()[0] if r["status"] == "use" and name in r["sets"]]
+    if not rows:
+        raise SystemExit(f"{ctx.page}: no shown shots in set {name!r}")
+    # Two half-width plates on top (span 3 of 6), then thirds: tidy for 5 or 8 frames, and for
+    # any count of 3n the grid is plain thirds. Avoids a ragged last row.
+    plain = [r for r in rows if r["cls"] != "strip"]
+    wide_first = len(plain) % 3 == 2
+    parts = [figure(r, ctx, wide=(wide_first and i < 2 and r["cls"] != "strip"))
+             for i, r in enumerate(rows)]
+    return '<div class="gallery">\n' + "\n".join(parts) + "\n</div>"
+
+
+def facts(name: str, ctx: Ctx) -> str:
+    ctx.used["facts"].add(name)
+    items, meta = catalog.load_kv(DATA / "facts" / f"{name}.txt")
+    aria = f' aria-label="{esc(meta["aria"])}"' if meta.get("aria") else ""
+    rows = "\n".join(f'  <div><dt>{esc(k)}</dt><dd>{t(v)}</dd></div>' for k, v in items)
+    return f'<dl class="kv"{aria}>\n{rows}\n</dl>'
+
+
+def bullet_list(name: str, ctx: Ctx) -> str:
+    ctx.used["list"].add(name)
+    items = catalog.load_list(DATA / "lists" / f"{name}.txt")
+    return "<ul>\n" + "\n".join(f"  <li>{t(i)}</li>" for i in items) + "\n</ul>"
+
+
+def pre_block(name: str, ctx: Ctx) -> str:
+    """A literal monospace block (exit codes, a pipeline). Lines starting ';;' are file comments."""
+    ctx.used["pre"].add(name)
+    path = DATA / "pre" / f"{name}.txt"
+    lines = [l.rstrip() for l in path.read_text(encoding="utf-8").splitlines()
+             if not l.startswith(";;")]
+    while lines and not lines[0]:
+        lines.pop(0)
+    while lines and not lines[-1]:
+        lines.pop()
+    return "<pre>" + "\n".join(esc(l) for l in lines) + "</pre>"
+
+
+def table(name: str, ctx: Ctx) -> str:
+    ctx.used["table"].add(name)
+    header, rows = catalog.load_table(DATA / "tables" / f"{name}.txt")
+    if header:
+        head = "".join(f"<th>{t(c)}</th>" for c in header)
+        body = "\n".join("  <tr>" + "".join(f"<td>{t(c)}</td>" for c in cells) + "</tr>"
+                         for cells in rows)
+        return (f'<table class="spec">\n  <thead><tr>{head}</tr></thead>\n' 
+                f'  <tbody>\n{body}\n  </tbody>\n</table>')
+    out, group = ['<table class="keys">', "  <tbody>"], None
+    for cells in rows:
+        grp, keys, action = (cells + ["", ""])[:3]
+        if grp and grp != group:
+            out.append(f'    <tr class="grp"><th colspan="2">{t(grp)}</th></tr>')
+            group = grp
+        out.append(f'    <tr><th scope="row">{t(keys)}</th><td>{t(action)}</td></tr>')
+    out += ["  </tbody>", "</table>"]
+    return "\n".join(out)
+
+
+def term_card(rid: str) -> str:
+    lines = []
+    for raw in (DATA / "term" / f"{rid}.txt").read_text(encoding="utf-8").splitlines():
+        s = raw.rstrip()
+        if not s or s.lstrip().startswith("#"):
+            continue
+        if s.startswith("~"):
+            lines.append(f'<span class="dim">{esc(s[1:].lstrip())}</span>')
+        elif s.startswith("!"):
+            lines.append(f'<span class="ok">{esc(s[1:].lstrip())}</span>')
+        else:
+            lines.append(esc(s))
+    return '<div class="term"><code>' + "\n".join(lines) + "</code></div>"
+
+
+def releases(ctx: Ctx) -> str:
+    out = ['<ol class="releases">']
+    for r in catalog.load_releases(DATA / "releases.txt"):
+        if r["cover"] == "term":
+            thumb = term_card(r["id"])
+        else:
+            row = shot_by_id(r["cover"])
+            ctx.used["shot"].add(row["id"])
+            dw, dh = (int(v) for v in row["dims"].split("x"))
+            widths = widths_for(dw)
+            srcset = ", ".join(f"assets/shots/{row['id']}-{w}.webp {w}w" for w in widths)
+            thumb = (f'<img src="assets/shots/{row["id"]}-{widths[0]}.webp" srcset="{srcset}"\n'
+                     f'             sizes="(max-width: 900px) 40vw, 25vw" width="{dw}" '
+                     f'height="{dh}" loading="lazy" alt="{esc(row["alt"])}">')
+        out.append(
+            f'  <li class="release">\n'
+            f'    <a class="thumb" href="{esc(r["link"])}">{thumb}</a>\n'
+            f'    <div>\n'
+            f'      <span class="status">{t(r["status"])}</span>\n'
+            f'      <h3><a href="{esc(r["link"])}">{t(r["title"])}</a></h3>\n'
+            f'      <p>{t(r["blurb"])}</p>\n'
+            f'      <a class="more" href="{esc(r["more"])}">Read more</a>\n'
+            f'    </div>\n'
+            f'    {facts(r["facts"], ctx)}\n'
+            f'  </li>')
+    out.append("</ol>")
+    return "\n".join(out)
+
+
+def press_files(ctx: Ctx) -> str:
+    out_dir = OUT / "assets" / "press"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    items = catalog.load_press(DATA / "press-files.txt")
+    li = []
+    for r in items:
+        src = (ROOT / r["source"]).resolve()
+        if not src.exists():
+            raise SystemExit(f"{ctx.page}: press-files.txt row {r['id']}: missing {src}")
+        shutil.copy2(src, out_dir / src.name)
+        href = f"assets/press/{src.name}"
+        li.append(
+            f'  <li>\n'
+            f'    <a class="swatch" href="{href}" download>'
+            f'<img src="{href}" alt="{esc(r["label"])}" loading="lazy"></a>\n'
+            f'    <p class="label">{t(r["label"])}</p>\n'
+            f'    <p class="meta">{esc(r["dims"])} · <a href="{href}" download>download</a></p>\n'
+            f'    <p class="meta">{t(r["note"])}</p>\n'
+            f'  </li>')
+    return '<ul class="logo-grid">\n' + "\n".join(li) + "\n</ul>"
+
+
+def expand(text: str, ctx: Ctx) -> str:
+    """Replace every token in one pass; unknown or malformed tokens stop the build."""
+    def repl(m: re.Match) -> str:
+        kind, _, arg = m.group(1).partition(":")
+        kind, arg = kind.strip(), arg.strip()
+        if kind == "str":
+            ctx.used["str"].add(arg)
+            if arg not in strings():
+                raise SystemExit(f"{ctx.page}: no string {arg!r} in data/strings.txt")
+            return t(strings()[arg])
+        if kind == "facts":
+            return facts(arg, ctx)
+        if kind == "list":
+            return bullet_list(arg, ctx)
+        if kind == "table":
+            return table(arg, ctx)
+        if kind == "pre":
+            return pre_block(arg, ctx)
+        if kind == "fig":
+            sid, _, mode = arg.partition(":")
+            return figure(shot_by_id(sid), ctx, lead=(mode.strip() == "lead"))
+        if kind == "gallery":
+            return gallery(arg, ctx)
+        if kind == "releases":
+            return releases(ctx)
+        if kind == "press-files":
+            return press_files(ctx)
+        raise SystemExit(f"{ctx.page}: unknown token {{{{{m.group(1)}}}}}"
+                         f" — expected str/facts/list/table/pre/fig/gallery/releases/press-files")
+    return TOKEN_RE.sub(repl, text)
+
+
+# ---- build -----------------------------------------------------------------------------------
 def nav_html(current: str | None) -> str:
     rows = []
     for key, label, href in NAV:
@@ -117,22 +378,49 @@ def main() -> None:
             shutil.copytree(src, OUT / name)
         elif src.exists():
             shutil.copy2(src, OUT / name)
+
     drafts = 0
+    seen = {k: set() for k in Ctx("none").used}
     for page in sorted(PAGES.glob("*.html")):
-        text = page.read_text(encoding="utf-8")
-        m = META_RE.match(text)
+        raw = page.read_text(encoding="utf-8")
+        m = META_RE.match(raw)
         if not m:
             raise SystemExit(f"{page.name}: first line must be <!-- {{json meta}} -->")
-        meta, body = json.loads(m.group(1)), text[m.end():]
+        ctx = Ctx(page.name)
+        meta = json.loads(m.group(1))
+        meta = {k: (expand(v, ctx) if isinstance(v, str) else v) for k, v in meta.items()}
+        body = expand(raw[m.end():], ctx)
         title = meta["title"] if meta.get("bare_title") else (
-            f'{meta["title"]} — Catastrophe Works' if meta["title"] != "Catastrophe Works" else meta["title"])
-        html = HEAD.format(title=esc(title), desc=esc(meta.get("desc", "")), nav=nav_html(meta.get("nav"))) \
-            + body.rstrip() + "\n" + FOOT
+            f'{meta["title"]} — Catastrophe Works' if meta["title"] != "Catastrophe Works"
+            else meta["title"])
+        html = (HEAD.replace("@TITLE@", esc(title)).replace("@DESC@", esc(meta.get("desc", "")))
+                .replace("@NAV@", nav_html(meta.get("nav")))
+                + body.rstrip() + "\n" + FOOT)
         (OUT / page.name).write_text(html, encoding="utf-8")
         n = body.count('class="draft"')
         drafts += n
-        print(f"{page.name:16} {len(html):6} B  drafts {n}")
-    print(f"public/ written — {drafts} draft marker(s){' — NOT ready to deploy' if drafts else ''}")
+        for k in seen:
+            seen[k] |= ctx.used[k]
+        print(f"{page.name:18} {len(html):6} B  figs {ctx.figs}  drafts {n}")
+
+    rows = shots()[0]
+    shown = {r["id"] for r in rows if r["status"] == "use"}
+    held = [r for r in rows if r["status"] == "hold"]
+    unused_shots = sorted(shown - seen["shot"])
+    unused = {
+        "strings.txt": sorted(set(strings()) - seen["str"]),
+        "facts/": sorted({p.stem for p in (DATA / "facts").glob("*.txt")} - seen["facts"]),
+        "lists/": sorted({p.stem for p in (DATA / "lists").glob("*.txt")} - seen["list"]),
+        "tables/": sorted({p.stem for p in (DATA / "tables").glob("*.txt")} - seen["table"]),
+        "pre/": sorted({p.stem for p in (DATA / "pre").glob("*.txt")} - seen["pre"]),
+    }
+    print(f"images: {len(shown)} shown, {len(seen['shot'])} referenced, {len(held)} held · "
+          f"{len(shown) - len(seen['shot'])} shown but not on any page")
+    for name, leftovers in unused.items():
+        if leftovers:
+            print(f"unused in {name}: {', '.join(leftovers)}")
+    print(f"public/ written — {drafts} draft marker(s)"
+          f"{' — NOT ready to deploy' if drafts else ''}")
 
 
 if __name__ == "__main__":

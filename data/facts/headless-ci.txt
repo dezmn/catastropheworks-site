@@ -1,0 +1,8 @@
+# facts/headless-ci.txt — the Headless Godot CI spec block on tools.html.
+@aria = Headless Godot CI facts
+
+Version = 0.1 · coming soon
+Godot   = 4.2 or newer
+Runs on = Linux, GitHub Actions
+Needs   = bash, zip, the Godot binary
+Example = A four-file project that runs the whole pipeline in about a minute

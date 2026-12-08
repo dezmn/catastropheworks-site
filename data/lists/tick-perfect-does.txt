@@ -1,0 +1,5 @@
+# lists/tick-perfect-does.txt — "What it does" on tools.html.
+**Find the problem.** The Determinism Auditor scans every script for 18 patterns that break replays — wall-clock time, unseeded random, `Timer` for gameplay — with line numbers and the fix.
+**Fix it.** Drop-in `SimClock`, `DeterministicTimer` and `SeededRNG`.
+**Record anything.** F5 saves the last six seconds of input and a snapshot of your player.
+**Verify on CI** (Pro). Replay headless, measure drift every tick, fail the build past your limit.

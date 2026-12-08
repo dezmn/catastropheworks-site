@@ -1,0 +1,5 @@
+;; pre/ticks.txt — the exit-code block on tools.html (Tick Perfect).
+;; One line per line on the page. Lines starting ';;' are comments and do not print.
+exit 0  pass
+exit 1  drift — the trace names the tick
+exit 2  could not run

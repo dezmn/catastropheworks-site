@@ -1,0 +1,4 @@
+# lists/toon-ink-steps.txt — "Three steps" on tools.html.
+Enable the plugin. It adds its own project-wide look settings.
+Project › Tools › Toon Ink: Convert Scene. Every standard material becomes a toon material, keeping its colour, texture, UV scale, vertex colours, emission and alpha cutout.
+Add one ToonInkOutline node. Every opaque mesh is outlined, in the editor viewport too.

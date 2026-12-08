@@ -1,0 +1,6 @@
+;; pre/ci-pipeline.txt — the pipeline block on tools.html and in the landing release card.
+import
+  -> export every preset
+  -> verify the artifacts
+  -> smoke-test the build
+  -> zip

@@ -1,0 +1,7 @@
+# facts/release-toon-ink.txt — spec table in the landing release list.
+@aria = Toon Ink release facts
+
+Kind    = Shader pack
+Version = 1.0.0
+Godot   = 4.4+ · Forward+, Compatibility
+Tested  = 4.4.1 · 4.5.2 · 4.6.3 · 4.7.1
