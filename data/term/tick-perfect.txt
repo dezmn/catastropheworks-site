@@ -1,0 +1,8 @@
+# data/term/tick-perfect.txt — the terminal card in the landing release list.
+# One line per line on the card. "~" = dim line, "!" = accent line, plain = as is.
+
+~ # tick-perfect — in development
+audit   18 replay-breaking patterns
+record  the last 6 s of play, one key
+replay  headless, on every push
+! fail   at the tick the drift began

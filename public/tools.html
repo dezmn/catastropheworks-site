@@ -49,7 +49,7 @@
       <div>
         <h2>Toon Ink</h2>
         <p class="logline">Your 3D Godot game, drawn like a comic book.</p>
-        <p>A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, and runs the whole city in Catastrophe.</p>
+        <p>A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, with drag and drop outlines. Proven in Catastrophe, shading an entire scale city and characters all in one package.</p>
         <h3>Three steps</h3>
         <ul>
   <li>Enable the plugin. It adds its own project-wide look settings.</li>
@@ -62,6 +62,11 @@
   <li>Screentone in the shadows: hatch lines or Ben-Day dots, sized in screen pixels.</li>
   <li>Depth-based ink: silhouettes and creases read from the depth buffer, no inverted hulls.</li>
   <li>A comic sky, a demo project with a live settings panel, and fully commented shader source.</li>
+</ul>
+        <h3>Get it</h3>
+        <ul class="links">
+  <li><a href="https://catastropheworks.itch.io/toon-ink-godot">Toon Ink on itch.io</a><span class="note">the shader pack</span></li>
+  <li><a href="https://catastropheworks.itch.io/toon-ink-demo">Play the free demo</a><span class="note">in the browser, no install</span></li>
 </ul>
       </div>
       <aside>
@@ -77,17 +82,17 @@
 
     <div class="pair">
       <figure class="pair">
-  <a href="assets/shots/toon-ink-off-1600.webp"><img src="assets/shots/toon-ink-off-800.webp" srcset="assets/shots/toon-ink-off-800.webp 800w, assets/shots/toon-ink-off-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-       width="800" height="450" loading="lazy" alt="The browser demo scene with Toon Ink off: flat default Godot materials, buildings in plain blue and green, no outline."></a>
+  <a href="assets/shots/toon-ink-off-1440.webp"><img src="assets/shots/toon-ink-off-800.webp" srcset="assets/shots/toon-ink-off-800.webp 800w, assets/shots/toon-ink-off-1440.webp 1440w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="500" loading="lazy" alt="The Toon Ink demo scene with the pack switched off: the city block in flat stock Godot materials, no outline, the settings panel on the left with Toon Ink unticked."></a>
   <figcaption><b>Fig. 1</b> — Toon Ink off — stock Godot materials.</figcaption>
 </figure>
       <figure class="pair">
-  <a href="assets/shots/toon-ink-on-1600.webp"><img src="assets/shots/toon-ink-on-800.webp" srcset="assets/shots/toon-ink-on-800.webp 800w, assets/shots/toon-ink-on-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-       width="800" height="450" loading="lazy" alt="The same demo scene with Toon Ink on: banded light, screentone in the shadows, black ink on every silhouette, the settings panel open on the left."></a>
+  <a href="assets/shots/toon-ink-on-1440.webp"><img src="assets/shots/toon-ink-on-800.webp" srcset="assets/shots/toon-ink-on-800.webp 800w, assets/shots/toon-ink-on-1440.webp 1440w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+       width="800" height="500" loading="lazy" alt="The same city block with Toon Ink on: banded light, screentone in the shadows and black ink on every edge, the settings panel on the left with Toon Ink ticked."></a>
   <figcaption><b>Fig. 2</b> — Toon Ink on — same camera, same models.</figcaption>
 </figure>
     </div>
-    <p class="meta" style="margin-top:.75rem">The browser demo, same camera and the same models, with
+    <p class="meta" style="margin-top:.75rem">The demo scene, same camera and the same models, with
     the look toggled off and on. No paint-over: the right-hand frame is what the shader does to stock
     Godot materials.</p>
   </div>
@@ -99,8 +104,8 @@
     <div class="product">
       <div>
         <h2>Tick Perfect</h2>
-        <p class="logline">Your jump felt wrong after the last patch. The build exported fine. QA missed it for two weeks.</p>
-        <p>A determinism harness for Godot 4: audits the scripts, records the last seconds of play with one key, replays the capture headless on every push, and fails the build at the tick where the drift started.</p>
+        <p class="logline">Your game build compiled fine, but playtesting you find a runtime bug. With this addon you can record the bug with one click and review it without the painstaking line by line debugging.</p>
+        <p>A determinism tool for Godot 4: audits the scripts, records the last seconds of play, replays the capture headless on every push, and fails the build at the tick where the drift started. When the game is Tick Perfect, the ghost and replay systems are ready to use!</p>
         <h3>What it does</h3>
         <ul>
   <li><b>Find the problem.</b> The Determinism Auditor scans every script for 18 patterns that break replays — wall-clock time, unseeded random, <code>Timer</code> for gameplay — with line numbers and the fix.</li>
@@ -177,12 +182,15 @@ exit 2  could not run</pre>
         </ul>
       </div>
       <div>
-        <p class="label">Elsewhere</p>
-        <ul>
-          <li><a href="https://catastropheworks.itch.io/" rel="me">itch.io</a></li>
-          <li><a href="https://bsky.app/profile/catastropheworks.com" rel="me">Bluesky</a></li>
-          <li><a href="press.html">Press kit</a></li>
-        </ul>
+        <p class="label">Socials</p>
+        <ul class="links">
+  <li><a href="https://catastropheworks.itch.io/" rel="me">itch.io</a><span class="note">games and tools</span></li>
+  <li><a href="https://github.com/dezmn" rel="me">GitHub</a></li>
+  <li><a href="https://bsky.app/profile/catastropheworks.com" rel="me">Bluesky</a><span class="note">devlogs</span></li>
+  <li><a href="https://x.com/catastropheworks" rel="me">X</a><span class="note">placeholder</span></li>
+  <li><a href="https://www.reddit.com/user/catastropheworks/" rel="me">Reddit</a><span class="note">placeholder</span></li>
+</ul>
+        <p class="meta"><a href="press.html">Press kit</a></p>
       </div>
     </div>
     <p class="meta fine">Support: support@catastropheworks.com — replies within 2 working days.

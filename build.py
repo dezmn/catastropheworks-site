@@ -20,6 +20,8 @@ Tokens (all resolved from site/data/):
     {{table:name}}     the pipe table from tables/<name>.txt  (@header = a | b for a real thead)
     {{fig:shot-id}}    one figure from shots.txt, numbered Fig. N; add :lead for the main image
     {{gallery:set}}    every shown shot whose sets include <set>, in manifest order
+    {{links:name}}     the link rows from links/<name>.txt (the footer's Socials list is the
+                       same socials file, so the page and the footer cannot disagree)
     {{releases}}       the landing release list from releases.txt
     {{press-files}}    the logo sheet from press-files.txt (also copies the files into public/)
 
@@ -100,12 +102,9 @@ FOOT = """</main>
         </ul>
       </div>
       <div>
-        <p class="label">Elsewhere</p>
-        <ul>
-          <li><a href="https://catastropheworks.itch.io/" rel="me">itch.io</a></li>
-          <li><a href="https://bsky.app/profile/catastropheworks.com" rel="me">Bluesky</a></li>
-          <li><a href="press.html">Press kit</a></li>
-        </ul>
+        <p class="label">Socials</p>
+        {{links:socials}}
+        <p class="meta"><a href="press.html">Press kit</a></p>
       </div>
     </div>
     <p class="meta fine">Support: support@catastropheworks.com — replies within 2 working days.
@@ -171,7 +170,7 @@ class Ctx:
         self.page = page
         self.figs = 0
         self.used = {"str": set(), "facts": set(), "list": set(), "table": set(), "pre": set(),
-                     "shot": set()}
+                     "shot": set(), "links": set()}
 
     def head(self, text: str) -> str:
         return text
@@ -290,6 +289,8 @@ def releases(ctx: Ctx) -> str:
             thumb = (f'<img src="assets/shots/{row["id"]}-{widths[0]}.webp" srcset="{srcset}"\n'
                      f'             sizes="(max-width: 900px) 40vw, 25vw" width="{dw}" '
                      f'height="{dh}" loading="lazy" alt="{esc(row["alt"])}">')
+        more = (f'      <a class="more" href="{esc(r["more"])}">Read more</a>\n'
+                if r["more"] else "")
         out.append(
             f'  <li class="release">\n'
             f'    <a class="thumb" href="{esc(r["link"])}">{thumb}</a>\n'
@@ -297,11 +298,24 @@ def releases(ctx: Ctx) -> str:
             f'      <span class="status">{t(r["status"])}</span>\n'
             f'      <h3><a href="{esc(r["link"])}">{t(r["title"])}</a></h3>\n'
             f'      <p>{t(r["blurb"])}</p>\n'
-            f'      <a class="more" href="{esc(r["more"])}">Read more</a>\n'
+            f'{more}'
             f'    </div>\n'
             f'    {facts(r["facts"], ctx)}\n'
             f'  </li>')
     out.append("</ol>")
+    return "\n".join(out)
+
+
+def links(name: str, ctx: Ctx) -> str:
+    """One row per destination: the label is the link text, the note is the quiet second column."""
+    ctx.used["links"].add(name)
+    rows = catalog.load_links(DATA / "links" / f"{name}.txt")
+    out = ['<ul class="links">']
+    for r in rows:
+        rel = ' rel="me"' if r["rel"].strip() == "me" else ""
+        note = f'<span class="note">{t(r["note"])}</span>' if r["note"] else ""
+        out.append(f'  <li><a href="{esc(r["url"])}"{rel}>{esc(r["label"])}</a>{note}</li>')
+    out.append("</ul>")
     return "\n".join(out)
 
 
@@ -350,12 +364,14 @@ def expand(text: str, ctx: Ctx) -> str:
             return figure(shot_by_id(sid), ctx, lead=(mode.strip() == "lead"))
         if kind == "gallery":
             return gallery(arg, ctx)
+        if kind == "links":
+            return links(arg, ctx)
         if kind == "releases":
             return releases(ctx)
         if kind == "press-files":
             return press_files(ctx)
         raise SystemExit(f"{ctx.page}: unknown token {{{{{m.group(1)}}}}}"
-                         f" — expected str/facts/list/table/pre/fig/gallery/releases/press-files")
+                         f" — expected str/facts/list/table/pre/fig/gallery/links/releases/press-files")
     return TOKEN_RE.sub(repl, text)
 
 
@@ -381,6 +397,10 @@ def main() -> None:
 
     drafts = 0
     seen = {k: set() for k in Ctx("none").used}
+    foot_ctx = Ctx("footer")
+    foot = expand(FOOT, foot_ctx)
+    for k in seen:
+        seen[k] |= foot_ctx.used[k]
     for page in sorted(PAGES.glob("*.html")):
         raw = page.read_text(encoding="utf-8")
         m = META_RE.match(raw)
@@ -395,7 +415,7 @@ def main() -> None:
             else meta["title"])
         html = (HEAD.replace("@TITLE@", esc(title)).replace("@DESC@", esc(meta.get("desc", "")))
                 .replace("@NAV@", nav_html(meta.get("nav")))
-                + body.rstrip() + "\n" + FOOT)
+                + body.rstrip() + "\n" + foot)
         (OUT / page.name).write_text(html, encoding="utf-8")
         n = body.count('class="draft"')
         drafts += n
@@ -413,6 +433,7 @@ def main() -> None:
         "lists/": sorted({p.stem for p in (DATA / "lists").glob("*.txt")} - seen["list"]),
         "tables/": sorted({p.stem for p in (DATA / "tables").glob("*.txt")} - seen["table"]),
         "pre/": sorted({p.stem for p in (DATA / "pre").glob("*.txt")} - seen["pre"]),
+        "links/": sorted({p.stem for p in (DATA / "links").glob("*.txt")} - seen["links"]),
     }
     print(f"images: {len(shown)} shown, {len(seen['shot'])} referenced, {len(held)} held · "
           f"{len(shown) - len(seen['shot'])} shown but not on any page")

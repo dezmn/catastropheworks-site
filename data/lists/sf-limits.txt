@@ -4,5 +4,5 @@
 The Windows build is unsigned. SmartScreen: More info → Run anyway.
 About 2 GB on disk; 6 GB RAM recommended — the city stream is what costs it.
 The Windows build boots and passes the full smoke test under Wine and on a CI runner. It has not been played on a Windows machine with a real GPU yet.
-Combat, levels and rats are in the menus but greyed. This build is the movement half.
+Rats, combat and levels are in the menus but greyed. This build is the movement half.
 No cloud saves, no account, no telemetry.

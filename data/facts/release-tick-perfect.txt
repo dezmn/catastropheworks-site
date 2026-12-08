@@ -1,0 +1,7 @@
+# facts/release-tick-perfect.txt — spec table in the landing release list.
+@aria = Tick Perfect release facts
+
+Kind   = Addon · determinism tool
+Tiers  = Lite · Pro · Co-op
+Godot  = 4.4 or newer
+Build  = none yet

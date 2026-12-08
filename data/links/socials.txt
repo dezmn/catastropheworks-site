@@ -1,0 +1,18 @@
+# links/socials.txt — the studio's public accounts, rendered by {{links:socials}}.
+# Used on the landing page's Socials block and in the site footer, so both always agree.
+# Format: label | URL | note | rel   ("me" marks a profile the studio owns; leave it out otherwise).
+# A row with no URL stops the build: every row here is a printed link, so a placeholder carries the
+# handle pattern and the note "placeholder" rather than an empty cell.
+
+itch.io | https://catastropheworks.itch.io/      | games and tools | me
+GitHub  | https://github.com/dezmn                 |                 | me
+Bluesky | https://bsky.app/profile/catastropheworks.com | devlogs  | me
+
+# Placeholders (2026-12-08): the accounts do not exist yet. The URL is the handle pattern from
+# brand-kit §1 (`catastropheworks` everywhere), not a confirmed profile — swap in the real one.
+X       | https://x.com/catastropheworks | placeholder | me
+Reddit  | https://www.reddit.com/user/catastropheworks/ | placeholder | me
+
+# Planned spots — uncomment a row once the account exists.
+# YouTube | https://www.youtube.com/@catastropheworks | devlogs | me
+# Discord | https://discord.gg/<invite> | |

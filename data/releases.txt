@@ -1,11 +1,12 @@
 # releases.txt — the landing page's "Most recent releases" list, top to bottom.
 #
-# Columns: id | link | cover | status | title | blurb | facts
+# Columns: id | link | cover | status | title | blurb | facts | more
 #   cover  a shot id from shots.txt, or "term" to draw the terminal card from data/term/<id>.txt
-#   status the badge; "Coming soon" while the itch page is a draft
+#   status the badge; "Coming soon" while the itch page is a draft, "In development" with no build
 #   blurb  one or two sentences. Keep it concrete: what it is, what it runs on, what is missing.
 #   facts  a file in data/facts/ (without .txt)
+#   more   where "Read more" goes; leave blank and the line is not printed
 
-catastrophe  | https://catastropheworks.itch.io/catastrophe  | cover-catastrophe | Coming soon | Catastrophe: SF Beta  | SF Beta 0.2.1, free roam only: a baked San Francisco around Twin Peaks you can run, wall-run, grind and skate through. Photo mode, a day cycle and weather are in; rats and fights are not yet. | release-catastrophe
-toon-ink     | https://catastropheworks.itch.io/toon-ink-godot | toon-ink-demo      | Coming soon | Toon Ink             | A Godot 4 shader pack that turns any scene into a comic page in one click: banded light, screentone shadows, ink outlines from the depth buffer. There is a free web demo. | release-toon-ink
-headless-ci  | https://catastropheworks.itch.io/headless-godot-ci  | term               | Coming soon | Headless Godot CI & Export | Three bash scripts that take a cold checkout to a smoke-tested zip on a machine with no display — the same scripts on a laptop and on GitHub Actions. | release-headless-ci
+catastrophe  | https://catastropheworks.itch.io/catastrophe  | cover-catastrophe | Coming soon | Catastrophe: SF Beta  | SF Beta 0.2.1, free roam only: a scale-model San Francisco around Twin Peaks you can skate, wall-run and parkour through. Photo mode, a day cycle and weather are in; rats and combat are not yet. | release-catastrophe | games.html
+toon-ink     | https://catastropheworks.itch.io/toon-ink-godot | cover-toon-ink     | Coming soon | Toon Ink             | A Godot 4 shader pack that turns any scene into a comic page in one click: banded light, screentone shadows, ink outlines from the depth buffer. There is a free web demo. | release-toon-ink | tools.html#toon-ink
+tick-perfect | tools.html#tick-perfect                        | cover-tick-perfect | In development | Tick Perfect    | A determinism tool for Godot 4: it audits the scripts, records the last seconds of play with one key, replays the capture headless on every push and fails the build at the tick where the drift started. No release yet. | release-tick-perfect | tools.html#tick-perfect

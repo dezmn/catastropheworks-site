@@ -1,7 +1,0 @@
-# facts/release-headless-ci.txt — spec table in the landing release list.
-@aria = Headless Godot CI release facts
-
-Kind    = Build pipeline
-Version = 0.1
-Godot   = 4.2+
-Runs on = Linux, GitHub Actions

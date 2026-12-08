@@ -79,6 +79,7 @@ def load_table(path: Path):
 SHOT_COLS = ["id", "status", "sets", "source", "fit", "dims", "cls", "alt", "caption", "note"]
 RELEASE_COLS = ["id", "link", "cover", "status", "title", "blurb", "facts", "more"]
 PRESS_COLS = ["id", "source", "label", "dims", "note"]
+LINK_COLS = ["label", "url", "note", "rel"]
 
 
 def _records(path: Path, cols: list[str]):
@@ -124,6 +125,17 @@ def load_releases(path: Path):
 
 def load_press(path: Path):
     return _records(path, PRESS_COLS)
+
+
+def load_links(path: Path):
+    """links/<name>.txt -> rows {label, url, note, rel}. A row without a URL is an error: the file
+    is a list of live destinations, not a wish list (planned ones stay commented out)."""
+    rows = _records(path, LINK_COLS)
+    for r in rows:
+        if not r["url"]:
+            raise DataError(f"{path}:{r['_line']}: row {r['label']!r} has no URL — comment it out "
+                            f"until the account exists")
+    return rows
 
 
 def source_path(row: dict, roots: dict) -> Path:

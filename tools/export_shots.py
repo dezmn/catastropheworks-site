@@ -5,12 +5,15 @@ ONE job: turn the master PNGs (and the one composite) into the webp sizes the pa
 delete webps that no row asks for, so the deployed site never carries an orphan image.
 
     python3 tools/export_shots.py             # export + prune
-    python3 tools/export_shots.py --check      # export nothing; report missing, stale, held
+    python3 tools/export_shots.py --check      # export nothing; list every row with its master's date
+                                               # (a use row whose master predates a scene change is stale)
 
 Run it before build.py whenever shots.txt or a master changes. Files are only rewritten when the
-source is newer, so a plain rebuild costs nothing.
+source is newer, so a plain rebuild costs nothing. The manifest curates by hand: nothing here picks
+"the newest file" for you, so --check prints the masters' dates to make a stale one visible.
 """
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image
@@ -71,6 +74,15 @@ def main() -> None:
         dims = (dw, dh)
         for w in widths_for(dims[0]):
             expected.add(f"{wid}-{w}.webp")
+        if check and not row["source"].startswith("composite:"):
+            p = catalog.source_path(row, roots)
+            if not p.exists():
+                problems.append(f"{wid}: master missing — {p}")
+                print(f"  {wid:<22} {row['status']:<5} master MISSING")
+                continue
+            when = datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+            print(f"  {wid:<22} {row['status']:<5} master {when}")
+            continue
         if row["status"] != "use":
             continue
         src = row["source"]
@@ -90,6 +102,7 @@ def main() -> None:
             im = Image.open(path).convert("RGB")
         im = fit_to(im, dims, row["fit"])
         if check:
+            print(f"  {wid:<22} {row['status']:<5} master composite")
             continue
         for w in widths_for(dims[0]):
             out = OUT / f"{wid}-{w}.webp"
