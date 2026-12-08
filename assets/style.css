@@ -1,0 +1,113 @@
+/* Catastrophe Works — page style A (paper field, ink type, one coral accent).
+   Kit §4 / §4.1. No framework, no external requests, no gradients.
+   Style C (ink field, paper type, same accent) is the same sheet with the tokens swapped. */
+
+@font-face {
+  font-family: "Titillium Display";
+  src: url("fonts/TitilliumWeb-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono Caption";
+  src: url("fonts/SpaceMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #ece6d8;
+  --ink: #16181f;
+  --coral: #e0866a;
+  --brick: #c9553d;
+  --steel: #8f929c;
+  --gutter: #3a3d47;
+
+  --measure: 34rem;          /* 544px — a readable line, not the full column */
+  --pad: 1.5rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 2rem;
+  --step-3: 3rem;
+  --rule: 1px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Titillium Display", system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: var(--step-2) var(--pad) var(--step-3);
+}
+
+/* --- the registration tick: the one piece of furniture the kit allows --- */
+.tick {
+  display: block;
+  width: 36px;
+  height: 8px;
+  background: var(--brick);
+  margin-bottom: var(--step-1);
+}
+
+.lockup { display: block; width: min(100%, 28rem); height: auto; }
+
+h1, h2, h3 {
+  font-family: "Titillium Display", system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0 0 var(--step-1);
+}
+h1 { font-size: clamp(2rem, 7vw, 3rem); letter-spacing: 0.02em; }
+h2 { font-size: var(--step-1); letter-spacing: 0.02em; }
+
+p { max-width: var(--measure); margin: 0 0 var(--step-1); }
+
+a { color: var(--coral); text-decoration: none; border-bottom: var(--rule) solid var(--coral); }
+a:hover { border-bottom-color: var(--ink); }
+
+.lede { font-size: var(--step-1); }
+
+.caption {
+  font-family: "Space Mono Caption", ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin: 0 0 var(--step-1);
+}
+
+.products { list-style: none; margin: 0; padding: 0; }
+.products li {
+  border-top: var(--rule) solid var(--gutter);
+  padding: var(--step-1) 0;
+}
+.products h3 { margin: 0 0 0.25rem; font-size: var(--step-1); }
+.products p { margin: 0; }
+
+.meta {
+  font-family: "Space Mono Caption", ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--steel);
+  border-top: var(--rule) solid var(--gutter);
+  padding-top: var(--step-1);
+  margin-top: var(--step-2);
+}
+.meta p { max-width: none; }
+
+.todo { color: var(--brick); font-family: "Space Mono Caption", ui-monospace, monospace; font-size: 0.8rem; }
+
+@media (max-width: 480px) {
+  :root { --pad: 1rem; }
+  .caption { letter-spacing: 0.25em; }
+}
