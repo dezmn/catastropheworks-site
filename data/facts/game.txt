@@ -1,7 +1,7 @@
 # facts/game.txt — the Catastrophe spec block on games.html.
 @aria = Catastrophe facts
 
-Status  = SF Beta · coming soon
+Status  = SF Beta · available, free
 Build   = 0.2.1
 Runs on = Windows, Linux
 Engine  = Godot 4.7.1

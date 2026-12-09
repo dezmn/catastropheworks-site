@@ -1,0 +1,9 @@
+# lists/sf-features.txt — "What's in the beta" on games.html and the itch page.
+# Every item is checked against the build (docs/itch/sf_beta.md, project.godot, data/sf_beta/start.cfg).
+
+**The city.** A scale-model San Francisco around Twin Peaks, streamed in as you move: painted houses, downtown towers, the Bay and the Ferry Building.
+**Movement.** Skate, wall-run, grind rails, dive-dash and parkour, on keyboard and mouse or a gamepad.
+**World menu (F3).** Time of day, clouds, rain, fog, wind and trains, changed live.
+**Photo mode.** Pause with Esc, orbit the camera, press F12 to save the shot. The stills on this page come from photo mode.
+**Action cam (V).** A picture-in-picture view that records.
+**A dawn start.** You begin on Twin Peaks at first light, looking out over the city, with the day cycle running.

@@ -19,12 +19,16 @@ game.twist = The floor is Lava! Well, it's actually rats so don't slip.
 game.short = Skate, wall-run, grind rails and parkour across the real landmarks of San Francisco. Plenty of world options are available in the beta as well as a photo mode to capture the beautiful landscape of the city.
 game.beta = This beta is the movement and city proof of concept. Enemies, a player combat system, and the fights are coming — you'll see them greyed out as UNDER CONSTRUCTION in the menus. A demo and the full release will get their own downloads here.
 game.controls.note = Movement, camera and photo mode are live in the SF Beta.
+game.free = **Free download for Windows and Linux.** The SF Beta is free roam only: the city and the movement, no rats yet.
+game.look = The comic look is [Toon Ink](https://catastropheworks.itch.io/toon-ink-godot), the studio's shader pack for Godot 4: banded light, screentone shadows and ink outlines. It is sold on its own, for your projects.
+game.feedback = Bugs, a spot worth a photo, a move that feels wrong: leave a comment on the [itch.io page](https://catastropheworks.itch.io/catastrophe) and I'll get back to you. Devlogs go out on [Bluesky](https://bsky.app/profile/catastropheworks.bsky.social).
+game.feedback.itch = Bugs, a spot worth a photo, a move that feels wrong: leave a comment on this page and I'll get back to you. Devlogs go out on [Bluesky](https://bsky.app/profile/catastropheworks.bsky.social) and the [studio site](https://catastropheworks.com).
 
 toon-ink.name = Toon Ink
 toon-ink.title = Toon Ink: Comic Toon Shading & Ink Outlines for Godot 4
 toon-ink.tagline = Cel shading, screentone hatching and depth-based ink outlines for Godot 4. One-click material converter.
 toon-ink.demo-cta = **Try it before you buy: [play with the settings in your browser](https://catastropheworks.itch.io/toon-ink-demo)** — a free, interactive demo running on Kenney's City Kit.
-toon-ink.story = **Toon Ink** is the shader set powering Catastrophe, a comic-book game set in a simulated San Francisco. Every city screenshot on this page is captured in-game, featuring hundreds of buildings, rolling hills, open water, and dynamic day-and-night cycles — all rendered with these shaders.
+toon-ink.story = **Toon Ink** is the shader set powering [Catastrophe](https://catastropheworks.itch.io/catastrophe), a comic-book game set in a simulated San Francisco. Every city screenshot on this page is captured in-game, featuring hundreds of buildings, rolling hills, open water, and dynamic day-and-night cycles — all rendered with these shaders.
 toon-ink.pitch = Most toon shader packs show off a character standing on a grey plane. Toon Ink renders an entire city. And with a single click, it can transform **your** Godot scene into the same illustrated world.
 toon-ink.kenney = Tested end to end on two of Kenney's free starter kits (3D Platformer and City Builder): enable, convert, add the node, done. The before-and-after shots on this page are from those actual projects.
 toon-ink.licence = Use Toon Ink in any number of your own games, commercial or otherwise. Modify it however you like. Please don't resell or redistribute the shaders themselves, or publish them in a public repository.

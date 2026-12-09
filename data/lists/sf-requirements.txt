@@ -1,0 +1,7 @@
+# lists/sf-requirements.txt — "Requirements" on games.html and the itch page.
+# Renderer from project.godot (gl_compatibility), arch from export_presets.cfg (x86_64).
+
+Windows or Linux, 64-bit (x86_64).
+A GPU with OpenGL 3.3: the game runs on Godot's Compatibility renderer.
+About 2 GB on disk; 6 GB RAM recommended — the city stream is what costs it.
+Keyboard and mouse, or a gamepad (three layouts).
