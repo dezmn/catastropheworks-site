@@ -5,7 +5,8 @@
 studio.tagline = Games and Godot tools. Built by hand, tested in-engine.
 studio.bio = One-person studio in California's Central Valley. I'm working on the 3d action platformer Catastrophe set in a scale model of San Francisco. Here you can see the devlog, try the beta, or try out the tools I've made to use along the way.
 studio.ai = AI-assisted where it helps (code, copy); art and audio hand-made; every claim verified by CI or by hand.
-studio.support = Support: support@catastropheworks.com — replies within 2 working days.
+studio.replies = replies within 2 working days.
+kenney.credit = Models by Kenney (CC0).
 studio.contract = Open to contract work: real-time interactive and gameplay programming.
 studio.thanks = Please direct all questions and comments to [hello@catastropheworks.com](mailto:hello@catastropheworks.com). If something here breaks, say so — that is how it gets fixed.
 
@@ -26,7 +27,7 @@ toon-ink.demo-cta = **Try it before you buy: [play with the settings in your bro
 toon-ink.story = **Toon Ink** is the shader set behind Catastrophe, a comic-book game set in a simulation of San Francisco. Every city screenshot on this page is an in-game frame from that city: hundreds of buildings, hills, water, day and night, all running these shaders.
 toon-ink.pitch = Most toon packs show one character on a grey plane. This one runs a whole city, and converts **your** scene in one click.
 toon-ink.kenney = Tested end to end on two of Kenney's free starter kits (3D Platformer and City Builder): enable, convert, add the node, done. The before/after shots on this page are those projects.
-toon-ink.licence = Use it in any number of your own games, commercial or not, and modify it as you like. Please don't resell or redistribute the shaders themselves or publish them in a public repository. Demo models are by Kenney (CC0).
+toon-ink.licence = Use it in any number of your own games, commercial or not, and modify it as you like. Please don't resell or redistribute the shaders themselves or publish them in a public repository.
 toon-ink.support = Questions and bug reports: leave a comment on this page and I'll answer.
 toon-ink.logline = Your 3D Godot game, drawn like a comic book.
 toon-ink.short = A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, with drag and drop outlines. Proven in Catastrophe, shading an entire scale city and characters all in one package.
@@ -36,7 +37,6 @@ toon-ink-demo.intro = **Play with Toon Ink before you buy.** This is the pack's 
 toon-ink-demo.panel = Drag to rotate the camera and use the scroll wheel to zoom in and out. The panel on the left lets you play around with the main settings:
 toon-ink-demo.renderer = The demo runs in your browser using Godot's Compatibility renderer. It's a little different from Forward+, so the sky and a few effects won't look exactly the same, but the toon shading, hatching, and outlines are all from the actual pack.
 toon-ink-demo.paid = This is a demo of the paid Godot 4 asset **Toon Ink: Comic Toon Shading & Ink Outlines**.
-toon-ink-demo.credit = Models by Kenney (CC0).
 
 tick-perfect.name = Tick Perfect
 tick-perfect.logline = Your game build compiled fine, but playtesting you find a runtime bug. With this addon you can record the bug with one click and review it without the painstaking line by line debugging.

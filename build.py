@@ -121,7 +121,7 @@ FOOT = """</main>
         <p class="meta"><a href="press.html">Press kit</a></p>
       </div>
     </div>
-    <p class="meta fine">{{str:studio.support}}
+    <p class="meta fine">Support: support@catastropheworks.com — {{str:studio.replies}}
     &nbsp;·&nbsp; © Catastrophe Works</p>
   </div>
 </footer>
