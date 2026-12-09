@@ -423,8 +423,8 @@ def devlog_facts(ctx: Ctx) -> str:
     rows, meta = devlog_data()
     first, last = _day(rows[0]["date"]), _day(rows[-1]["date"])
     items = [("Entries", f"{len(rows)}"),
-             ("Handoffs", f"{sum(r['kind'] == 'handoff' for r in rows)}"),
-             ("Commits", meta.get("commits", str(sum(r["kind"] == "commit" for r in rows)))),
+             ("Features & fixes", f"{sum(r['kind'] == 'task' for r in rows)}"),
+             ("Design calls", f"{sum(r['kind'] == 'design' for r in rows)}"),
              ("Active days", f"{len({r['date'] for r in rows})}"),
              ("Images", f"{sum(bool(r['image']) for r in rows)}"),
              ("Span", f"{_md(first)} – {_md(last, year=True)}")]
@@ -480,13 +480,24 @@ def devlog_timeline(ctx: Ctx) -> str:
                    f'  <div class="dl-days">')
         for d, items in sorted(days.items()):
             cards = [r for r in items if r["image"]]
-            plain = [r for r in items if not r["image"]]
+            calls = [r for r in items if not r["image"] and r["kind"] == "design"]
+            plain = [r for r in items if not r["image"] and r["kind"] != "design"]
             parts = []
+
+            def rows_ul(rs):
+                lis = [f'      <li class="dl-entry t-{r["tag"]} k-{r["kind"]}">'
+                       f'<span class="status">{"Design call" if r["kind"] == "design" else esc(r["tag"])}</span>'
+                       f'<div><h3>{"<span class=git>git · </span>" if r["kind"] == "commit" else ""}'
+                       f'{t(r["title"])}</h3><p>{t(r["summary"])}</p></div></li>' for r in rs]
+                return '    <ul class="dl-rows">\n' + "\n".join(lis) + '\n    </ul>'
+
+            if calls:  # a design call is the day's headline, so it leads, above the pictures
+                parts.append(rows_ul(calls))
             if cards:
                 figs = []
                 for r in cards:
-                    stem = Path(r["image"]).stem
-                    webp = ROOT / "assets" / "devlog" / f"{stem}.webp"
+                    name = catalog.devlog_webp(r)
+                    webp = ROOT / "assets" / "devlog" / name
                     if not webp.exists():
                         raise SystemExit(f"timeline.txt:{r['_line']}: no {webp.relative_to(ROOT)} — "
                                          f"run python3 tools/export_devlog.py")
@@ -494,21 +505,16 @@ def devlog_timeline(ctx: Ctx) -> str:
                     ctx.figs += 1
                     figs.append(
                         f'      <figure class="dl-entry dl-card t-{r["tag"]} k-{r["kind"]}">\n'
-                        f'        <img src="assets/devlog/{stem}.webp" width="{w}" height="{h}" '
+                        f'        <img src="assets/devlog/{name}" width="{w}" height="{h}" '
                         f'loading="lazy" alt="{esc("Work-in-progress capture: " + r["title"])}">\n'
                         f'        <figcaption><b>Fig. {ctx.figs}</b> · {esc(r["tag"])}'
-                        f'{_dl_id(r)}</figcaption>\n'
+                        f'</figcaption>\n'
                         f'        <h3>{t(r["title"])}</h3>\n'
                         f'        <p>{t(r["summary"])}</p>\n'
                         f'      </figure>')
                 parts.append('    <div class="dl-cards">\n' + "\n".join(figs) + '\n    </div>')
             if plain:
-                lis = [f'      <li class="dl-entry t-{r["tag"]} k-{r["kind"]}">'
-                       f'<span class="status">{"Design call" if r["kind"] == "design" else esc(r["tag"])}</span>'
-                       f'<div><h3>{"<span class=git>git · </span>" if r["kind"] == "commit" else ""}'
-                       f'{t(r["title"])}{_dl_id(r, inline=True)}</h3><p>{t(r["summary"])}</p></div></li>'
-                       for r in plain]
-                parts.append('    <ul class="dl-rows">\n' + "\n".join(lis) + '\n    </ul>')
+                parts.append(rows_ul(plain))
             out.append(f'  <article class="dl-day" id="day-{d.isoformat()}">\n'
                        f'    <p class="dl-date"><b>{_md(d)}</b> {d:%a} · {len(items)}</p>\n'
                        f'    <div class="dl-body">\n' + "\n".join(parts) + '\n    </div>\n  </article>')
@@ -516,13 +522,6 @@ def devlog_timeline(ctx: Ctx) -> str:
     toc.append("</ul>")
     return (style + '\n<div class="devlog">\n' + "\n".join(toc) + "\n" + controls +
             '\n<div class="dl-weeks">\n' + "\n".join(out) + "\n</div>\n</div>")
-
-
-def _dl_id(r: dict, inline: bool = False) -> str:
-    """Handoff docs keep their file id (the indie paper trail); commits and design calls show none."""
-    if r["kind"] != "handoff" or not r["id"]:
-        return ""
-    return f' <code class="dl-id">{esc(r["id"])}</code>' if inline else f'<span class="dl-cid"> · <code>{esc(r["id"])}</code></span>'
 
 
 def _webp_size(path: Path) -> tuple[int, int]:

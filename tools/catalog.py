@@ -139,7 +139,7 @@ def load_links(path: Path):
 
 
 DEVLOG_COLS = ["date", "kind", "tag", "id", "title", "summary", "image"]
-DEVLOG_KINDS = ("handoff", "commit", "design")
+DEVLOG_KINDS = ("task", "commit", "design")
 
 
 def load_devlog(path: Path):
@@ -163,6 +163,14 @@ def load_devlog(path: Path):
             raise DataError(f"{where}: tag is one word (it becomes a CSS class and a filter)")
     rows.sort(key=lambda r: r["date"])  # stable: order within a day is kept
     return rows, meta
+
+
+def devlog_webp(row: dict) -> str:
+    """Public file name for a devlog row's image: date + title slug, never the source id
+    (ids are internal spec names and must not show on the site, URLs included)."""
+    import re
+    slug = re.sub(r"[^a-z0-9]+", "-", row["title"].lower()).strip("-")[:48].rstrip("-")
+    return f"{row['date']}-{slug}.webp"
 
 
 def source_path(row: dict, roots: dict) -> Path:

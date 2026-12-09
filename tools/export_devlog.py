@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the dev timeline's images: data/devlog/thumbs/<name>.jpg -> assets/devlog/<name>.webp.
+"""Export the dev timeline's images: data/devlog/thumbs/<name>.jpg -> assets/devlog/<date>-<title>.webp.
 
 ONE job: turn every image named in data/devlog/timeline.txt into the WebP the devlog page serves.
 Run it after adding a row with an image (build.py stops on a row whose WebP is missing).
@@ -26,17 +26,18 @@ SRC, DST = ROOT / "data" / "devlog" / "thumbs", ROOT / "assets" / "devlog"
 
 def main() -> int:
     rows, _ = catalog.load_devlog(ROOT / "data" / "devlog" / "timeline.txt")
-    names = [r["image"] for r in rows if r["image"]]
+    pairs = [(r["image"], catalog.devlog_webp(r)) for r in rows if r["image"]]
+    names = [p[0] for p in pairs]
     check = "--check" in sys.argv
     if not check:
         from PIL import Image
         DST.mkdir(parents=True, exist_ok=True)
     done = 0
-    for name in names:
+    for name, out in pairs:
         src = SRC / name
         if not src.exists():
             raise SystemExit(f"timeline.txt names {name}, but {src} does not exist")
-        dst = DST / (Path(name).stem + ".webp")
+        dst = DST / out  # public name from date + title: the source id never reaches a URL
         fresh = dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
         if check:
             print(f"{'ok   ' if fresh else 'STALE'} {name}")
@@ -44,10 +45,12 @@ def main() -> int:
         if not fresh:
             Image.open(src).convert("RGB").save(dst, "webp", quality=82, method=6)
             done += 1
-    keep = {Path(n).stem + ".webp" for n in names}
+    keep = {p[1] for p in pairs}
     orphans = sorted(p.name for p in DST.glob("*.webp") if p.name not in keep) if DST.exists() else []
     if orphans:
-        print("orphan WebPs (no timeline row): " + ", ".join(orphans))
+        for o in orphans:  # a renamed title leaves its old WebP behind; it is generated, so drop it
+            (DST / o).unlink()
+        print(f"removed {len(orphans)} orphan WebP(s)")
     if not check:
         print(f"{len(names)} images, {done} exported -> {DST.relative_to(ROOT)}")
     return 0

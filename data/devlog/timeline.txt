@@ -1,12 +1,14 @@
-# Dev timeline — one row per entry, rendered by {{devlog}} into pages/devlog.html.
-# Imported 2026-12-08 from the user's "Parkour City Timeline" (built 2026-11-21 from docs/handoff,
-# the git log and project notes). Rows are in date order; order within a day is kept.
-#   kind  = handoff | commit | design    (design = a big design call, drawn as a highlighted row)
-#   tag   = the subject chip; the filter bar is built from the tags present here
-#   image = a file in data/devlog/thumbs/ (exported to assets/devlog/ by tools/export_devlog.py)
+# Dev timeline: one row per entry, rendered by {{devlog:facts}} / {{devlog:timeline}} (pages/devlog.html).
+# Started from the "Parkour City Timeline" (2026-10-08 .. 11-21), extended to 2026-12-08 from the game
+# repo's specs, design log and commits. GAME WORK ONLY: no site, itch, store or socials entries.
+#   kind  = task | commit | design    (task = one piece of work, written up before it was built;
+#                                       design = a big design call, drawn as the day's headline)
+#   tag   = one word; the filter bar is built from the tags present here
+#   id    = the source spec / log id, for tracing only. It is NEVER rendered: public titles are plain
+#           language, with no spec names, file names or code identifiers.
+#   image = a file in data/devlog/thumbs/ (<= 400 px wide; tools/export_devlog.py -> assets/devlog/)
 # Text is plain like every data file: [label](url), **bold** and `code` only. No '|' inside a cell.
-@commits = 166
-@built = 2026-11-21
+@built = 2026-12-08
 @header = date | kind | tag | id | title | summary | image
 2026-10-08 | commit | Movement | commit-2026-10-08-151 | First commit | "Pre-state machine, good feeling movement", then dive-dash sparks and wall-run charging.
 2026-10-09 | commit | Movement | commit-2026-10-09-152 | Slides, dashes, camera | Hockey slide, camera systems, stop-and-go dashes and jumpsquat.
@@ -14,172 +16,268 @@
 2026-10-13 | commit | Combat | commit-2026-10-13-154 | Melee particles and zipline | Particles for melee attacks and a working zipline.
 2026-10-20 | commit | Code | commit-2026-10-20-155 | Claude joins the project | First Claude commits: reload, anti-crowd steering and a refactor.
 2026-10-21 | commit | Combat | commit-2026-10-21-156 | Health and sword trails | Health system, QOL additions and sword trails finally working.
-2026-10-22 | design | Design | design-2026-10-22-158 | Project moved to threads | The classic chat project is upgraded; work starts going out as handoff docs.
+2026-10-22 | design | Design | design-2026-10-22-158 | Work moves to written specs | The chat project gets an upgrade. From here on, each piece of work starts as a short written spec.
 2026-10-22 | commit | Combat | commit-2026-10-22-157 | Pause menu and smooth melee | Pause menu, smoother melee, right-hand dash rework and a melee mobility nerf.
 2026-10-23 | commit | Look | commit-2026-10-23-159 | Swarm field and toon shader | Swarm density field, idle packs, big frame gains and the first toon shader.
-2026-10-24 | handoff | Movement | slide_rework | Player Crouch Slide Rework | Hockey stop becomes a long Power Slide that charges the dash meter.
-2026-10-24 | handoff | Enemies | spawner_threat_budget | Spawner Threat Budget & Enhanced Relocation | Swarm counts run on one threat budget, with a cap on Enhanced enemies.
-2026-10-24 | handoff | Enemies | ring_pulser | Ring Pulser Enemy & Dual-Gate Shockwave | Ring Pulser: a squash-and-stretch horde enemy that fires ring shockwaves.
-2026-10-24 | handoff | Enemies | conductor_enemy | Conductor Enemy, Flying Stalker AI & Pulser Pentagon Obstacle Course | Conductor: a flying Tesla-coil stalker that buffs nearby enemies.
-2026-10-24 | handoff | Enemies | heavy_conductor_buff | Heavy Shield Slam Rework & Conductor Roster Integration | Heavy's Shield Slam becomes a telegraph you punish by sliding under.
-2026-10-24 | handoff | City | city_blockout | City blockout (step 3 of docs/city_pipeline.md) | Real SF buildings from DataSF footprints stand on the Terrain3D hills.
-2026-10-24 | handoff | Look | city_outlines | City outlines at distance | Distant blocks read as clean comic outlines instead of scribble.
 2026-10-24 | commit | World | commit-2026-10-24-160 | Terrain3D arrives | Terrain3D 1.0.2 added, ahead of the real SF terrain.
+2026-10-24 | task | Movement | slide_rework | Crouch slide rework | Hockey stop becomes a long Power Slide that charges the dash meter.
+2026-10-24 | task | Enemies | spawner_threat_budget | Threat budget for the swarm | Swarm counts run on one threat budget, with a cap on Enhanced enemies.
+2026-10-24 | task | Enemies | ring_pulser | New enemy: the Ring Pulser | Ring Pulser: a squash-and-stretch horde enemy that fires ring shockwaves.
+2026-10-24 | task | Enemies | conductor_enemy | New enemy: the Conductor | Conductor: a flying Tesla-coil stalker that buffs nearby enemies.
+2026-10-24 | task | Enemies | heavy_conductor_buff | Heavy's Shield Slam rework | Heavy's Shield Slam becomes a telegraph you punish by sliding under.
+2026-10-24 | task | City | city_blockout | City blockout: real SF buildings | Real SF building footprints stand on the real hills.
+2026-10-24 | task | Look | city_outlines | Clean outlines at a distance | Distant blocks read as clean comic outlines instead of scribble.
 2026-10-25 | design | Design | design-2026-10-25-161 | Map locked: Twin Peaks to Coit Tower | 45-degree box along Market St at 1.5x scale, about 7.9 x 5.3 km in game. | map_area.jpg
-2026-10-25 | handoff | Sky | comic_sky | Comic paper daytime sky | Comic-paper daytime sky with crosshatching replaces the procedural sky. | comic_sky.jpg
-2026-10-25 | handoff | City | city_streets | City streets | Smooth real SF streets with curbs and sidewalks replace the bumpy lidar ground. | city_streets.jpg
-2026-10-25 | handoff | Sky | comic_sky_fix | Comic sky: fix moire and horizon smudge | Fixes the sky's moire shimmer and the horizon smudge. | comic_sky_fix.jpg
-2026-10-25 | handoff | City | city_streets_fixes | City streets fixes | Sidewalks meet building fronts, junction triangles gone, calmer road ink.
-2026-10-25 | handoff | World | ocean | Ocean | A cheap stylized sea runs from the bay out to the horizon. | ocean.jpg
-2026-10-25 | handoff | City | city_remap | City remap: Twin Peaks to the Ferry Building, rotated and squeezed | Map moves to a 45-degree box along Market St, Twin Peaks to the Ferry Building. | city_remap.jpg
-2026-10-25 | handoff | City | city_far_view | City far view: see the whole city from either end | See the whole city from either end with no hard edge. | city_far_view.jpg
-2026-10-25 | handoff | City | city_streets_remap_fix | City streets: remap fixes | Street cleanup on the rotated, squeezed map.
-2026-10-25 | handoff | Perf | crowd_batch_aabb | Crowd batch AABB (enemies vanishing on camera turn) | Far enemies stop vanishing when the camera turns.
-2026-10-25 | handoff | City | city_footprint_shrink | City: buildings 5% smaller on the new map | Every building 5% smaller so they stop overfilling blocks.
-2026-10-25 | handoff | Code | health_check | Health check (2026-10-25) | Enemy director created at load; the city becomes the main scene.
-2026-10-25 | handoff | Tools | city_building_editor | City: edit buildings in the editor | Click a building in the editor to move, rotate or scale it.
+2026-10-25 | task | Sky | comic_sky | Comic-paper sky | Comic-paper daytime sky with crosshatching replaces the procedural sky. | comic_sky.jpg
+2026-10-25 | task | City | city_streets | Real streets | Smooth real SF streets with curbs and sidewalks replace the bumpy lidar ground. | city_streets.jpg
+2026-10-25 | task | Sky | comic_sky_fix | Sky fixes: shimmer and horizon smudge | Fixes the sky's moire shimmer and the horizon smudge. | comic_sky_fix.jpg
+2026-10-25 | task | City | city_streets_fixes | Street fixes | Sidewalks meet building fronts, junction triangles gone, calmer road ink.
+2026-10-25 | task | World | ocean | The ocean | A cheap stylized sea runs from the bay out to the horizon. | ocean.jpg
+2026-10-25 | task | City | city_remap | New map: Twin Peaks to the Ferry Building | Map moves to a 45-degree box along Market St, Twin Peaks to the Ferry Building. | city_remap.jpg
+2026-10-25 | task | City | city_far_view | See the whole city | See the whole city from either end, with no hard edge. | city_far_view.jpg
+2026-10-25 | task | City | city_streets_remap_fix | Street cleanup on the new map | Streets cleaned up on the rotated, squeezed map.
+2026-10-25 | task | Perf | crowd_batch_aabb | Enemies stop vanishing | Far enemies no longer pop out of view when the camera turns.
+2026-10-25 | task | City | city_footprint_shrink | Buildings 5% smaller | Every building 5% smaller so they stop overfilling blocks.
+2026-10-25 | task | Code | health_check | Project health check | The enemy director is created at load, and the city becomes the main scene.
+2026-10-25 | task | Tools | city_building_editor | Editing buildings in the editor | Click a building in the editor to move, rotate or scale it.
 2026-10-26 | design | Design | design-2026-10-26-162 | Story and structure | Runs and issues, a mega boss per run, the cyborg kaiju killer, and the rat who owns it all.
-2026-10-26 | handoff | Combat | pump_charge | Pump shotgun charge shot | Pump shotgun charges while held and fires on release.
-2026-10-26 | handoff | Movement | movement_speed_caps | Movement speed caps and fixed dash steps | Readable speed caps and fixed dash steps for fighting on mega bosses.
+2026-10-26 | task | Combat | pump_charge | Pump shotgun charge shot | Pump shotgun charges while held and fires on release.
+2026-10-26 | task | Movement | movement_speed_caps | Speed caps and fixed dash steps | Readable speed caps and fixed dash steps for fighting on mega bosses.
 2026-10-28 | design | Design | design-2026-10-28-163 | Rescope to landmark zones | One mission zone per run, police-opened blocks, a boss at each landmark; melee is the main kit.
-2026-10-28 | handoff | Tools | city_kit_headless_bake | Handoff: kit pieces invisible in game after a headless bake | Fix for kit pieces vanishing after a headless bake.
-2026-10-28 | handoff | City | city_carve_cover | Carve cover: keep the 4 m terrain under every sidewalk | Terrain stays under every sidewalk near the player.
-2026-10-28 | handoff | City | city_terrain_spacing_fix | Terrain spacing fix (ground poking through sidewalks, inked all over) | Ground stops poking through sidewalks at 4 m terrain spacing.
-2026-10-28 | handoff | Movement | run_gear | Run gear | Tight Mario Odyssey-style running and jumping.
+2026-10-28 | task | Tools | city_kit_headless_bake | Fix: building pieces going missing | Building pieces no longer vanish after the city is rebuilt.
+2026-10-28 | task | City | city_carve_cover | Ground under every sidewalk | Terrain stays under every sidewalk near the player.
+2026-10-28 | task | City | city_terrain_spacing_fix | Ground stops poking through sidewalks | The ground no longer pokes through sidewalks and gets inked all over.
+2026-10-28 | task | Movement | run_gear | Running, Mario Odyssey style | Tight Mario Odyssey-style running and jumping.
 2026-10-29 | design | Design | design-2026-10-29-164 | Mission zone plan | Circled zones in order with landmarks, boss sizes and draft issues. | zone_plan.jpg
-2026-10-29 | handoff | Movement | gear_blend | Gear blend | Run-to-skate transitions blend like Mario on Galaxy ice.
-2026-10-29 | handoff | Movement | upright_stance | Upright stance | Body stays upright on slopes; only skating tilts.
-2026-10-29 | handoff | City | city_footprint_simplify | City: simplify the most awkward building shapes | The worst 10% of building shapes get simplified.
-2026-10-29 | handoff | Perf | city_kit_perf | City kit performance: piece shadows off, shorter kit range | Kit piece shadows off and shorter kit range to cut triangles.
-2026-10-29 | handoff | City | city_boulevards | City streets: Market St as one wide boulevard | Market St and Van Ness build as one wide two-way boulevard. | city_boulevards.jpg
-2026-10-29 | handoff | City | city_boulevards_priority | City streets: Market St as one solid road that wins its intersections | Market becomes one solid road that wins its intersections. | city_boulevards_priority.jpg
-2026-10-30 | handoff | Code | pre_handoff_cleanup | Pre-handoff cleanup | Code tidy before grind and gamepad work.
-2026-10-30 | handoff | Code | player_split | Player split | Player.gd loses ~450 lines; smoothing no longer depends on frame rate.
-2026-10-30 | handoff | UI | gamepad_support | Gamepad support | Full controller play, with the Switch 2 Pro Controller as the target.
-2026-10-30 | handoff | Movement | grind_core | Grind core | Sunset Overdrive-style auto-grab rail grinding.
-2026-10-30 | handoff | City | city_roads_buildings | City: buildings off the roads, and streets that stop short | Buildings pulled off the roads; streets stop short cleanly. | city_roads_buildings.jpg
-2026-10-30 | handoff | Code | move_contract | Move contract | New moves register with one call instead of edits in five places.
-2026-10-30 | handoff | City | city_divided_streets | City: divided streets as one road, and hollow sidewalk corners | Divided streets become one road; hollow sidewalk corners filled. | city_divided_streets.jpg
-2026-10-30 | handoff | Code | left_melee_split | Left melee split | Left melee component split up; Springboard Dart coil no longer hardcoded.
-2026-10-30 | handoff | Movement | grind_moves | Grind moves | Rail switch, on-rail tricks and wire grinding.
-2026-10-30 | handoff | City | city_rails | City rails | Roof rails you can tick per building or batch over a zone.
-2026-10-30 | handoff | City | street_rails | Street rails | Railings and overhead wires generated along real streets.
-2026-10-30 | handoff | Enemies | rocket_mortar_rats | Rocket and mortar rats | Bottle Rocket, Tracker and Roofer launcher rats join the horde.
-2026-10-31 | handoff | Perf | rail_mesh_diet | Rail mesh diet | Rail and wire geometry cut by 80%+ with no visible change.
-2026-10-31 | handoff | Code | rampage_split | Rampage split | Rampage component split; execute styles become data.
-2026-10-31 | handoff | Combat | rampage_enemy_fix | Rampage enemy fix | Rampage now damages every enemy type.
-2026-11-01 | handoff | Tools | road_edit_core | City: road edit core (data, edit layer, partial road bake) | Road edit data layer and partial road bake.
-2026-11-01 | handoff | Tools | road_edit_tools | City: road and intersection editing tools (City Edit "Road" mode) | Click a street or intersection in the editor to reshape it.
-2026-11-01 | handoff | Code | debugger_cleanup | Debugger cleanup | Debugger tab cleared except the two Terrain3D binary warnings.
-2026-11-01 | handoff | Combat | combo_meter_core | Combo meter core | Dash meter becomes the stacking 1x to 5x combo meter.
-2026-11-01 | handoff | UI | combo_meter_ui | Combo meter UI | Nx badge from the user's sketch, plus a kill feed.
-2026-11-01 | handoff | Combat | rope_combat_core | Rope combat core | The right-hand rope becomes a weapon with a priority target cone.
-2026-11-01 | handoff | Combat | rope_combat_plus | Rope combat plus | Spike Vault and more rope moves on top of the core.
-2026-11-01 | handoff | Combat | rope_dragnet | Rope Rampage: Dragnet | DRAGNET, the rope's own Rampage form.
-2026-11-02 | handoff | Combat | rope_anchor_removal | Remove the Heavy orbit (enemy anchor) | Cut the Heavy orbit after playtest.
-2026-11-02 | handoff | Combat | rope_melee_synergy | Rope and melee synergy | Rebalance after playtest so rope and melee loadouts feel even.
-2026-11-02 | handoff | Movement | slice_feel_pass | Slice feel pass | Smaller, slightly slower player so platforming matters before blockout.
-2026-11-02 | handoff | Movement | swing_arc | Swing arc | Left-hand swing becomes a wide real pendulum, from the user's sketch. | swing_arc.jpg
-2026-11-03 | design | Design | design-2026-11-03-165 | Vertical slice plan | Combat-first rule, the yard loop, and a 7-handoff roadmap to the first level.
-2026-11-03 | handoff | Tools | level_metrics_gym | Level metrics gym | Test scene that measures what the player can actually reach.
-2026-11-03 | handoff | Movement | movement_rescale | Movement rescale | Moves shrunk so the 60 m construction yard reads at its size.
-2026-11-03 | handoff | Tools | level_kit_core | Level kit core | Greybox prop kit for the first level, the Twin Peaks construction yard.
-2026-11-03 | handoff | Tools | prop_kit_fullsize | Prop kit fullsize | Greybox props scaled up to match the oversized city.
-2026-11-03 | handoff | Tools | prop_kit_tweaks | Prop kit tweaks | One-way bouncy roofs and other prop playtest fixes.
-2026-11-03 | handoff | Tools | level_kit_tools | Level kit tools | Level mode in City Edit to place and link props.
-2026-11-04 | handoff | Level | zone_scene_setup | Zone scene setup | The yard's own zone scene: lot picked, levelled, bounded, with entries. | zone_scene_setup.jpg
-2026-11-04 | handoff | Level | encounter_markers | Encounter markers | The yard becomes a playable issue: approach, horde, objective.
+2026-10-29 | task | Movement | gear_blend | Run-to-skate blending | Run-to-skate transitions blend like Mario on Galaxy ice.
+2026-10-29 | task | Movement | upright_stance | Standing upright on slopes | Body stays upright on slopes; only skating tilts.
+2026-10-29 | task | City | city_footprint_simplify | Simpler building shapes | The worst 10% of building shapes get simplified.
+2026-10-29 | task | Perf | city_kit_perf | Cheaper building pieces | Building pieces stop casting shadows and load over a shorter range.
+2026-10-29 | task | City | city_boulevards | Market St as one wide boulevard | Market St and Van Ness build as one wide two-way boulevard. | city_boulevards.jpg
+2026-10-29 | task | City | city_boulevards_priority | Market St wins its intersections | Market becomes one solid road that wins its intersections. | city_boulevards_priority.jpg
+2026-10-30 | task | Code | pre_handoff_cleanup | Code tidy | A tidy-up before grinding and gamepad work.
+2026-10-30 | task | Code | player_split | Player code split | The player script loses ~450 lines; smoothing no longer depends on frame rate.
+2026-10-30 | task | UI | gamepad_support | Gamepad support | Full controller play, with the Switch 2 Pro Controller as the target.
+2026-10-30 | task | Movement | grind_core | Rail grinding | Sunset Overdrive-style auto-grab rail grinding.
+2026-10-30 | task | City | city_roads_buildings | Buildings off the roads | Buildings pulled off the roads; streets stop short cleanly. | city_roads_buildings.jpg
+2026-10-30 | task | Code | move_contract | One way to add a move | New moves register with one call instead of edits in five places.
+2026-10-30 | task | City | city_divided_streets | Divided streets as one road | Divided streets become one road; hollow sidewalk corners filled. | city_divided_streets.jpg
+2026-10-30 | task | Code | left_melee_split | Left-hand melee cleanup | Left-hand melee code split up; the Springboard Dart coil is no longer hard-coded.
+2026-10-30 | task | Movement | grind_moves | Grind moves | Rail switch, on-rail tricks and wire grinding.
+2026-10-30 | task | City | city_rails | Roof rails | Roof rails you can tick per building or batch over a zone.
+2026-10-30 | task | City | street_rails | Street railings and wires | Railings and overhead wires generated along real streets.
+2026-10-30 | task | Enemies | rocket_mortar_rats | Rocket and mortar rats | Bottle Rocket, Tracker and Roofer launcher rats join the horde.
+2026-10-31 | task | Perf | rail_mesh_diet | Lighter rails and wires | Rail and wire geometry cut by 80%+ with no visible change.
+2026-10-31 | task | Code | rampage_split | Rampage cleanup | Rampage code split up; execute styles become data.
+2026-10-31 | task | Combat | rampage_enemy_fix | Rampage hits everything | Rampage now damages every enemy type.
+2026-11-01 | task | Tools | road_edit_core | Road editing, part 1 | Road edits saved as data, with a partial road rebuild.
+2026-11-01 | task | Tools | road_edit_tools | Road editing, part 2 | Click a street or intersection in the editor to reshape it.
+2026-11-01 | task | Code | debugger_cleanup | Warning cleanup | Editor warnings cleared, except two from the terrain plugin.
+2026-11-01 | task | Combat | combo_meter_core | Combo meter | Dash meter becomes the stacking 1x to 5x combo meter.
+2026-11-01 | task | UI | combo_meter_ui | Combo meter HUD | The Nx badge from my sketch, plus a kill feed.
+2026-11-01 | task | Combat | rope_combat_core | Rope combat | The right-hand rope becomes a weapon with a priority target cone.
+2026-11-01 | task | Combat | rope_combat_plus | More rope moves | Spike Vault and more rope moves on top of the core.
+2026-11-01 | task | Combat | rope_dragnet | Rope Rampage: Dragnet | DRAGNET, the rope's own Rampage form.
+2026-11-02 | task | Combat | rope_anchor_removal | Cutting the Heavy orbit | Cut the Heavy orbit after playtest.
+2026-11-02 | task | Combat | rope_melee_synergy | Rope and melee rebalance | Rebalance after playtest so rope and melee loadouts feel even.
+2026-11-02 | task | Movement | slice_feel_pass | Feel pass | Smaller, slightly slower player so platforming matters before blockout.
+2026-11-02 | task | Movement | swing_arc | Swing arc | The left-hand swing becomes a wide, real pendulum, from my sketch. | swing_arc.jpg
+2026-11-03 | design | Design | design-2026-11-03-165 | Vertical slice plan | Combat first, the yard loop, and a 7-step roadmap to the first level.
+2026-11-03 | task | Tools | level_metrics_gym | Movement test gym | Test scene that measures what the player can actually reach.
+2026-11-03 | task | Movement | movement_rescale | Movement rescale | Moves shrunk so the 60 m construction yard reads at its size.
+2026-11-03 | task | Tools | level_kit_core | Greybox level kit | Greybox prop kit for the first level, the Twin Peaks construction yard.
+2026-11-03 | task | Tools | prop_kit_fullsize | Bigger greybox props | Greybox props scaled up to match the oversized city.
+2026-11-03 | task | Tools | prop_kit_tweaks | Prop fixes from playtest | One-way bouncy roofs and other prop playtest fixes.
+2026-11-03 | task | Tools | level_kit_tools | Level editing tools | A Level mode in the city editor to place and link props.
+2026-11-04 | task | Level | zone_scene_setup | The yard gets its own scene | The yard's own zone scene: lot picked, levelled, bounded, with entries. | zone_scene_setup.jpg
+2026-11-04 | task | Level | encounter_markers | The yard becomes playable | The yard becomes a playable issue: approach, horde, objective.
 2026-11-06 | design | Design | design-2026-11-06-166 | Week goals: perf, tools, playtest | Optimise the city, verify edit tools, ship a playtest build, cheap foliage, modern-on-cel look.
-2026-11-06 | handoff | Movement | pole_climb_core | Pole climb core | Touch a pole in the air and shoot up it automatically.
-2026-11-06 | handoff | City | city_power_poles | City power poles | Wooden power pole lines along residential streets.
-2026-11-06 | handoff | Tools | edit_tools_verify | Edit tools verify | Plan to prove every City Edit and Level tool works in the real editor.
-2026-11-06 | handoff | Perf | perf_pass_1 | Performance pass 1: benchmark, road streaming, render scale | Benchmark, road streaming and render scale on the Renoir iGPU.
-2026-11-06 | handoff | Look | look_pass | Look pass | Roofs, walls and undersides separate in shade without losing the cel look. | look_pass.jpg
-2026-11-06 | handoff | Perf | perf_pass_2 | Performance pass 2: cheaper shadows and fisheye, streaming hitches, quality presets | About 3 ms of GPU freed with cheaper shadows and fisheye.
-2026-11-06 | handoff | Look | ground_material | Ground material | Ground gets inked texture up close and keeps the colour map far away. | ground_material.jpg
-2026-11-06 | handoff | City | city_street_trees | City street trees | Street trees: London planes, round canopies, palms on Dolores. | city_street_trees.jpg
-2026-11-06 | handoff | World | park_foliage | Park foliage | Parks get groves, lawns and woodland. | park_foliage.jpg
-2026-11-06 | handoff | Tools | tree_models | Tree models | Trees and grass become an editable glTF model library. | tree_models.jpg
-2026-11-06 | handoff | Sky | sky_presets | Sky presets | Fixed time-of-day presets: afternoon, SF sunset, midnight moon and more. | sky_presets.jpg
-2026-11-06 | handoff | World | street_lights | Street lights | Cobra-head lamps and Path of Gold posts light up night and dawn. | street_lights.jpg
-2026-11-06 | handoff | Sky | star_map | Star map | The real SF night sky, with the planets that were really up. | star_map.jpg
+2026-11-06 | task | Movement | pole_climb_core | Pole climbing | Touch a pole in the air and shoot up it automatically.
+2026-11-06 | task | City | city_power_poles | Power poles | Wooden power pole lines along residential streets.
+2026-11-06 | task | Tools | edit_tools_verify | Checking the editing tools | A plan to prove every city and level editing tool works in the real editor.
+2026-11-06 | task | Perf | perf_pass_1 | Performance pass 1 | Benchmark, road streaming and render scale on the Renoir iGPU.
+2026-11-06 | task | Look | look_pass | Look pass | Roofs, walls and undersides separate in shade without losing the cel look. | look_pass.jpg
+2026-11-06 | task | Perf | perf_pass_2 | Performance pass 2 | About 3 ms of GPU freed with cheaper shadows and fisheye.
+2026-11-06 | task | Look | ground_material | Ground texture | Ground gets inked texture up close and keeps the colour map far away. | ground_material.jpg
+2026-11-06 | task | City | city_street_trees | Street trees | Street trees: London planes, round canopies, palms on Dolores. | city_street_trees.jpg
+2026-11-06 | task | World | park_foliage | Park foliage | Parks get groves, lawns and woodland. | park_foliage.jpg
+2026-11-06 | task | Tools | tree_models | Tree and grass models | Trees and grass become an editable glTF model library. | tree_models.jpg
+2026-11-06 | task | Sky | sky_presets | Time-of-day presets | Fixed time-of-day presets: afternoon, SF sunset, midnight moon and more. | sky_presets.jpg
+2026-11-06 | task | World | street_lights | Street lights | Cobra-head lamps and Path of Gold posts light up night and dawn. | street_lights.jpg
+2026-11-06 | task | Sky | star_map | The real night sky | The real SF night sky, with the planets that were really up. | star_map.jpg
 2026-11-07 | design | Design | design-2026-11-07-167 | Time of day per level | Dawn tutorial, day, day, sunset, night; replays shift the sequence for freshness.
-2026-11-07 | handoff | World | foliage_fixes | Foliage fixes | Grass outline shimmer and see-through tree fixes for the playtest build. | foliage_fixes.jpg
-2026-11-07 | handoff | Movement | wall_jump_rework | Wall jump rework | Wall jump works every time you touch a wall in the air.
-2026-11-07 | handoff | Code | persist_fix | Persist fix | Relaunch puts you back where you stood, with Free Roam as you left it.
-2026-11-07 | handoff | Movement | tree_traversal | Tree traversal | Tree trunks become solid so you can wall jump off them.
-2026-11-07 | handoff | Movement | climb_props | Climb props | Street lamps become climbable poles with a perch on top.
-2026-11-07 | handoff | World | ambient_leaves | Ambient leaves | Leaves drift down from deciduous trees around the player.
-2026-11-07 | handoff | World | ambient_sky_life | Ambient sky life | Crow flocks, gulls, perched birds and airliners in the sky. | ambient_sky_life.jpg
-2026-11-07 | handoff | World | ambient_birds_pass2 | Ambient birds pass2 | Birds placed where they belong after playtest notes. | ambient_birds_pass2.jpg
-2026-11-07 | handoff | Sky | sky_clouds | Sky clouds | Puffy cel-shaded cumulus with a silver-lining rim. | sky_clouds.jpg
-2026-11-07 | handoff | Sky | sky_clouds_near | Sky clouds near | Near clouds stop looking like flat stickers overhead.
-2026-11-07 | handoff | World | grass_botw | Grass botw | Dense, patchy BotW-style grass carpet that doesn't flicker. | grass_botw.jpg
-2026-11-07 | handoff | World | grass_road_fix | Grass road fix | Grass stops growing through roads and sidewalks. | grass_road_fix.jpg
-2026-11-07 | handoff | World | sf_far_ring | Sf far ring | A fake Bay Area ring so the map no longer ends in a straight line. | sf_far_ring.jpg
-2026-11-08 | handoff | World | grass_interp_fix | Grass interp fix | Fixes grass flicker while running. | grass_interp_fix.jpg
-2026-11-08 | handoff | World | sf_far_ring_wide_bay | Sf far ring wide bay | The bay reads as a wide bay instead of a river. | sf_far_ring_wide_bay.jpg
-2026-11-08 | handoff | UI | main_menu_loading | Main menu loading | Main menu with Play Level and Free Roam, plus a loading screen.
-2026-11-08 | handoff | UI | menu_groups | Menu groups | Pause and debug menus split into collapsible groups.
-2026-11-08 | handoff | Sky | weather_rain_fog | Weather: rain + fog | Rain from sprinkle to downpour, with wet ground and fog.
-2026-11-08 | handoff | World | far_ring_flat_far_shore | Far ring flat far shore | Higher quality presets keep Low's nicer far shore. | far_ring_flat_far_shore.jpg
-2026-11-08 | handoff | Sky | weather_wind | Weather: wind fleck trails | Dust and paper flecks drifting on the wind.
-2026-11-08 | handoff | World | far_ring_unlit_far_land | Far ring unlit far land | All land outside SF becomes one unlit far layer. | far_ring_unlit_far_land.jpg
-2026-11-08 | handoff | UI | nav_map | Navigation map: minimap, full map, compass, beacons, Free Roam teleport | Minimap, full map, compass, beacons with drop pod and Free Roam teleport. | nav_map.jpg
-2026-11-08 | handoff | Look | quality_grade | Quality grade | Medium and High match the Low look the user tuned, plus shadows. | quality_grade.jpg
-2026-11-08 | handoff | Look | skid_marks | Skid marks | Old drift sparks become metal skid marks in the combo colours.
-2026-11-08 | handoff | Tools | playtest_build | Playtest build | One-zip Linux and Windows playtest builds with an itch.io page.
-2026-11-08 | handoff | UI | aspect_4_3 | 4:3 letterbox (graphics option) | Optional 4:3 letterbox mode.
-2026-11-08 | handoff | Audio | sound_pass1 | Sound pass 1: the Sfx system + core sounds | Sfx system that plays the user's own files, hooked to ~45 moments.
+2026-11-07 | task | World | foliage_fixes | Foliage fixes | Grass outline shimmer and see-through tree fixes for the playtest build. | foliage_fixes.jpg
+2026-11-07 | task | Movement | wall_jump_rework | Wall jump rework | Wall jump works every time you touch a wall in the air.
+2026-11-07 | task | Code | persist_fix | Pick up where you left off | Relaunch puts you back where you stood, with Free Roam as you left it.
+2026-11-07 | task | Movement | tree_traversal | Wall jumping off trees | Tree trunks become solid so you can wall jump off them.
+2026-11-07 | task | Movement | climb_props | Climbable street lamps | Street lamps become climbable poles with a perch on top.
+2026-11-07 | task | World | ambient_leaves | Falling leaves | Leaves drift down from deciduous trees around the player.
+2026-11-07 | task | World | ambient_sky_life | Birds and planes | Crow flocks, gulls, perched birds and airliners in the sky. | ambient_sky_life.jpg
+2026-11-07 | task | World | ambient_birds_pass2 | Birds, second pass | Birds placed where they belong after playtest notes. | ambient_birds_pass2.jpg
+2026-11-07 | task | Sky | sky_clouds | Clouds | Puffy cel-shaded cumulus with a silver-lining rim. | sky_clouds.jpg
+2026-11-07 | task | Sky | sky_clouds_near | Near clouds fix | Near clouds stop looking like flat stickers overhead.
+2026-11-07 | task | World | grass_botw | BotW-style grass | Dense, patchy BotW-style grass carpet that doesn't flicker. | grass_botw.jpg
+2026-11-07 | task | World | grass_road_fix | Grass off the roads | Grass stops growing through roads and sidewalks. | grass_road_fix.jpg
+2026-11-07 | task | World | sf_far_ring | The Bay Area past the map edge | A fake Bay Area ring so the map no longer ends in a straight line. | sf_far_ring.jpg
+2026-11-08 | task | World | grass_interp_fix | Grass flicker fix | Fixes grass flicker while running. | grass_interp_fix.jpg
+2026-11-08 | task | World | sf_far_ring_wide_bay | A wider bay | The bay reads as a wide bay instead of a river. | sf_far_ring_wide_bay.jpg
+2026-11-08 | task | UI | main_menu_loading | Main menu and loading screen | Main menu with Play Level and Free Roam, plus a loading screen.
+2026-11-08 | task | UI | menu_groups | Menu groups | Pause and debug menus split into collapsible groups.
+2026-11-08 | task | Sky | weather_rain_fog | Rain and fog | Rain from sprinkle to downpour, with wet ground and fog.
+2026-11-08 | task | World | far_ring_flat_far_shore | A nicer far shore | Higher quality presets keep Low's nicer far shore. | far_ring_flat_far_shore.jpg
+2026-11-08 | task | Sky | weather_wind | Wind flecks | Dust and paper flecks drifting on the wind.
+2026-11-08 | task | World | far_ring_unlit_far_land | One layer for far land | All land outside SF becomes one unlit far layer. | far_ring_unlit_far_land.jpg
+2026-11-08 | task | UI | nav_map | Map, minimap and compass | Minimap, full map, compass, beacons with drop pod and Free Roam teleport. | nav_map.jpg
+2026-11-08 | task | Look | quality_grade | Quality presets match the Low look | Medium and High match the Low look I tuned, plus shadows. | quality_grade.jpg
+2026-11-08 | task | Look | skid_marks | Skid marks | Old drift sparks become metal skid marks in the combo colours.
+2026-11-08 | task | Tools | playtest_build | Playtest builds | One-zip Linux and Windows playtest builds.
+2026-11-08 | task | UI | aspect_4_3 | 4:3 letterbox option | Optional 4:3 letterbox mode.
+2026-11-08 | task | Audio | sound_pass1 | Sound, part 1 | A sound system that plays my own sound files, hooked to ~45 moments.
 2026-11-09 | commit | Tools | commit-2026-11-09-168 | Playtest build pipeline | Playtest build pipeline and skid mark FX committed.
 2026-11-12 | commit | Audio | commit-2026-11-12-169 | Audio starts | First audio work committed.
 2026-11-13 | design | Design | design-2026-11-13-170 | Art style audit | Direction D (one rulebook) with a Silver Age colour skin and Neon Pop lines.
-2026-11-13 | handoff | Audio | speed_whoosh | Sound: dynamic speed wind whoosh | Procedural wind whoosh driven by air speed.
-2026-11-13 | handoff | City | freeway_bridge | Freeways + Bay Bridge | Elevated freeways and the Bay Bridge run through the city. | freeway_bridge.jpg
-2026-11-13 | handoff | Look | look_rules | Look rules | Art style direction D: same art, one rulebook. | look_rules.jpg
-2026-11-13 | handoff | City | freeway_bridge_fix | Freeway fix: terrain fit, overlapping roads, floating columns | Freeway fixes: terrain fit, overlapping roads, floating columns.
-2026-11-13 | handoff | Look | palette_v1 | Palette v1 | One palette resource holding every chosen colour by role. | palette_v1.jpg
-2026-11-13 | handoff | City | freeway_bridge_fix2 | Freeway fix 2: stacked decks, ramp joins, lane drops, bridge towers | Stacked decks, ramp joins and lane drops fixed.
-2026-11-13 | handoff | City | freeway_approach_simplify | Simplify the Bay Bridge approach | The Bay Bridge approach tangle simplified. | freeway_approach_simplify.jpg
-2026-11-13 | handoff | Look | terrain_paint | Terrain paint | Terrain colour map cleaned up in two passes. | terrain_paint.jpg
-2026-11-13 | handoff | Look | ground_edges | Ground edges | The ground's 4 m colour squares get soft edges up close. | ground_edges.jpg
-2026-11-13 | handoff | Enemies | siege_wrecker | Siege engine 1: the Wrecker | First siege engine: the Wrecker, a 24 m demolition tractor. | siege_wrecker.jpg
+2026-11-13 | task | Audio | speed_whoosh | Wind whoosh at speed | Procedural wind whoosh driven by air speed.
+2026-11-13 | task | City | freeway_bridge | Freeways and the Bay Bridge | Elevated freeways and the Bay Bridge run through the city. | freeway_bridge.jpg
+2026-11-13 | task | Look | look_rules | One look rulebook | Art style direction D: same art, one rulebook. | look_rules.jpg
+2026-11-13 | task | City | freeway_bridge_fix | Freeway fixes | Freeway fixes: terrain fit, overlapping roads, floating columns.
+2026-11-13 | task | Look | palette_v1 | One colour palette | One palette holding every chosen colour by role. | palette_v1.jpg
+2026-11-13 | task | City | freeway_bridge_fix2 | Freeway fixes, round 2 | Stacked decks, ramp joins and lane drops fixed.
+2026-11-13 | task | City | freeway_approach_simplify | A simpler Bay Bridge approach | The Bay Bridge approach tangle simplified. | freeway_approach_simplify.jpg
+2026-11-13 | task | Look | terrain_paint | Terrain colours | Terrain colour map cleaned up in two passes. | terrain_paint.jpg
+2026-11-13 | task | Look | ground_edges | Softer ground edges | The ground's 4 m colour squares get soft edges up close. | ground_edges.jpg
+2026-11-13 | task | Enemies | siege_wrecker | Siege engine: the Wrecker | First siege engine: the Wrecker, a 24 m demolition tractor. | siege_wrecker.jpg
 2026-11-14 | design | Design | design-2026-11-14-171 | Moveset overlap audit | One move per job; candidates to cut proposed.
-2026-11-14 | handoff | Sky | thin_fog | Thin fog | Thin fog to stop downtown washing out (rejected as too clear). | thin_fog.jpg
-2026-11-14 | handoff | Sky | haze_fog | Haze fog | Haze that levels off, replacing thin fog. | haze_fog.jpg
-2026-11-14 | handoff | Code | zero_warnings | Zero warnings | GDScript warnings down to zero by fixing the code.
-2026-11-14 | handoff | UI | fonts_ui | Fonts UI (Funk Overdrive) | One type system across menu, HUD and debug (Funk Overdrive). | fonts_ui.jpg
-2026-11-14 | handoff | UI | combo_style_revision | Combo and style revision | Kill words and move names become pop words around the player.
-2026-11-14 | handoff | UI | pop_words_polish | Pop words polish | Pop words get thick ink so they sit in the cel world.
-2026-11-14 | handoff | UI | hud_ink | HUD ink (charge bars + rest of the UI) | Every HUD meter and panel follows the print ink rules.
-2026-11-14 | handoff | Perf | perf_regression | Perf regression: find and fix what got slower since the terrain_paint commit | Bisected and fixed what got slower since the terrain changes.
-2026-11-14 | handoff | UI | fonts_disco | Fonts disco (Type v2 "Disco Inline") + merged kill words | Type v2 "Disco Inline", slicker and funkier.
-2026-11-14 | handoff | UI | hud_metal_fire | HUD: metal Nx digit, bar fire, thinner stars, action cam top right | Metal Nx digit, fire on the bar, thinner stars. | hud_metal_fire.jpg
-2026-11-14 | handoff | UI | map_info_tod | Map: location readout, time of day, comic print look | Location readout, time of day and comic print look on the minimap. | map_info_tod.jpg
-2026-11-14 | handoff | Combat | enemy_combo_pass | Enemy combo pass | Every enemy but the Heavy can be stunned, launched and juggled.
-2026-11-15 | handoff | UI | title_backdrop_live | Title backdrop live | Title backdrop that looks exactly like a gameplay frame. | title_backdrop_live.jpg
-2026-11-15 | handoff | Look | wide_focus | Wide focus: the 4:3 look at full screen | The 4:3 arcade-racer feel at full screen, without bars.
-2026-11-15 | handoff | UI | dash_hud | Dash HUD: moto cluster + rear-view mirror | Moto cluster HUD and rear-view mirror, like a vehicle through a helmet. | dash_hud.jpg
-2026-11-15 | handoff | UI | mirror_position | Mirror position sliders | Sliders to move the rear-view mirror to the top right.
-2026-11-15 | handoff | Enemies | siege_wrecker_fix1 | Wrecker fixes 1: shading, V arms, a heavy ball, crew pacing | Wrecker fixes: toon shading, V arms, heavy ball, crew pacing.
-2026-11-15 | handoff | Movement | skate_core | Skate core: one carve model | Skating carves again with one carve model.
-2026-11-15 | handoff | Movement | skate_rules | Skate rules: skate whenever rolling | You're on skates whenever you're rolling.
-2026-11-15 | handoff | Movement | skate_tuning | Skate tuning: speed back | Skating is faster than running again; slide bursts launch.
-2026-11-15 | handoff | Look | launcher_vortex | Launcher suction vortex | A faint ground vortex when the Launcher pulls enemies in.
-2026-11-17 | handoff | Combat | tap_dodge | Tap dodge + perfect dodge | Tap for a free invulnerable dodge, hold for the full dash, plus perfect dodge.
-2026-11-17 | handoff | Look | neon_particles | Neon Holo particles | Particles become solid Neon Holo shapes. | neon_particles.jpg
-2026-11-17 | handoff | Perf | occluders | Occluders: make occlusion culling pay off | Occluders so occlusion culling actually pays off.
+2026-11-14 | task | Sky | thin_fog | Thin fog | Thin fog to stop downtown washing out (rejected as too clear). | thin_fog.jpg
+2026-11-14 | task | Sky | haze_fog | Haze | Haze that levels off, replacing thin fog. | haze_fog.jpg
+2026-11-14 | task | Code | zero_warnings | Zero code warnings | Code warnings down to zero by fixing the code.
+2026-11-14 | task | UI | fonts_ui | One type system | One type system across menu, HUD and debug (Funk Overdrive). | fonts_ui.jpg
+2026-11-14 | task | UI | combo_style_revision | Pop words | Kill words and move names become pop words around the player.
+2026-11-14 | task | UI | pop_words_polish | Pop words polish | Pop words get thick ink so they sit in the cel world.
+2026-11-14 | task | UI | hud_ink | HUD ink | Every HUD meter and panel follows the print ink rules.
+2026-11-14 | task | Perf | perf_regression | Finding a slowdown | Tracked down and fixed what got slower after the terrain changes.
+2026-11-14 | task | UI | fonts_disco | New type: Disco Inline | Type v2, slicker and funkier, with the kill words merged.
+2026-11-14 | task | UI | hud_metal_fire | HUD: metal digits and bar fire | Metal Nx digit, fire on the bar, thinner stars. | hud_metal_fire.jpg
+2026-11-14 | task | UI | map_info_tod | Minimap: location and time of day | Location readout, time of day and comic print look on the minimap. | map_info_tod.jpg
+2026-11-14 | task | Combat | enemy_combo_pass | Juggling enemies | Every enemy but the Heavy can be stunned, launched and juggled.
+2026-11-15 | task | UI | title_backdrop_live | Live title screen | Title backdrop that looks exactly like a gameplay frame. | title_backdrop_live.jpg
+2026-11-15 | task | Look | wide_focus | The 4:3 look at full screen | The 4:3 arcade-racer feel at full screen, without bars.
+2026-11-15 | task | UI | dash_hud | Dash HUD and rear-view mirror | Moto cluster HUD and rear-view mirror, like a vehicle through a helmet. | dash_hud.jpg
+2026-11-15 | task | UI | mirror_position | Mirror position | Sliders to move the rear-view mirror to the top right.
+2026-11-15 | task | Enemies | siege_wrecker_fix1 | Wrecker fixes | Wrecker fixes: toon shading, V arms, heavy ball, crew pacing.
+2026-11-15 | task | Movement | skate_core | Skating: one carve model | Skating carves again with one carve model.
+2026-11-15 | task | Movement | skate_rules | Skate whenever rolling | You're on skates whenever you're rolling.
+2026-11-15 | task | Movement | skate_tuning | Skating gets its speed back | Skating is faster than running again; slide bursts launch.
+2026-11-15 | task | Look | launcher_vortex | Launcher vortex | A faint ground vortex when the Launcher pulls enemies in.
+2026-11-17 | task | Combat | tap_dodge | Tap dodge and perfect dodge | Tap for a free invulnerable dodge, hold for the full dash, plus perfect dodge.
+2026-11-17 | task | Look | neon_particles | Neon Holo particles | Particles become solid Neon Holo shapes. | neon_particles.jpg
+2026-11-17 | task | Perf | occluders | Occlusion culling that pays off | Occluders placed so hidden buildings actually stop drawing.
 2026-11-18 | design | Design | design-2026-11-18-172 | Stay on Godot 4.7.1 | 4.8 is beta and its texture streaming skips the Compatibility renderer.
 2026-11-20 | design | Design | design-2026-11-20-173 | Engine layer goal | After the slice, extract tools, Blender workflows and skills into a reusable engine layer.
-2026-11-20 | handoff | Look | hatch_distance_fade | Hatch distance fade | Crosshatch fades out past a tunable range.
-2026-11-20 | handoff | Enemies | foreman_basic | Foreman (basic horde boss) | Foreman: a hard-hat rat boss with a megaphone who shouts orders.
-2026-11-20 | handoff | Tools | tree_edit_setup | Tree edit setup | /tree command: Claude edits one tree at a time in Blender. | tree_edit_setup.jpg
-2026-11-20 | handoff | Tools | facade_builder | Facade builder | Claude Code builds facade kits in Blender from a short spec.
-2026-11-20 | handoff | Tools | tools_contract | Tools contract | TOOLS.md map of every custom tool, plus the rules they follow.
-2026-11-20 | handoff | City | facade_zone1_kits | Facade zone1 kits | Victorian and Edwardian kits fit Zone 1 and are ready for destruction.
-2026-11-20 | handoff | City | facade_destruction_set | Facade destruction set | Damaged wall pieces made with the facade tool.
-2026-11-20 | handoff | City | facade_depth_pass | Facade depth pass | Pilasters and depth from the old kit pieces come back to the facades.
+2026-11-20 | task | Look | hatch_distance_fade | Crosshatch fade | Crosshatch fades out past a tunable range.
+2026-11-20 | task | Enemies | foreman_basic | Horde boss: the Foreman | Foreman: a hard-hat rat boss with a megaphone who shouts orders.
+2026-11-20 | task | Tools | tree_edit_setup | Editing trees with Claude | A command where Claude edits one tree at a time in Blender. | tree_edit_setup.jpg
+2026-11-20 | task | Tools | facade_builder | Facade builder | Claude Code builds facade kits in Blender from a short spec.
+2026-11-20 | task | Tools | tools_contract | A map of every tool | One document listing every custom tool and the rules they follow.
+2026-11-20 | task | City | facade_zone1_kits | Facade kits for Zone 1 | Victorian and Edwardian kits fit Zone 1 and are ready for destruction.
+2026-11-20 | task | City | facade_destruction_set | Damaged facades | Damaged wall pieces made with the facade tool.
+2026-11-20 | task | City | facade_depth_pass | Facade depth pass | Pilasters and depth from the old kit pieces come back to the facades.
 2026-11-21 | design | Design | design-2026-11-21-174 | Co-op plan | Client-owned movement, host-owned world, 7 phases.
-2026-11-21 | handoff | Tools | replay_capture | Replay capture: record the last few seconds, replay them headless | F7 saves the last 6 s; headless replay and drift trace.
-2026-11-21 | handoff | City | landmark_core | Landmark core | Real landmarks on real lots; the Transamerica Pyramid comes first.
-2026-11-21 | handoff | City | transamerica_facade | Transamerica facade | The Transamerica Pyramid gets its real quartz bands and look.
+2026-11-21 | task | Tools | replay_capture | Replay capture | A key saves the last 6 seconds; replays run without a window and trace any drift.
+2026-11-21 | task | City | landmark_core | Landmarks | Real landmarks on real lots; the Transamerica Pyramid comes first.
+2026-11-21 | task | City | transamerica_facade | Transamerica Pyramid | The Transamerica Pyramid gets its real quartz bands and look.
+2026-11-21 | task | City | fremont_181 | 181 Fremont | A dark-glass faceted tower with its spire goes up at Fremont and Howard. | fremont_181.jpg
+2026-11-21 | task | City | salesforce_tower | Salesforce Tower | The tallest thing on the map: a rounded white obelisk with its fins running past the roof. | salesforce_tower.jpg
+2026-11-21 | task | City | skybridges | Skybridges | The raised footbridges, from Embarcadero Center to Yerba Buena and Mission Bay.
+2026-11-22 | task | Tools | building_damage_gun | A gun for testing building damage | A Free Roam-only debug gun: shoot any building to see its health and damage stage.
+2026-11-22 | task | City | city_damage_visuals | Buildings take visible damage | Walls swap to damaged pieces, then the building sinks, shakes and drops into a dust cloud.
+2026-11-22 | task | City | ferry_building | Ferry Building | The arcaded hall and its clock tower stand at the foot of Market St. | ferry_building.jpg
+2026-11-22 | task | City | sutro_tower | Sutro Tower | The three-legged antenna tower, tallest thing on the western skyline. | sutro_tower.jpg
+2026-11-22 | task | World | tree_sway | Trees that sway | Trees rock in normal wind, with gusts you can watch roll down a row.
+2026-11-22 | task | Look | building_silhouettes | Outline-only buildings | An option for a calmer city: buildings keep only their outer ink outline.
+2026-11-23 | task | City | painted_roads | Painted roads | Streets become paint on the ground, with clean intersections and rounded kerbs.
+2026-11-23 | task | City | roof_props | Rooftop props | Every roof gets rails, poles and anchors laid out for the moveset.
+2026-11-24 | task | World | street_hydrants | Fire hydrants | Hydrants on every sidewalk, breakable into geysers up close.
+2026-11-27 | design | Design | design-2026-11-27-0 | Who knocks buildings down | The swarm only scuffs buildings; bringing one down takes a big siege enemy.
+2026-11-27 | task | City | coit_tower_redo | Coit Tower | Coit Tower on Telegraph Hill, on the second try: the first one read as a lighthouse. | coit_tower.jpg
+2026-11-27 | task | City | city_damage_polish | Building damage, polished | Debris matches the material, wood for Victorians and glass for towers, and the debug clutter is gone. | city_damage_polish.jpg
+2026-11-27 | task | Enemies | enemy_building_damage | Enemies damage buildings | The swarm scuffs walls; the big siege enemies bring buildings down.
+2026-11-27 | task | City | road_markings | Road markings | Comic crosswalks, stop bars, big STOP letters and centre lines.
+2026-11-27 | task | Perf | stream_smooth | Smoother streaming | Moving through the city feels as smooth as standing still.
+2026-11-27 | task | Tools | street_props_core | One street prop system | Hand-placed and auto-placed street props become the same thing.
+2026-11-27 | task | World | street_signals | Traffic lights and stop signs | Signals on the big crossings cycle and glow at night; stop signs on the grid.
+2026-11-28 | task | Perf | bake_timing_quickwins | Faster city builds, part 1 | The city rebuild reports what each stage costs and stops doing work twice.
+2026-11-28 | task | Perf | roof_plan_speed | Faster city builds, part 2 | Planning the rooftops goes from most of the build to a fraction of it.
+2026-11-28 | task | Perf | roof_plan_threads | Faster city builds, part 3 | Rooftop planning runs on several threads.
+2026-11-28 | task | Perf | chunk_save_threads | Faster city builds, part 4 | Saving the city chunks moves off the main thread.
+2026-11-28 | task | Movement | camera_follow | Platformer camera | A 3D Mario-style camera that eases in behind you; your own look input always wins.
+2026-11-28 | task | Level | camera_volumes | Camera zones | Level areas that take over the camera: zoom in, frame a boss or ride a dolly track.
+2026-11-28 | task | Tools | camera_volume_tools | Placing camera zones | Camera zones are placed in the level editor like encounter markers.
+2026-11-28 | task | Sky | day_cycle | A running day cycle | In Free Roam the time of day runs on its own: 12 game hours in 6 minutes.
+2026-11-28 | task | Code | anim_table_core | Animation table | Which animation plays, and how long each change blends, lives in one data table.
+2026-11-28 | task | Tools | char_pipeline_core | Character pipeline | A repeatable path for characters from Blender into the game, starting with a mannequin.
+2026-11-28 | task | Movement | player_anim_hookup | The player gets a body | A mannequin replaces the capsule, animated for running, skating, jumping, wall runs and grinds.
+2026-11-28 | task | City | oracle_park_core | Oracle Park | The ballpark at true size: brick arcade, raked decks and the right-field wall.
+2026-11-28 | task | City | oracle_park_details | Oracle Park details | Light towers, the giant Coke bottle and the glove, so it reads as Oracle Park from across town.
+2026-11-28 | task | Movement | rail_cross_core | Rail vault | Hit a rail across instead of along it and you vault it instead of grinding.
+2026-11-28 | task | Movement | rail_cross_bar | Bar swing on wires | Fly into a wire across it and swing round it like a gymnastics high bar.
+2026-11-28 | task | Movement | rope_tug_core | Rope tug launch | The left rope on a grapple point catches, yanks and launches you.
+2026-11-28 | task | Movement | rope_tug_feel | Rope tug, feel pass | A camera thump on the catch, a kick on the yank, and a new ring colour for tug points.
+2026-11-28 | task | City | salesforce_park_core | Salesforce Transit Center | The long transit centre behind Salesforce Tower, with its rooftop deck.
+2026-11-28 | task | Level | salesforce_park_deck | Salesforce Park | The rooftop park becomes a parkour playground: loop walk, amphitheatre and a glass funnel to slide down.
+2026-11-28 | task | World | south_unsqueeze_map | The south at true size | The south of the map stops being squeezed, so the ballpark and Mission Bay get their real depth.
+2026-11-28 | task | World | south_unsqueeze_rebake | Rebuilding the south | Roads, terrain, freeways and props rebuilt on the unsqueezed map.
+2026-11-28 | task | City | wire_routes | Real trolley routes | Where each Muni trolley line really goes, from open map data.
+2026-11-28 | task | City | wire_graph_core | Trolley wires that connect | Wires curve through junctions, and every stretch hangs from a pole or span.
+2026-11-28 | task | City | wire_graph_ends | Trolley wire ends | Turnaround loops, end poles and junction hardware, so every wire end looks deliberate.
+2026-11-28 | task | World | street_construction | Roadwork sites | Cones, barricades and a mini digger to kick and climb.
+2026-11-29 | task | World | golden_gate | Golden Gate Bridge | The bridge on the northern horizon, seen across the water from the hills.
+2026-11-29 | task | Perf | prop_live_diet | Street prop diet, part 1 | Litter only becomes kickable up close, and small props stop drawing far away.
+2026-11-29 | task | Perf | prop_simplify | Street prop diet, part 2 | Lighter models for the props placed hundreds of times, like hydrants.
+2026-11-29 | task | Perf | prop_merge | Street prop diet, part 3 | Each chunk draws its street props in one or two calls instead of 25 to 35.
+2026-11-29 | task | World | litter_deep | Litter where it belongs | Litter collects between buildings, in yards and alleys, not in a line along every curb.
+2026-11-29 | task | Perf | range_diet | Shorter draw ranges | More frames everywhere for a small quality cost; distant towers stop casting shadows.
+2026-11-29 | task | Movement | wire_sag_core | Wires that give | Wires dip under you, bounce when you grab them and slingshot you off.
+2026-11-29 | task | Look | wire_sag_visual | Wires that bend | The wire you hang from visibly bends and twangs back.
+2026-11-30 | design | Design | design-2026-11-30-1 | An evacuated city | Not a wasteland: the city is evacuated, the trains are hijacked, cars are abandoned, and the damage grows toward downtown.
+2026-11-30 | design | Design | design-2026-11-30-2 | Hotspot missions | The yard felt unfocused, so it becomes a Warriors-style fight over hotspots. Losing one is not game over.
+2026-11-30 | task | World | far_ring_refresh | Refreshing the map edge | The stand-in blocks past the edge pick up the real city palette.
+2026-11-30 | task | World | band_data | The real city past the edge, part 1 | Real building footprints and streets in a band past every map edge.
+2026-11-30 | task | City | band_buildings | The real city past the edge, part 2 | Real buildings past the edge, drawn with the same far look as the city.
+2026-11-30 | task | Perf | band_lod | The real city past the edge, part 3 | A cheap far copy of those buildings, swapped in away from the camera.
+2026-11-30 | task | City | band_roads | The real city past the edge, part 4 | Real streets painted past the edge, fading out.
+2026-11-30 | task | Tools | map_surround_bake | A map picture of the wider city | A coarser map picture covering 2.5 km past the play area.
+2026-11-30 | task | UI | map_surround_ui | The full map goes past the edge | The full map carries on into the rest of the city, dimmed outside the play area.
+2026-11-30 | task | World | car_kit | Abandoned cars | Parked, dented and crashed cars, built like every other street prop. | car_kit.jpg
+2026-11-30 | task | World | car_placement | Cars across the city | Abandoned cars line the streets, and the wrecks get worse toward downtown.
+2026-11-30 | task | City | train_routes | The F-line route | The F-line streetcar route as one smooth loop, Castro to the Embarcadero.
+2026-11-30 | task | World | train_core | Hijacked streetcars | Hijacked F-line trains race the loop and never stop.
+2026-11-30 | task | Movement | train_ride | Train surfing | Grab a passing streetcar and surf its roof down Market St.
+2026-11-30 | task | Enemies | enemy_alarm | Packs join the fight | Nearby packs join in and flank instead of waiting their turn.
+2026-12-01 | commit | Code | commit-2026-12-01-0 | Trying other AI models | Codex, then DeepSeek through OpenRouter, take a turn at the code next to Claude.
+2026-12-01 | task | Combat | mission_core | Hotspot missions | The yard becomes a fight over hotspots under attack; race between them to hold them.
+2026-12-01 | task | Level | yard_outposts | Yard outposts | The yard grows into a battlefield of hand-built outposts with high ground.
+2026-12-01 | task | Enemies | mission_spawning | Rats arrive as squads | Rats march in from gates as squads with orders and mass on front lines. Siege captains still to come.
+2026-12-01 | task | Look | salesforce_park_glass | Salesforce Park glass | The park's glass matches the tower's: tilt, shine and lit windows at night.
+2026-12-01 | task | Enemies | foreman_fix1 | Foreman fixes | One order moves up to 40 rats, and the BRACE wall forms as a curved phalanx.
+2026-12-01 | task | Enemies | siege_wrecker_fix3 | Wrecker fixes, round 3 | The crew spills from the windows, and the deck is full from the start.
+2026-12-01 | task | Tools | rail_cross_course | A test lane for rail moves | A lane on the test course to try the vault and the bar swing.
+2026-12-02 | task | Movement | landing_chain | Landing chain | Clean, straight landings pay meter and boost the next jump.
+2026-12-03 | task | UI | menu_regroup | Menus regrouped | Pause and debug menu controls sorted by importance.
+2026-12-04 | task | City | city_hall | City Hall | Beaux-Arts City Hall replaces a flat box in Civic Center. | city_hall.jpg
+2026-12-04 | task | Movement | jump_chain | Triple jump | The second and third jumps of a clean chain launch instantly, with extra height.
+2026-12-04 | task | Movement | jump_chain_anim | Triple jump animations | A clip for each jump in the chain. | jump_chain.jpg
+2026-12-04 | task | Movement | skate_blendspace | Skating that responds | How hard you push, the slope and your speed all shape the skating stroke.
+2026-12-05 | design | Design | design-2026-12-05-3 | Animation style | Mario timing, Jack restraint: short anticipation, hard contact, a settle, and no constant wobble.
+2026-12-05 | task | Tools | anim_rebuild_core | Animation rebuild | Clip edits are kept as data on frozen base clips, so fixes stop stacking up.
+2026-12-05 | task | Tools | anim_lint | Animation checker | One command lists broken clips: loop seams, pops, jitter, feet through the floor.
+2026-12-05 | task | Movement | anim_clip_fixes | Animation clip fixes | The measured clip problems fixed, each one a single line that can be undone.
+2026-12-05 | task | Movement | anim_blend_fixes | Smoother animation blends | The worst pops between clips become readable motion.
+2026-12-05 | task | Movement | anim_hang_grip | Hang grips | Hands grip in front of the face, so wires and ropes stop running through the head.
+2026-12-05 | task | Look | anim_style_trial | Animation style trial | Testing a hand-keyed animation library against the current set.
+2026-12-05 | task | City | open_areas | Open spaces, mapped | Every gap in the city, from block interiors to plazas, park clearings and alleys, mapped and typed.
+2026-12-05 | task | World | open_area_props | Park and plaza furniture | Benches, planters and picnic spots placed into those open spaces.
+2026-12-05 | task | World | prop_coherence | Street props in stages | Props go down in five ordered stages, so streets read as lived-in, not scattered.
+2026-12-06 | commit | Release | commit-2026-12-06-1 | SF Beta build | The first public build: free roam and parkour across SF with sound on. Combat is greyed out while it is under construction.
+2026-12-07 | design | Design | design-2026-12-07-4 | The hero is a cyborg cat | The main character becomes a cyborg cat.
+2026-12-06 | task | UI | pause_camera | Photo-mode pause | Pausing freezes the world exactly as lit, with a small corner menu: drag to orbit the camera, or step forward one frame at a time.
+2026-12-08 | design | Design | design-2026-12-08-0 | Flying the pause camera | Hold right-click and use WASD to fly the paused camera, like the Godot editor's viewport.
