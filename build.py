@@ -64,6 +64,13 @@ ITCH_PAGES, ITCH_OUT = ROOT / "itch-pages", ROOT / "itch-out"
 SITE_URL = "https://catastropheworks.com/"
 ITCH_SHORT_MAX = 120
 STATIC = ["assets", "favicon.png", "favicon.svg", "_headers"]
+# Share card (og:image on every page). Composed in ../assets (spec assets/specs/og-card.json, picked
+# 2026-12-09 from previews/og-card-r1) and copied in at build time, so the site never holds a second copy.
+# PNG on purpose: link-card fetchers (Bluesky's included) want PNG/JPEG, not webp.
+OG_IMAGE_SRC = ROOT.parent / "assets" / "out" / "og-card.png"
+OG_IMAGE = "assets/og-card.png"
+OG_IMAGE_ALT = ("The Catastrophe Works block-C mark and name in black on a pale paper field, above the line "
+                "Games and Godot tools. Built by hand, tested in-engine.")
 
 NAV = [("games", "Games", "games.html"),
        ("tools", "Tools", "tools.html"),
@@ -79,6 +86,14 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="@TITLE@">
 <meta property="og:description" content="@DESC@">
 <meta property="og:site_name" content="Catastrophe Works">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@URL@">
+<meta property="og:image" content="@OGIMG@">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="@OGALT@">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ece6d8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" sizes="32x32">
@@ -479,6 +494,9 @@ def main() -> None:
             shutil.copytree(src, OUT / name)
         elif src.exists():
             shutil.copy2(src, OUT / name)
+    if not OG_IMAGE_SRC.exists():
+        raise SystemExit(f"share card missing: {OG_IMAGE_SRC} (run assets/compose.py assets/specs/og-card.json)")
+    shutil.copy2(OG_IMAGE_SRC, OUT / OG_IMAGE)
 
     drafts = 0
     seen = {k: set() for k in Ctx("none").used}
@@ -500,6 +518,8 @@ def main() -> None:
             else meta["title"])
         html = (HEAD.replace("@TITLE@", esc(title)).replace("@DESC@", esc(meta.get("desc", "")))
                 .replace("@NAV@", nav_html(meta.get("nav")))
+                .replace("@URL@", SITE_URL + ("" if page.name == "index.html" else page.name))
+                .replace("@OGIMG@", SITE_URL + OG_IMAGE).replace("@OGALT@", esc(OG_IMAGE_ALT))
                 + body.rstrip() + "\n" + foot)
         (OUT / page.name).write_text(html, encoding="utf-8")
         n = body.count('class="draft"')
