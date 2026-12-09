@@ -1,7 +1,7 @@
 # facts/toon-ink.txt — the Toon Ink spec block on tools.html.
 @aria = Toon Ink facts
 
-Version = 1.0.0 · coming soon
+Version = 1.0.0 · available
 Godot   = 4.4 or newer
 Licence = Commercial use; shader source included
 Demo    = Free, in the browser
