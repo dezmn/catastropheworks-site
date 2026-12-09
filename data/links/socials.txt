@@ -10,11 +10,11 @@ Bluesky | https://bsky.app/profile/catastropheworks.bsky.social | devlogs  | me
 # ^ the `.bsky.social` handle, by the user's decision 2026-12-08: the domain handle was tried and
 #   reverted, and `bsky.app/profile/catastropheworks.com` answers "Profile not found".
 
-# Placeholders (2026-12-08): the accounts do not exist yet. The URL is the handle pattern from
-# brand-kit §1 (`catastropheworks` everywhere), not a confirmed profile — swap in the real one.
-X       | https://x.com/catastropheworks | placeholder | me
-Reddit  | https://www.reddit.com/user/catastropheworks/ | placeholder | me
+Reddit  | https://www.reddit.com/user/catastropheworks/ |  | me
+# ^ live account u/catastropheworks (created 2026-12-08). X is deferred by the user (paid API), so it has
+#   no row; add one only once the account exists.
 
 # Planned spots — uncomment a row once the account exists.
+# X       | https://x.com/catastropheworks | | me
 # YouTube | https://www.youtube.com/@catastropheworks | devlogs | me
 # Discord | https://discord.gg/<invite> | |

@@ -7,6 +7,6 @@
 #   facts  a file in data/facts/ (without .txt)
 #   more   where "Read more" goes; leave blank and the line is not printed
 
-catastrophe  | https://catastropheworks.itch.io/catastrophe  | cover-catastrophe | Coming soon | Catastrophe: SF Beta  | SF Beta 0.2.1, free roam only: a scale-model San Francisco around Twin Peaks you can skate, wall-run and parkour through. Photo mode, a day cycle and weather are in; rats and combat are not yet. | release-catastrophe | games.html
-toon-ink     | https://catastropheworks.itch.io/toon-ink-godot | cover-toon-ink     | Coming soon | Toon Ink             | A Godot 4 shader pack that turns any scene into a comic page in one click: banded light, screentone shadows, ink outlines from the depth buffer. There is a free web demo. | release-toon-ink | tools.html#toon-ink
+catastrophe  | games.html                                     | cover-catastrophe | Coming soon | Catastrophe: SF Beta  | SF Beta 0.2.1, free roam only: a scale-model San Francisco around Twin Peaks you can skate, wall-run and parkour through. Photo mode, a day cycle and weather are in; rats and combat are not yet. | release-catastrophe | games.html
+toon-ink     | tools.html#toon-ink                             | cover-toon-ink     | Coming soon | Toon Ink             | A Godot 4 shader pack that turns any scene into a comic page in one click: banded light, screentone shadows, ink outlines from the depth buffer. There is a free web demo. | release-toon-ink | tools.html#toon-ink
 tick-perfect | tools.html#tick-perfect                        | cover-tick-perfect | In development | Tick Perfect    | {{str:tick-perfect.short}} | release-tick-perfect | tools.html#tick-perfect

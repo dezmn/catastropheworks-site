@@ -1,4 +1,4 @@
 # links/catastrophe.txt — where the game is downloadable, rendered by {{links:catastrophe}}.
 # Format: label | URL | note | rel
 
-Play the SF Beta | https://catastropheworks.itch.io/catastrophe | Windows and Linux builds
+Play the SF Beta | https://catastropheworks.itch.io/catastrophe | Windows and Linux builds — the page opens at launch
