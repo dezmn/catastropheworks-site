@@ -39,8 +39,9 @@ toon-ink-demo.renderer = The demo runs in your browser using Godot's Compatibili
 toon-ink-demo.paid = This is a browser demo of the paid Godot 4 asset **[Toon Ink: Comic Toon Shading & Ink Outlines](https://catastropheworks.itch.io/toon-ink-godot)**.
 
 tick-perfect.name = Tick Perfect
-tick-perfect.logline = Your game build compiled fine, but playtesting you find a runtime bug. With this addon you can record the bug with one click and review it without the painstaking line by line debugging.
-tick-perfect.short = A determinism tool for Godot 4: audits the scripts, records the last seconds of play, replays the capture headless on every push, and fails the build at the tick where the drift started. When the game is Tick Perfect, the ghost and replay systems are ready to use!
+tick-perfect.logline = Your game runs fine in the editor. Then playtesting turns up a bug that only happens sometimes, and suddenly you're digging through logs trying to figure out what went wrong.
+tick-perfect.pitch = Tick Perfect makes that a lot easier. Press one key to save the last few seconds of gameplay, replay it (Pro), and track down exactly where things started going wrong.
+tick-perfect.short = A determinism toolkit for Godot 4. It audits your scripts, captures gameplay, and (in Pro) replays those captures headlessly on every push. When something drifts, it tells you which tick it started on. Get your game running Tick Perfect, and your ghost and replay systems are ready to go!
 headless-ci.name = Headless Godot CI & Export
 headless-ci.logline = From a clean checkout to shippable builds on a machine with no display.
 headless-ci.licence = Commercial use: yes. Source included: yes.
