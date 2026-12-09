@@ -1,0 +1,7 @@
+# lists/toon-ink-tools-does.txt — "What it does" for Toon Ink on tools.html (compact; the itch page has the long lists).
+**Toon lighting.** Three adjustable light bands, hard specular glints, rim lighting and stylized sky/ground fill.
+**Comic-book shadows.** Crosshatching and Ben-Day dots that stay consistent in screen space and fade with distance.
+**Full-screen ink.** Depth-based silhouettes and crease lines, with stable outlines that hold up as the camera moves.
+**Easy scene conversion.** Convert standard materials in one click while preserving textures, colours, UVs, emission and more. Your original imported models are never modified.
+**Customizable outlines.** Global ink controls, distance-aware line fading, FXAA-aware sizing and optional heavier hull outlines.
+**Comic sky.** A stylized sky with inked clouds, a crosshatched gradient, a comic sun, and an optional moon and stars.

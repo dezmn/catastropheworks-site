@@ -1,0 +1,5 @@
+# lists/toon-ink-tools-requirements.txt — "Requirements" for Toon Ink on tools.html (the itch page keeps the long version).
+**Godot 4.4+.** Tested on 4.4.1 through 4.7.1 with the Forward+ and Compatibility renderers.
+**Godot 4.4 Compatibility:** full-screen ink is unavailable because that renderer has no depth texture until 4.5. Toon shading, hatching and hull outlines still work.
+**Linux and Windows tested.** Windows testing used software rendering; physical GPU testing was done on Linux.
+**No C#, GDExtension or external dependencies.**

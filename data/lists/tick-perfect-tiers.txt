@@ -1,0 +1,4 @@
+# lists/tick-perfect-tiers.txt — the three tiers on tools.html. No prices until release (see the draft note).
+**Lite (free).** The auditor, the drop-in deterministic building blocks and F5 recording. A deterministic game is the foundation for replays, ghosts and multiplayer that stays in sync, so Lite is where that road starts. Captures are already multiplayer-shaped (input and drift are tracked per player), so the recordings you make today still load when your game gets co-op.
+**Pro.** Plays captures back tick for tick, in-game or headless: ghost runs, replay viewers, repeatable bug repros, and CI that fails the build when drift passes your limit.
+**Co-op (on the roadmap).** Desync testing for multiplayer: per-player drift, and state fingerprints two machines can compare without sending the state itself.

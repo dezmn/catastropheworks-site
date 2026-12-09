@@ -1,0 +1,4 @@
+# lists/toon-ink-tools-box.txt — "Included" for Toon Ink on tools.html.
+One-click scene and material conversion tools.
+A live demo project with Kenney CC0 models and interactive settings.
+Fully editable, commented shader source and documentation.
