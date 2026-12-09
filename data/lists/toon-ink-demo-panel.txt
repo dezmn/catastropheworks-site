@@ -1,7 +1,7 @@
 # lists/toon-ink-demo-panel.txt — the demo settings list on the Toon Ink demo itch page.
-Toggle Toon Ink on and off to compare the difference.
-Turn ink outlines on or off and adjust their thickness.
-Change the lighting and shadow thresholds to see how the toon shading looks.
-Switch between no screentone, crosshatching, and Ben-Day dots, and adjust the spacing.
-Tweak the specular and rim light widths.
-Change the ink colour and both shade tints. These are global settings, so they affect the whole scene.
+**Toon Ink on/off:** compare the original materials against the comic-book rendering.
+**Ink outlines:** toggle outlines and adjust their thickness.
+**Lighting and shadows:** change the thresholds to see how the different toon-shading bands interact.
+**Screentones:** switch between no screentone, crosshatching and Ben-Day dots, and adjust their spacing.
+**Specular and rim lighting:** experiment with the size of the specular glint and the width of the rim light.
+**Global colours:** change the ink colour and both shade tints. These settings affect the entire scene.

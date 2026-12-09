@@ -33,10 +33,10 @@ toon-ink.logline = Your 3D Godot game, drawn like a comic book.
 toon-ink.short = A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, with drag and drop outlines. Proven in Catastrophe, shading an entire scale city and characters all in one package.
 toon-ink-demo.title = Toon Ink — Live Demo
 toon-ink-demo.tagline = Play with Toon Ink in your browser: drag the sliders and watch the shading, hatch and ink change live.
-toon-ink-demo.intro = **Play with Toon Ink before you buy.** This is the pack's demo scene running in your browser, built from Kenney's free models and converted with the pack's one-click tool.
-toon-ink-demo.panel = Drag to rotate the camera and use the scroll wheel to zoom in and out. The panel on the left lets you play around with the main settings:
-toon-ink-demo.renderer = The demo runs in your browser using Godot's Compatibility renderer. It's a little different from Forward+, so the sky and a few effects won't look exactly the same, but the toon shading, hatching, and outlines are all from the actual pack.
-toon-ink-demo.paid = This is a demo of the paid Godot 4 asset **Toon Ink: Comic Toon Shading & Ink Outlines**.
+toon-ink-demo.intro = **Play with Toon Ink before you buy.** This is the actual demo scene from the pack, running in your browser. Built from Kenney's free models and converted using Toon Ink's one-click tool.
+toon-ink-demo.panel = Drag to rotate the camera and scroll to zoom. The panel on the left lets you experiment with the main settings in real time:
+toon-ink-demo.renderer = The demo runs in your browser using Godot's Compatibility renderer. This differs slightly from Forward+, so the sky and some effects won't look exactly the same. The toon shading, hatching and outlines, however, are all running the actual shaders from the pack.
+toon-ink-demo.paid = This is a browser demo of the paid Godot 4 asset **[Toon Ink: Comic Toon Shading & Ink Outlines](https://catastropheworks.itch.io/toon-ink-godot)**.
 
 tick-perfect.name = Tick Perfect
 tick-perfect.logline = Your game build compiled fine, but playtesting you find a runtime bug. With this addon you can record the bug with one click and review it without the painstaking line by line debugging.
