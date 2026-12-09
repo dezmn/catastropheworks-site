@@ -1,5 +1,5 @@
 # lists/toon-ink-requirements.txt — "Requirements" on tools.html and the Toon Ink itch page.
-**Godot 4.4 or newer.** Tested on 4.4.1, 4.5.2, 4.6.3 and 4.7.1, with both Forward+ and Compatibility.
-On Godot 4.4 with the Compatibility renderer, the screen ink is unavailable (that renderer has no depth texture until 4.5). Toon shading, hatching and hull outlines still work there.
-**Tested on Linux and Windows.** Linux on a real AMD GPU, in both Forward+ and Compatibility. Windows on both rendering paths as well, on a cloud CI machine (software rasterizer: WARP / ANGLE) rather than a physical GPU, so import, scripts, plugin and shaders are verified there but frame timing and vendor driver quirks are not.
-Pure GDScript and shaders: no C#, no GDExtension, nothing to compile.
+**Godot 4.4 or newer.** Tested on 4.4.1, 4.5.2, 4.6.3 and 4.7.1, using both Forward+ and Compatibility.
+**Godot 4.4 Compatibility limitation:** full-screen ink is unavailable because this renderer doesn't expose a depth texture until Godot 4.5. Toon shading, hatching and hull outlines still work.
+**Linux and Windows tested.** Linux testing was performed on a physical AMD GPU using both Forward+ and Compatibility. Windows testing covered both rendering paths on a cloud CI machine using software rasterization (WARP / ANGLE) rather than a physical GPU. Import, scripts, plugin functionality and shaders are verified there, but frame timing and vendor-specific driver behaviour are not.
+**No external dependencies.** Pure GDScript and shaders. No C#, no GDExtension, nothing to compile.

@@ -1,0 +1,4 @@
+# lists/toon-ink-performance.txt — "Performance" on the Toon Ink itch page.
+**The ink is one full-screen pass** over the depth buffer, so its cost follows screen resolution, not how many meshes or objects are in the scene.
+**Hull outlines draw each mesh they're applied to a second time**, so keep them for hero objects.
+**No frame-time figures yet.** It runs Catastrophe's whole city on my own AMD machine, but I'd rather not quote numbers until I've measured them across real hardware.

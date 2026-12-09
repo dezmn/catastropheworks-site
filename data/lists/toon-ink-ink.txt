@@ -1,7 +1,7 @@
 # lists/toon-ink-ink.txt — "Ink" on tools.html and the Toon Ink itch page.
-**Depth-based full-screen ink:** silhouettes and creases come from the depth buffer, so every mesh is outlined with no inverted hulls or extra geometry.
-**Steady, solid lines:** a crease is found by how sharply the surface bends, measured in 3D, so lines hold still as the camera moves and stay solid instead of breaking into dashes. One angle setting decides how much detail inks.
-**Distance-aware:** crease lines fade out with distance while silhouettes carry to the horizon, with their own cut-off so distant clutter doesn't ink into a smear.
-**One ink colour, one line scale for the whole project:** change a single global and every outline and hatch line follows.
-**FXAA-aware:** lines widen automatically while FXAA is on, so they stay dark. The node warns you about settings that fade lines (strong glow, duplicate outline nodes).
-**Per-mesh hull outline** included for a bolder line on a hero object.
+**Depth-based full-screen ink:** silhouettes and creases are detected using the depth buffer, outlining every mesh without inverted hulls or additional geometry.
+**Steady, solid lines:** creases are found by measuring how sharply the surface bends, reconstructed in 3D from the depth buffer. They stay stable as the camera moves instead of breaking into dashes. One angle setting controls how much surface detail gets inked.
+**Distance-aware ink:** crease lines fade with distance while silhouettes carry toward the horizon, with independent cutoffs to keep distant clutter from becoming a smear.
+**One global ink colour and line scale:** change a single project-wide setting and every outline and hatch line follows.
+**FXAA-aware lines:** lines automatically widen when FXAA is enabled to maintain their visual weight. The outline node also warns about settings that can compromise line visibility, such as strong glow or duplicate outline nodes.
+**Per-mesh hull outlines:** an additional option for giving hero objects a bolder, heavier outline.

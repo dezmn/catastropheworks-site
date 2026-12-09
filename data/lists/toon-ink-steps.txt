@@ -1,4 +1,4 @@
 # lists/toon-ink-steps.txt — "Three steps" on tools.html and the Toon Ink itch page.
-**Enable the plugin.** It automatically adds its project-wide look settings, so no errors when you drop it in.
-**Project > Tools > Toon Ink: Convert Scene.** Every standard material becomes a toon material, keeping its colour, texture, UV scale, vertex colours, emission and alpha cutout. Imported models are remapped through their import settings (your .glb files are never touched), and prefab scenes are converted and saved. Models only loaded at runtime (GridMap libraries, spawned prefabs) are handled by **Convert Selected Files**.
-**Add one ToonInkOutline node.** Every opaque mesh is outlined, in the editor viewport too.
+**Enable the plugin.** It adds its project-wide shader globals by itself, keeping any values you've already set, so there's nothing to configure first.
+**Convert your scene.** Go to **Project > Tools > Toon Ink: Convert Scene**. Standard materials are converted to toon materials while preserving their colours, textures, UV scale, vertex colours, emission and alpha cutout. Imported models are remapped through their import settings — your original .glb files are never modified. Prefab scenes are converted and saved as well. Models loaded only at runtime (GridMap libraries, spawned prefabs) can be handled with **Convert Selected Files**.
+**Add one ToonInkOutline node.** Every opaque mesh gets an outline, including in the editor viewport.
