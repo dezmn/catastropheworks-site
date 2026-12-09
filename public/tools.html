@@ -31,7 +31,7 @@
   <div class="wrap">
     <span class="tick" aria-hidden="true"></span>
     <p class="label">Tools</p>
-    <h1>The Godot tools I needed to build the game.</h1>
+    <h1>The Godot tools I built along the way.</h1>
     <p class="lede">Each one came out of <a href="games.html">Catastrophe</a> and runs in it every day.
     Every claim below names its evidence.</p>
     <ul class="toc">
@@ -49,44 +49,32 @@
       <div>
         <h2>Toon Ink</h2>
         <p class="logline">Your 3D Godot game, drawn like a comic book.</p>
-        <p>A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, with drag and drop outlines. Proven in Catastrophe, shading an entire scale city and characters all in one package.</p>
-        <h3>Three steps</h3>
-        <ol>
-  <li><b>Enable the plugin.</b> It automatically adds its project-wide look settings, so no errors when you drop it in.</li>
-  <li><b>Project > Tools > Toon Ink: Convert Scene.</b> Every standard material becomes a toon material, keeping its colour, texture, UV scale, vertex colours, emission and alpha cutout. Imported models are remapped through their import settings (your .glb files are never touched), and prefab scenes are converted and saved. Models only loaded at runtime (GridMap libraries, spawned prefabs) are handled by <b>Convert Selected Files</b>.</li>
-  <li><b>Add one ToonInkOutline node.</b> Every opaque mesh is outlined, in the editor viewport too.</li>
-</ol>
-        <h3>Lighting</h3>
+        <p>A Godot 4 shader pack that brings comic-book styling to 3D scenes. Banded toon lighting, hard specular highlights, screentone shadows and depth-based ink outlines, all in one package.</p>
+        <p>Convert an entire scene of standard materials with one click, add a single <code>ToonInkOutline</code> node, and give your game a consistent illustrated look. Proven in Catastrophe, shading an entire scale city and its characters.</p>
+        <h3>What it does</h3>
         <ul>
-  <li><b>Banded toon lighting:</b> lit, shade and deep-shade bands with their own thresholds and anti-aliased edges.</li>
-  <li><b>Hard specular glint</b> and a <b>rim light</b>, each with size, strength and colour.</li>
-  <li><b>Screentone in the shadows:</b> crossing hatch lines or Ben-Day dots, sized in screen pixels so they print like real tone, fading with distance so far objects still read.</li>
-  <li><b>Sky/ground fill and contact shade:</b> cheap stand-ins for ambient occlusion and GI that also work on the Compatibility renderer.</li>
+  <li><b>Toon lighting.</b> Three adjustable light bands, hard specular glints, rim lighting and stylized sky/ground fill.</li>
+  <li><b>Comic-book shadows.</b> Crosshatching and Ben-Day dots that stay consistent in screen space and fade with distance.</li>
+  <li><b>Full-screen ink.</b> Depth-based silhouettes and crease lines, with stable outlines that hold up as the camera moves.</li>
+  <li><b>Easy scene conversion.</b> Convert standard materials in one click while preserving textures, colours, UVs, emission and more. Your original imported models are never modified.</li>
+  <li><b>Customizable outlines.</b> Global ink controls, distance-aware line fading, FXAA-aware sizing and optional heavier hull outlines.</li>
+  <li><b>Comic sky.</b> A stylized sky with inked clouds, a crosshatched gradient, a comic sun, and an optional moon and stars.</li>
 </ul>
-        <h3>Ink</h3>
+        <h3>Included</h3>
         <ul>
-  <li><b>Depth-based full-screen ink:</b> silhouettes and creases come from the depth buffer, so every mesh is outlined with no inverted hulls or extra geometry.</li>
-  <li><b>Steady, solid lines:</b> a crease is found by how sharply the surface bends, measured in 3D, so lines hold still as the camera moves and stay solid instead of breaking into dashes. One angle setting decides how much detail inks.</li>
-  <li><b>Distance-aware:</b> crease lines fade out with distance while silhouettes carry to the horizon, with their own cut-off so distant clutter doesn't ink into a smear.</li>
-  <li><b>One ink colour, one line scale for the whole project:</b> change a single global and every outline and hatch line follows.</li>
-  <li><b>FXAA-aware:</b> lines widen automatically while FXAA is on, so they stay dark. The node warns you about settings that fade lines (strong glow, duplicate outline nodes).</li>
-  <li><b>Per-mesh hull outline</b> included for a bolder line on a hero object.</li>
-</ul>
-        <h3>Also in the box</h3>
-        <ul>
-  <li><b>Comic sky:</b> paper-wash gradient, crosshatched zenith, inked clouds, a comic sun with rays, and optional sunset glow, moon and stars.</li>
-  <li><b>Demo project</b> (Kenney CC0 models) with a live settings panel and a toon on/off before/after.</li>
-  <li>Fully editable shader source, commented. README with every setting explained.</li>
+  <li>One-click scene and material conversion tools.</li>
+  <li>A live demo project with Kenney CC0 models and interactive settings.</li>
+  <li>Fully editable, commented shader source and documentation.</li>
 </ul>
         <h3>Requirements</h3>
         <ul>
-  <li><b>Godot 4.4 or newer.</b> Tested on 4.4.1, 4.5.2, 4.6.3 and 4.7.1, with both Forward+ and Compatibility.</li>
-  <li>On Godot 4.4 with the Compatibility renderer, the screen ink is unavailable (that renderer has no depth texture until 4.5). Toon shading, hatching and hull outlines still work there.</li>
-  <li><b>Tested on Linux and Windows.</b> Linux on a real AMD GPU, in both Forward+ and Compatibility. Windows on both rendering paths as well, on a cloud CI machine (software rasterizer: WARP / ANGLE) rather than a physical GPU, so import, scripts, plugin and shaders are verified there but frame timing and vendor driver quirks are not.</li>
-  <li>Pure GDScript and shaders: no C#, no GDExtension, nothing to compile.</li>
+  <li><b>Godot 4.4+.</b> Tested on 4.4.1 through 4.7.1 with the Forward+ and Compatibility renderers.</li>
+  <li><b>Godot 4.4 Compatibility:</b> full-screen ink is unavailable because that renderer has no depth texture until 4.5. Toon shading, hatching and hull outlines still work.</li>
+  <li><b>Linux and Windows tested.</b> Windows testing used software rendering; physical GPU testing was done on Linux.</li>
+  <li><b>No C#, GDExtension or external dependencies.</b></li>
 </ul>
         <h3>Licence</h3>
-        <p>Use it in any number of your own games, commercial or not, and modify it as you like. Please don't resell or redistribute the shaders themselves or publish them in a public repository. Models by Kenney (CC0).</p>
+        <p>Use Toon Ink in any number of personal and commercial projects. Modify it freely, but don't resell or redistribute the shaders themselves or publish them in a public repository. Kenney models are CC0.</p>
         <h3>Get it</h3>
         <ul class="links">
   <li><a href="https://catastropheworks.itch.io/toon-ink-godot">Toon Ink on itch.io</a><span class="note">the shader pack</span></li>
@@ -127,14 +115,28 @@
     <div class="product">
       <div>
         <h2>Tick Perfect</h2>
-        <p class="logline">Your game build compiled fine, but playtesting you find a runtime bug. With this addon you can record the bug with one click and review it without the painstaking line by line debugging.</p>
-        <p>A determinism tool for Godot 4: audits the scripts, records the last seconds of play, replays the capture headless on every push, and fails the build at the tick where the drift started. When the game is Tick Perfect, the ghost and replay systems are ready to use!</p>
+        <p class="logline">Your game runs fine in the editor. Then playtesting turns up a bug that only happens sometimes, and suddenly you're digging through logs trying to figure out what went wrong.</p>
+        <p>Tick Perfect makes that a lot easier. Press one key to save the last few seconds of gameplay, replay it (Pro), and track down exactly where things started going wrong.</p>
+        <p>A determinism toolkit for Godot 4, in tiers. The free Lite tier finds what makes your game non-deterministic and records gameplay. Pro plays those recordings back, in-game or headlessly on every push, and tells you which tick the drift started on. Get your game running Tick Perfect, and Pro's ghost and replay systems are ready to go!</p>
         <h3>What it does</h3>
         <ul>
-  <li><b>Find the problem.</b> The Determinism Auditor scans every script for 18 patterns that break replays — wall-clock time, unseeded random, <code>Timer</code> for gameplay — with line numbers and the fix.</li>
-  <li><b>Fix it.</b> Drop-in <code>SimClock</code>, <code>DeterministicTimer</code> and <code>SeededRNG</code>.</li>
-  <li><b>Record anything.</b> F5 saves the last six seconds of input and a snapshot of your player.</li>
-  <li><b>Verify on CI</b> (Pro). Replay headless, measure drift every tick, fail the build past your limit.</li>
+  <li><b>Find the problem.</b> The Determinism Auditor scans your scripts for 18 common replay-breaking patterns, from wall-clock time and unseeded random numbers to gameplay <code>Timer</code> nodes. It gives you line numbers and suggestions for fixing them.</li>
+  <li><b>Fix it.</b> Drop-in <code>SimClock</code>, <code>DeterministicTimer</code> and <code>SeededRNG</code> make it easier to build deterministic gameplay from the start.</li>
+  <li><b>Record anything.</b> Press F5 to save the last six seconds of input alongside a snapshot of your player.</li>
+  <li><b>Verify on CI</b> (Pro). Replay captures headlessly, check for drift every tick, and fail the build if it goes beyond your tolerance.</li>
+</ul>
+        <h3>Lite, Pro and Co-op</h3>
+        <ul>
+  <li><b>Lite (free).</b> The auditor, the drop-in deterministic building blocks and F5 recording. A deterministic game is the foundation for replays, ghosts and multiplayer that stays in sync, so Lite is where that road starts. Captures are already multiplayer-shaped (input and drift are tracked per player), so the recordings you make today still load when your game gets co-op.</li>
+  <li><b>Pro.</b> Plays captures back tick for tick, in-game or headless: ghost runs, replay viewers, repeatable bug repros, and CI that fails the build when drift passes your limit.</li>
+  <li><b>Co-op (on the roadmap).</b> Desync testing for multiplayer: per-player drift, and state fingerprints two machines can compare without sending the state itself.</li>
+</ul>
+        <h3>Requirements</h3>
+        <ul>
+  <li><b>Godot 4.4 or newer</b>, any renderer.</li>
+  <li><b>Gameplay in <code>_physics_process()</code>.</b> Replays run at a fixed tick rate (<code>--fixed-fps</code>), so the simulation has to live there.</li>
+  <li><b>Linux for the CI scripts</b> (Pro). GitHub's <code>ubuntu-24.04</code> runner works as-is.</li>
+  <li><b>No C#, GDExtension or external dependencies.</b> Pure GDScript.</li>
 </ul>
         <pre>exit 0  pass
 exit 1  drift — the trace names the tick
