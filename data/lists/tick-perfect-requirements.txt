@@ -1,0 +1,5 @@
+# lists/tick-perfect-requirements.txt — "Requirements" for Tick Perfect on tools.html (from the add-on's README).
+**Godot 4.4 or newer**, any renderer.
+**Gameplay in `_physics_process()`.** Replays run at a fixed tick rate (`--fixed-fps`), so the simulation has to live there.
+**Linux for the CI scripts** (Pro). GitHub's `ubuntu-24.04` runner works as-is.
+**No C#, GDExtension or external dependencies.** Pure GDScript.
