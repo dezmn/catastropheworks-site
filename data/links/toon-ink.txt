@@ -2,5 +2,5 @@
 # Format: label | URL | note | rel
 # Two pages on purpose: the paid pack and the free browser demo are separate itch projects.
 
-Toon Ink on itch.io | https://catastropheworks.itch.io/toon-ink-godot | the shader pack — the page opens at launch
-Play the free demo  | https://catastropheworks.itch.io/toon-ink-demo  | in the browser, no install — opens at launch
+Toon Ink on itch.io | https://catastropheworks.itch.io/toon-ink-godot | the shader pack
+Play the free demo  | https://catastropheworks.itch.io/toon-ink-demo  | in the browser, no install
