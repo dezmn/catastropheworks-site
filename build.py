@@ -8,6 +8,13 @@ structure. Nav and footer exist in exactly one place (this file).
     python3 tools/export_shots.py && python3 build.py     # full pass: images, then pages
     python3 build.py                                      # pages only (data/text edits)
 
+The same data also writes the itch.io copy: itch-pages/<slug>.html (structure + tokens, like pages/)
+-> itch-out/<slug>.html (the description to paste) and itch-out/fields.json (title + short text per
+project, with the itch game id). So a sentence edited in data/ changes the site AND every itch page;
+nothing in itch-out/ or on itch is edited by hand. First line of an itch page:
+    <!-- {"id": 5540249, "slug": "catastrophe", "title": "{{str:game.title}}", "short": "{{str:game.tagline}}"} -->
+(`id`/`short` are omitted for profile.html, which is the creator-page bio.)
+
 Page fragment format — the first line is an HTML comment holding JSON:
     <!-- {"title": "Games", "desc": "{{str:meta.games}}", "nav": "games"} -->
 `nav` is the key of the NAV item to mark aria-current (omit on pages outside the nav).
@@ -32,6 +39,11 @@ Footguns:
   tools/export_shots.py. Both errors name the file and line.
 - `class="draft"` marks copy that is not approved yet. The build prints the count; a deploy with a
   non-zero count ships visible DRAFT labels. That is deliberate: nothing unapproved goes out.
+- itch pages take text tokens only (str/facts/list/table/pre/links): images are uploaded on itch, so
+  fig/gallery/releases/press-files stop the build there. Relative links (games.html) are rewritten to
+  SITE_URL, which 404s until the site is deployed. `{{facts:name!Key}}` drops the Key row (a status
+  like "coming soon" that is true on the site but odd on the store page itself).
+- itch short text is capped at ITCH_SHORT_MAX characters; a longer string stops the build.
 - Cloudflare Pages serves public/ as-is (build command: none, output dir: public). Run this and
   commit public/ before pushing, or the live site lags the source.
 """
@@ -48,6 +60,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import catalog  # noqa: E402 — tools/ is on sys.path now
 
 PAGES, OUT, DATA = ROOT / "pages", ROOT / "public", ROOT / "data"
+ITCH_PAGES, ITCH_OUT = ROOT / "itch-pages", ROOT / "itch-out"
+SITE_URL = "https://catastropheworks.com/"
+ITCH_SHORT_MAX = 120
 STATIC = ["assets", "favicon.png", "favicon.svg", "_headers"]
 
 NAV = [("games", "Games", "games.html"),
@@ -89,9 +104,8 @@ FOOT = """</main>
     <div class="foot-grid">
       <div>
         <img src="assets/lockup-ink.svg" width="1339" height="260" alt="">
-        <p>Games and Godot tools. Built by hand, tested in-engine.</p>
-        <p class="meta">AI-assisted where it helps (code, copy); art and audio hand-made; every claim
-        verified by CI or by hand.</p>
+        <p>{{str:studio.tagline}}</p>
+        <p class="meta">{{str:studio.ai}}</p>
       </div>
       <div>
         <p class="label">Contact</p>
@@ -107,7 +121,7 @@ FOOT = """</main>
         <p class="meta"><a href="press.html">Press kit</a></p>
       </div>
     </div>
-    <p class="meta fine">Support: support@catastropheworks.com — replies within 2 working days.
+    <p class="meta fine">{{str:studio.support}}
     &nbsp;·&nbsp; © Catastrophe Works</p>
   </div>
 </footer>
@@ -166,8 +180,9 @@ def widths_for(dims_w: int) -> list[int]:
 
 
 class Ctx:
-    def __init__(self, page: str):
+    def __init__(self, page: str, mode: str = "site"):
         self.page = page
+        self.mode = mode  # "site" (public/) or "itch" (itch-out/: text only, itch's HTML subset)
         self.figs = 0
         self.used = {"str": set(), "facts": set(), "list": set(), "table": set(), "pre": set(),
                      "shot": set(), "links": set()}
@@ -177,7 +192,13 @@ class Ctx:
 
 
 # ---- renderers -------------------------------------------------------------------------------
+def site_only(ctx: Ctx, what: str) -> None:
+    if ctx.mode != "site":
+        raise SystemExit(f"{ctx.page}: {what} is site-only — itch images are uploaded on itch, not pasted")
+
+
 def figure(row: dict, ctx: Ctx, lead: bool = False, wide: bool = False) -> str:
+    site_only(ctx, "{{fig}}")
     ctx.used["shot"].add(row["id"])
     if row["status"] != "use":
         raise SystemExit(f"{ctx.page}: figure {row['id']} is status=hold — flip it to use first")
@@ -201,6 +222,7 @@ def figure(row: dict, ctx: Ctx, lead: bool = False, wide: bool = False) -> str:
 
 
 def gallery(name: str, ctx: Ctx) -> str:
+    site_only(ctx, "{{gallery}}")
     rows = [r for r in shots()[0] if r["status"] == "use" and name in r["sets"]]
     if not rows:
         raise SystemExit(f"{ctx.page}: no shown shots in set {name!r}")
@@ -214,8 +236,12 @@ def gallery(name: str, ctx: Ctx) -> str:
 
 
 def facts(name: str, ctx: Ctx) -> str:
+    name, *drop = name.split("!")
     ctx.used["facts"].add(name)
     items, meta = catalog.load_kv(DATA / "facts" / f"{name}.txt")
+    items = [(k, v) for k, v in items if k not in drop]
+    if ctx.mode == "itch":
+        return "<ul>\n" + "\n".join(f"<li><strong>{esc(k)}:</strong> {t(v)}</li>" for k, v in items) + "\n</ul>"
     aria = f' aria-label="{esc(meta["aria"])}"' if meta.get("aria") else ""
     rows = "\n".join(f'  <div><dt>{esc(k)}</dt><dd>{t(v)}</dd></div>' for k, v in items)
     return f'<dl class="kv"{aria}>\n{rows}\n</dl>'
@@ -224,7 +250,8 @@ def facts(name: str, ctx: Ctx) -> str:
 def bullet_list(name: str, ctx: Ctx) -> str:
     ctx.used["list"].add(name)
     items = catalog.load_list(DATA / "lists" / f"{name}.txt")
-    return "<ul>\n" + "\n".join(f"  <li>{t(i)}</li>" for i in items) + "\n</ul>"
+    tag = "ol" if name.endswith("-steps") else "ul"
+    return f"<{tag}>\n" + "\n".join(f"  <li>{t(i)}</li>" for i in items) + f"\n</{tag}>"
 
 
 def pre_block(name: str, ctx: Ctx) -> str:
@@ -249,6 +276,17 @@ def table(name: str, ctx: Ctx) -> str:
                          for cells in rows)
         return (f'<table class="spec">\n  <thead><tr>{head}</tr></thead>\n' 
                 f'  <tbody>\n{body}\n  </tbody>\n</table>')
+    if ctx.mode == "itch":  # itch has no table styling: one short list per group
+        out, group = [], None
+        for cells in rows:
+            grp, keys, action = (cells + ["", ""])[:3]
+            if grp and grp != group:
+                if group is not None:
+                    out.append("</ul>")
+                out += [f"<p><strong>{t(grp)}</strong></p>", "<ul>"]
+                group = grp
+            out.append(f"<li><strong>{t(keys)}</strong> — {t(action)}</li>")
+        return "\n".join(out + ["</ul>"])
     out, group = ['<table class="keys">', "  <tbody>"], None
     for cells in rows:
         grp, keys, action = (cells + ["", ""])[:3]
@@ -276,6 +314,7 @@ def term_card(rid: str) -> str:
 
 
 def releases(ctx: Ctx) -> str:
+    site_only(ctx, "{{releases}}")
     out = ['<ol class="releases">']
     for r in catalog.load_releases(DATA / "releases.txt"):
         if r["cover"] == "term":
@@ -297,7 +336,7 @@ def releases(ctx: Ctx) -> str:
             f'    <div>\n'
             f'      <span class="status">{t(r["status"])}</span>\n'
             f'      <h3><a href="{esc(r["link"])}">{t(r["title"])}</a></h3>\n'
-            f'      <p>{t(r["blurb"])}</p>\n'
+            f'      <p>{expand(r["blurb"], ctx) if "{{" in r["blurb"] else t(r["blurb"])}</p>\n'
             f'{more}'
             f'    </div>\n'
             f'    {facts(r["facts"], ctx)}\n'
@@ -310,6 +349,10 @@ def links(name: str, ctx: Ctx) -> str:
     """One row per destination: the label is the link text, the note is the quiet second column."""
     ctx.used["links"].add(name)
     rows = catalog.load_links(DATA / "links" / f"{name}.txt")
+    if ctx.mode == "itch":
+        return "<ul>\n" + "\n".join(
+            f'<li><a href="{esc(r["url"])}">{esc(r["label"])}</a>{" — " + t(r["note"]) if r["note"] else ""}</li>'
+            for r in rows) + "\n</ul>"
     out = ['<ul class="links">']
     for r in rows:
         rel = ' rel="me"' if r["rel"].strip() == "me" else ""
@@ -320,6 +363,7 @@ def links(name: str, ctx: Ctx) -> str:
 
 
 def press_files(ctx: Ctx) -> str:
+    site_only(ctx, "{{press-files}}")
     out_dir = OUT / "assets" / "press"
     out_dir.mkdir(parents=True, exist_ok=True)
     items = catalog.load_press(DATA / "press-files.txt")
@@ -384,6 +428,47 @@ def nav_html(current: str | None) -> str:
     return "\n".join(rows)
 
 
+REL_HREF_RE = re.compile(r'href="(?!https?:|mailto:|#)([^"]+)"')
+
+
+def build_itch(seen: dict) -> int:
+    """itch-pages/*.html -> itch-out/<slug>.html + itch-out/fields.json. Returns the draft count."""
+    if ITCH_OUT.exists():
+        shutil.rmtree(ITCH_OUT)
+    ITCH_OUT.mkdir()
+    fields, drafts = {}, 0
+    for page in sorted(ITCH_PAGES.glob("*.html")):
+        raw = page.read_text(encoding="utf-8")
+        m = META_RE.match(raw)
+        if not m:
+            raise SystemExit(f"itch-pages/{page.name}: first line must be <!-- {{json meta}} -->")
+        ctx = Ctx(f"itch-pages/{page.name}", mode="itch")
+        meta = {k: (plain_field(expand(v, ctx)) if isinstance(v, str) else v)
+                for k, v in json.loads(m.group(1)).items()}
+        body = expand(raw[m.end():], ctx).strip() + "\n"
+        body = REL_HREF_RE.sub(lambda mm: f'href="{SITE_URL}{mm.group(1)}"', body)
+        if len(meta.get("short", "")) > ITCH_SHORT_MAX:
+            raise SystemExit(f"{ctx.page}: short text is {len(meta['short'])} chars, itch caps it at "
+                             f"{ITCH_SHORT_MAX}: {meta['short']!r}")
+        slug = meta.get("slug", page.stem)
+        (ITCH_OUT / f"{slug}.html").write_text(body, encoding="utf-8")
+        fields[slug] = {k: v for k, v in meta.items() if k != "slug"}
+        n = body.count('class="draft"')
+        drafts += n
+        for k in seen:
+            seen[k] |= ctx.used[k]
+        print(f"itch {slug:18} {len(body):6} B  drafts {n}")
+    (ITCH_OUT / "fields.json").write_text(json.dumps(fields, indent=1, ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    return drafts
+
+
+def plain_field(html: str) -> str:
+    """itch title/short fields are plain text: drop tags, unescape the three entities esc() writes."""
+    s = re.sub(r"<[^>]+>", "", html)
+    return s.replace("&quot;", '"').replace("&lt;", "<").replace("&amp;", "&")
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -423,6 +508,7 @@ def main() -> None:
             seen[k] |= ctx.used[k]
         print(f"{page.name:18} {len(html):6} B  figs {ctx.figs}  drafts {n}")
 
+    drafts += build_itch(seen)
     rows = shots()[0]
     shown = {r["id"] for r in rows if r["status"] == "use"}
     held = [r for r in rows if r["status"] == "hold"]
@@ -440,7 +526,7 @@ def main() -> None:
     for name, leftovers in unused.items():
         if leftovers:
             print(f"unused in {name}: {', '.join(leftovers)}")
-    print(f"public/ written — {drafts} draft marker(s)"
+    print(f"public/ + itch-out/ written — {drafts} draft marker(s)"
           f"{' — NOT ready to deploy' if drafts else ''}")
 
 

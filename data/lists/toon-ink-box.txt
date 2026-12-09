@@ -1,0 +1,4 @@
+# lists/toon-ink-box.txt — "Also in the box" on tools.html and the Toon Ink itch page.
+**Comic sky:** paper-wash gradient, crosshatched zenith, inked clouds, a comic sun with rays, and optional sunset glow, moon and stars.
+**Demo project** (Kenney CC0 models) with a live settings panel and a toon on/off before/after.
+Fully editable shader source, commented. README with every setting explained.

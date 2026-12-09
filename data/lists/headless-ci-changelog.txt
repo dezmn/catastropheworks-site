@@ -1,0 +1,2 @@
+# lists/headless-ci-changelog.txt — the changelog on the Headless Godot CI itch page.
+v0.1 — initial release

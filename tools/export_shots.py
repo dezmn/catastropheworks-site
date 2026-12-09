@@ -72,8 +72,9 @@ def main() -> None:
         wid = row["id"]
         dw, dh = (int(v) for v in row["dims"].split("x"))
         dims = (dw, dh)
-        for w in widths_for(dims[0]):
-            expected.add(f"{wid}-{w}.webp")
+        if row["status"] == "use":  # a held row's old webp is an orphan too (README: hold = not exported)
+            for w in widths_for(dims[0]):
+                expected.add(f"{wid}-{w}.webp")
         if check and not row["source"].startswith("composite:"):
             p = catalog.source_path(row, roots)
             if not p.exists():

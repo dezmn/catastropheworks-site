@@ -1,0 +1,44 @@
+<p><b>Try it before you buy: <a href="https://catastropheworks.itch.io/toon-ink-demo">play with the settings in your browser</a></b> — a free live demo of this pack on Kenney's city kit.</p>
+<h2>Your 3D Godot game, drawn like a comic book.</h2>
+<p><b>Toon Ink</b> is the shader set behind Catastrophe, a comic-book game set in a simulation of San Francisco. Every city screenshot on this page is an in-game frame from that city: hundreds of buildings, hills, water, day and night, all running these shaders.</p>
+<p>Most toon packs show one character on a grey plane. This one runs a whole city, and converts <b>your</b> scene in one click.</p>
+<h2>Three steps</h2>
+<ol>
+  <li><b>Enable the plugin.</b> It automatically adds its project-wide look settings, so no errors when you drop it in.</li>
+  <li><b>Project > Tools > Toon Ink: Convert Scene.</b> Every standard material becomes a toon material, keeping its colour, texture, UV scale, vertex colours, emission and alpha cutout. Imported models are remapped through their import settings (your .glb files are never touched), and prefab scenes are converted and saved. Models only loaded at runtime (GridMap libraries, spawned prefabs) are handled by <b>Convert Selected Files</b>.</li>
+  <li><b>Add one ToonInkOutline node.</b> Every opaque mesh is outlined, in the editor viewport too.</li>
+</ol>
+<p>Tested end to end on two of Kenney's free starter kits (3D Platformer and City Builder): enable, convert, add the node, done. The before/after shots on this page are those projects.</p>
+<h2>Lighting</h2>
+<ul>
+  <li><b>Banded toon lighting:</b> lit, shade and deep-shade bands with their own thresholds and anti-aliased edges.</li>
+  <li><b>Hard specular glint</b> and a <b>rim light</b>, each with size, strength and colour.</li>
+  <li><b>Screentone in the shadows:</b> crossing hatch lines or Ben-Day dots, sized in screen pixels so they print like real tone, fading with distance so far objects still read.</li>
+  <li><b>Sky/ground fill and contact shade:</b> cheap stand-ins for ambient occlusion and GI that also work on the Compatibility renderer.</li>
+</ul>
+<h2>Ink</h2>
+<ul>
+  <li><b>Depth-based full-screen ink:</b> silhouettes and creases come from the depth buffer, so every mesh is outlined with no inverted hulls or extra geometry.</li>
+  <li><b>Steady, solid lines:</b> a crease is found by how sharply the surface bends, measured in 3D, so lines hold still as the camera moves and stay solid instead of breaking into dashes. One angle setting decides how much detail inks.</li>
+  <li><b>Distance-aware:</b> crease lines fade out with distance while silhouettes carry to the horizon, with their own cut-off so distant clutter doesn't ink into a smear.</li>
+  <li><b>One ink colour, one line scale for the whole project:</b> change a single global and every outline and hatch line follows.</li>
+  <li><b>FXAA-aware:</b> lines widen automatically while FXAA is on, so they stay dark. The node warns you about settings that fade lines (strong glow, duplicate outline nodes).</li>
+  <li><b>Per-mesh hull outline</b> included for a bolder line on a hero object.</li>
+</ul>
+<h2>Also in the box</h2>
+<ul>
+  <li><b>Comic sky:</b> paper-wash gradient, crosshatched zenith, inked clouds, a comic sun with rays, and optional sunset glow, moon and stars.</li>
+  <li><b>Demo project</b> (Kenney CC0 models) with a live settings panel and a toon on/off before/after.</li>
+  <li>Fully editable shader source, commented. README with every setting explained.</li>
+</ul>
+<h2>Requirements</h2>
+<ul>
+  <li><b>Godot 4.4 or newer.</b> Tested on 4.4.1, 4.5.2, 4.6.3 and 4.7.1, with both Forward+ and Compatibility.</li>
+  <li>On Godot 4.4 with the Compatibility renderer, the screen ink is unavailable (that renderer has no depth texture until 4.5). Toon shading, hatching and hull outlines still work there.</li>
+  <li><b>Tested on Linux and Windows.</b> Linux on a real AMD GPU, in both Forward+ and Compatibility. Windows on both rendering paths as well, on a cloud CI machine (software rasterizer: WARP / ANGLE) rather than a physical GPU, so import, scripts, plugin and shaders are verified there but frame timing and vendor driver quirks are not.</li>
+  <li>Pure GDScript and shaders: no C#, no GDExtension, nothing to compile.</li>
+</ul>
+<h2>Licence</h2>
+<p>Use it in any number of your own games, commercial or not, and modify it as you like. Please don't resell or redistribute the shaders themselves or publish them in a public repository. Demo models are by Kenney (CC0).</p>
+<h2>Support</h2>
+<p>Questions and bug reports: leave a comment on this page and I'll answer.</p>

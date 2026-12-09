@@ -1,5 +1,0 @@
-# lists/toon-ink-features.txt — "What is in it" on tools.html.
-Banded toon lighting with hard specular and rim light.
-Screentone in the shadows: hatch lines or Ben-Day dots, sized in screen pixels.
-Depth-based ink: silhouettes and creases read from the depth buffer, no inverted hulls.
-A comic sky, a demo project with a live settings panel, and fully commented shader source.

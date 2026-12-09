@@ -17,6 +17,21 @@ cd public && python3 -m http.server 8099          # then open http://localhost:8
 Only the image step needs Pillow. `build.py` is stdlib, and `python3 build.py` alone is enough when
 you changed text — run the exporter too whenever `data/shots.txt` or a master PNG changes.
 
+## itch.io copy is built here too
+
+Every itch description, title and short text is rendered from the same `data/` by the same build, so one
+edit changes the site and itch together:
+
+| file | role |
+|---|---|
+| `itch-pages/<slug>.html` | structure + tokens for one itch page (`catastrophe`, `toon-ink-godot`, `toon-ink-demo`, `headless-godot-ci`, `profile` = the creator-page bio); first line is JSON with the itch game `id`, `title` and `short` tokens |
+| `itch-out/<slug>.html` | **generated** — paste into the itch description field (`game[description]`, or the profile bio) |
+| `itch-out/fields.json` | **generated** — title and short text per page (short is capped at 120 characters; the build stops past it) |
+
+Text tokens only (images are uploaded on itch). Relative links are rewritten to `https://catastropheworks.com/`.
+Whether each live itch page shows the generated text: `python3 ~/Documents/Catastrophe/atlas/atlas.py itch`.
+A change made on itch by hand belongs back in `data/`, or the next paste undoes it.
+
 ## Where the text lives
 
 **Every word, table and image on the site is a line in `data/`.** The files in `pages/` hold structure

@@ -4,23 +4,46 @@
 
 studio.tagline = Games and Godot tools. Built by hand, tested in-engine.
 studio.bio = One-person studio in California's Central Valley. I'm working on the 3d action platformer Catastrophe set in a scale model of San Francisco. Here you can see the devlog, try the beta, or try out the tools I've made to use along the way.
+studio.ai = AI-assisted where it helps (code, copy); art and audio hand-made; every claim verified by CI or by hand.
+studio.support = Support: support@catastropheworks.com — replies within 2 working days.
+studio.contract = Open to contract work: real-time interactive and gameplay programming.
 studio.thanks = Please direct all questions and comments to [hello@catastropheworks.com](mailto:hello@catastropheworks.com). If something here breaks, say so — that is how it gets fixed.
 
 game.name = Catastrophe
+game.title = Catastrophe: SF Beta
+game.tagline = A comic-book rat invasion on a skateable San Francisco. SF Beta: free roam + parkour.
+game.line = A cat, a city, and a rat the size of a building.
 game.logline = You can't be bargained with. You can't be reasoned with. And you absolutely will not stop... ever, until every rat is dead!
 game.twist = The floor is Lava! Well, it's actually rats so don't slip.
 game.short = Skate, wall-run, grind rails and parkour across the real landmarks of San Francisco. Plenty of world options are available in the beta as well as a photo mode to capture the beautiful landscape of the city.
-game.beta = The first public build is free roam only: a movement proof of concept, version 0.2.1. There are no rats, no combat and no levels yet — those menu entries are greyed out as UNDER CONSTRUCTION. A demo and the full release will get their own releases.
+game.beta = This beta is the movement and city proof of concept. Enemies, a player combat system, and the fights are coming — you'll see them greyed out as UNDER CONSTRUCTION in the menus. A demo and the full release will get their own downloads here.
 game.controls.note = Movement, camera and photo mode are live in the SF Beta.
 
 toon-ink.name = Toon Ink
+toon-ink.title = Toon Ink: Comic Toon Shading & Ink Outlines for Godot 4
+toon-ink.tagline = Cel shading, screentone hatching and depth-based ink outlines for Godot 4. One-click material converter.
+toon-ink.demo-cta = **Try it before you buy: [play with the settings in your browser](https://catastropheworks.itch.io/toon-ink-demo)** — a free live demo of this pack on Kenney's city kit.
+toon-ink.story = **Toon Ink** is the shader set behind Catastrophe, a comic-book game set in a simulation of San Francisco. Every city screenshot on this page is an in-game frame from that city: hundreds of buildings, hills, water, day and night, all running these shaders.
+toon-ink.pitch = Most toon packs show one character on a grey plane. This one runs a whole city, and converts **your** scene in one click.
+toon-ink.kenney = Tested end to end on two of Kenney's free starter kits (3D Platformer and City Builder): enable, convert, add the node, done. The before/after shots on this page are those projects.
+toon-ink.licence = Use it in any number of your own games, commercial or not, and modify it as you like. Please don't resell or redistribute the shaders themselves or publish them in a public repository. Demo models are by Kenney (CC0).
+toon-ink.support = Questions and bug reports: leave a comment on this page and I'll answer.
 toon-ink.logline = Your 3D Godot game, drawn like a comic book.
 toon-ink.short = A Godot 4 shader pack: banded toon light, hard specular, screentone in the shadows and depth-based ink outlines. Converts every standard material in a scene in one click, with drag and drop outlines. Proven in Catastrophe, shading an entire scale city and characters all in one package.
+toon-ink-demo.title = Toon Ink — Live Demo
+toon-ink-demo.tagline = Play with Toon Ink in your browser: drag the sliders and watch the shading, hatch and ink change live.
+toon-ink-demo.intro = **Play with Toon Ink before you buy.** This is the pack's demo scene running in your browser, built from Kenney's free models and converted with the pack's one-click tool.
+toon-ink-demo.panel = Drag to rotate the camera and use the scroll wheel to zoom in and out. The panel on the left lets you play around with the main settings:
+toon-ink-demo.renderer = The demo runs in your browser using Godot's Compatibility renderer. It's a little different from Forward+, so the sky and a few effects won't look exactly the same, but the toon shading, hatching, and outlines are all from the actual pack.
+toon-ink-demo.paid = This is a demo of the paid Godot 4 asset **Toon Ink: Comic Toon Shading & Ink Outlines**.
+toon-ink-demo.credit = Models by Kenney (CC0).
+
 tick-perfect.name = Tick Perfect
 tick-perfect.logline = Your game build compiled fine, but playtesting you find a runtime bug. With this addon you can record the bug with one click and review it without the painstaking line by line debugging.
 tick-perfect.short = A determinism tool for Godot 4: audits the scripts, records the last seconds of play, replays the capture headless on every push, and fails the build at the tick where the drift started. When the game is Tick Perfect, the ghost and replay systems are ready to use!
 headless-ci.name = Headless Godot CI & Export
 headless-ci.logline = From a clean checkout to shippable builds on a machine with no display.
+headless-ci.licence = Commercial use: yes. Source included: yes.
 headless-ci.short = Three bash scripts around the Godot binary: import, export every preset, verify the artifacts, smoke-test the build, zip. The same scripts run on a laptop and on GitHub Actions.
 
 meta.index = One-person studio in California's Central Valley making a 3d action platformer and releasing the Godot tools built for it. Games and Godot tools, built by hand and tested in-engine.

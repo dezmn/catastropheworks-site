@@ -1,0 +1,5 @@
+# lists/toon-ink-lighting.txt — "Lighting" on tools.html and the Toon Ink itch page.
+**Banded toon lighting:** lit, shade and deep-shade bands with their own thresholds and anti-aliased edges.
+**Hard specular glint** and a **rim light**, each with size, strength and colour.
+**Screentone in the shadows:** crossing hatch lines or Ben-Day dots, sized in screen pixels so they print like real tone, fading with distance so far objects still read.
+**Sky/ground fill and contact shade:** cheap stand-ins for ambient occlusion and GI that also work on the Compatibility renderer.

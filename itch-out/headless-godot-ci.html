@@ -1,0 +1,26 @@
+<p>Three bash scripts around the Godot binary: import, export every preset, verify the artifacts, smoke-test the build, zip. The same scripts run on a laptop and on GitHub Actions.</p>
+<pre>import
+  -> export every preset
+  -> verify the artifacts
+  -> smoke-test the build
+  -> zip</pre>
+<h2>The problems it solves</h2>
+<ul>
+  <li><b>A cold checkout exports a broken build.</b> The pipeline runs --import first, every time, and stops if it fails.</li>
+  <li><b>--export-release can exit 0 when it failed.</b> The pipeline checks the artifacts instead: the executable and its .pck must exist and be non-empty.</li>
+  <li><b>Data files silently miss the PCK.</b> The build loads, runs, and has an empty world — the smoke test catches it.</li>
+  <li><b>Nobody runs the build before a tester does.</b> The exported Linux build has to print SMOKE PASS headless before you get a zip.</li>
+</ul>
+<h2>Details</h2>
+<ul>
+<li><strong>Godot:</strong> 4.2 or newer</li>
+<li><strong>Runs on:</strong> Linux, GitHub Actions</li>
+<li><strong>Needs:</strong> bash, zip, the Godot binary</li>
+<li><strong>Example:</strong> A four-file project that runs the whole pipeline in about a minute</li>
+</ul>
+<h2>Licence</h2>
+<p>Commercial use: yes. Source included: yes.</p>
+<h2>Changelog</h2>
+<ul>
+  <li>v0.1 — initial release</li>
+</ul>

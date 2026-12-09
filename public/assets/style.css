@@ -171,7 +171,7 @@ figcaption b { color: var(--type); font-weight: 700; letter-spacing: 0.08em; tex
 .product h2 { margin: 0 0 1.25rem; }
 .product h3 { margin: 2rem 0 0.75rem; font-size: 1.125rem; }
 .product .logline { font-size: 1.3rem; line-height: 1.45; }
-.product ul { padding-left: 1.1rem; max-width: 36rem; margin: 0 0 1em; }
+.product ul, .product ol { padding-left: 1.1rem; max-width: 36rem; margin: 0 0 1em; }
 .product li { margin-bottom: 0.4rem; }
 .product li::marker { color: var(--brick); }
 .product aside > * + * { margin-top: 1.5rem; }
