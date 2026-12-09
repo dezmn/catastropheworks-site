@@ -138,6 +138,33 @@ def load_links(path: Path):
     return rows
 
 
+DEVLOG_COLS = ["date", "kind", "tag", "id", "title", "summary", "image"]
+DEVLOG_KINDS = ("handoff", "commit", "design")
+
+
+def load_devlog(path: Path):
+    """devlog/timeline.txt -> (rows in date order, {meta}). `@commits` / `@built` land in meta."""
+    import re
+    rows = _records(path, DEVLOG_COLS)
+    meta = {}
+    for n, s in _rows(path):
+        if s.startswith("@") and not s.startswith("@header"):
+            k, _, v = s[1:].partition("=")
+            meta[k.strip()] = v.strip()
+    for r in rows:
+        where = f"{path}:{r['_line']}"
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]):
+            raise DataError(f"{where}: date must be YYYY-MM-DD, got {r['date']!r}")
+        if r["kind"] not in DEVLOG_KINDS:
+            raise DataError(f"{where}: kind must be one of {', '.join(DEVLOG_KINDS)}")
+        if not (r["tag"] and r["title"] and r["summary"]):
+            raise DataError(f"{where}: tag, title and summary are required")
+        if not re.fullmatch(r"[A-Za-z]+", r["tag"]):
+            raise DataError(f"{where}: tag is one word (it becomes a CSS class and a filter)")
+    rows.sort(key=lambda r: r["date"])  # stable: order within a day is kept
+    return rows, meta
+
+
 def source_path(row: dict, roots: dict) -> Path:
     """Resolve a shot row's source: 'root:rel/path' against @root, or a plain relative path."""
     src = row["source"]

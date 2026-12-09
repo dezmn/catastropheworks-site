@@ -52,4 +52,11 @@ headless-ci.short = Three bash scripts around the Godot binary: import, export e
 meta.index = One-person studio in California's Central Valley making a 3d action platformer and releasing the Godot tools built for it. Games and Godot tools, built by hand and tested in-engine.
 meta.games = Catastrophe — a 3d action platformer on a scale model of San Francisco. SF Beta 0.2.1: skate, wall-run and parkour across the real landmarks, with in-game photo mode, day cycle and weather.
 meta.tools = Godot 4 tools from Catastrophe Works: Toon Ink (toon shading and ink outlines), Tick Perfect (deterministic replay and CI), Headless Godot CI & Export.
+meta.devlog = Catastrophe's devlog: a day-by-day dev timeline of handoffs, commits and design calls, with the work-in-progress frames.
 meta.press = Press kit for Catastrophe Works: logos, stills, usage terms and contact.
+
+# devlog (pages/devlog.html + the Other projects index). New copy 2026-12-08, not approved yet.
+devlog.line = Catastrophe, day by day.
+devlog.lede = Every handoff, the git history from before handoffs began, and the big design calls, in the order they happened. Nothing here is polished: these are the work-in-progress frames, the plans and the fixes.
+devlog.how = A handoff is a short written spec for one piece of work. Its date is the day the doc was last edited, which is usually the day the work landed.
+devlog.short = The dev timeline for Catastrophe: every handoff, the early commits and the big design calls since the first commit, with the work-in-progress frames.

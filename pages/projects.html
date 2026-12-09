@@ -13,9 +13,17 @@
 <section class="section" style="padding-top:clamp(2rem,4vw,3rem)">
   <div class="wrap">
     <div class="section-head"><p class="label">Index</p></div>
-    <div class="empty">
-      <p class="meta" style="margin:0">Nothing filed here yet. New entries get a date, a one-line summary and a link.</p>
-    </div>
-    <p class="draft" style="margin-top:1.25rem">this page has no content yet — tell me which projects belong here.</p>
+    <ol class="releases">
+      <li class="release no-thumb">
+        <div>
+          <span class="status">Devlog</span>
+          <h3><a href="devlog.html">Catastrophe dev timeline</a></h3>
+          <p>{{str:devlog.short}}</p>
+          <a class="more" href="devlog.html">Read the timeline</a>
+        </div>
+        {{devlog:facts}}
+      </li>
+    </ol>
+    <p class="draft" style="margin-top:1.25rem">the devlog summary line is new copy — not approved yet.</p>
   </div>
 </section>

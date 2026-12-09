@@ -244,6 +244,82 @@ figure.strip img { aspect-ratio: 16 / 3; }
 .foot-grid ul { list-style: none; margin: 0.75rem 0 0; padding: 0; font: 400 0.8125rem/2.1 var(--mono); }
 .site-foot .fine { margin: 2rem 0 0; max-width: none; }
 
+/* ---- devlog: the dev timeline (pages/devlog.html, rendered by {{devlog:timeline}}) -------- */
+/* A day reads like a log: sticky mono date in a gutter, entries as hairline rows, WIP frames as
+   small captioned figures. Filter + order are radio/checkbox + :has(), so the page stays JS-free;
+   the per-tag hide rules are generated next to the markup by build.py. */
+.devlog { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.dl-toc { margin: 0 0 1.5rem; }
+.dl-toc a { text-decoration: none; border-bottom: 1px solid var(--coral); }
+.dl-controls {
+  position: sticky; top: 0; z-index: 2; background: var(--field);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem var(--gap); padding: 0.75rem 0; border-bottom: 1px solid var(--type);
+}
+.dl-filter { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.dl-filter legend { float: left; margin-right: 0.6rem; }
+.dl-controls input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dl-controls label {
+  font: 700 0.6875rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.4rem 0.5rem 0.35rem; border: 1px solid var(--hair); cursor: pointer; user-select: none;
+}
+.dl-controls label:hover { border-color: var(--type); }
+.dl-controls input:focus-visible + label { outline: 2px solid var(--coral); outline-offset: 2px; }
+.dl-order input:checked + label { background: var(--type); color: var(--field); }
+
+.dl-weeks, .dl-days { display: flex; flex-direction: column; }
+.devlog:has(#dl-newest:checked) .dl-weeks,
+.devlog:has(#dl-newest:checked) .dl-days { flex-direction: column-reverse; }
+.dl-week { padding-top: clamp(2rem, 4vw, 3rem); scroll-margin-top: 4rem; }
+.dl-week .section-head { margin-bottom: 1rem; }
+
+.dl-day {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--gap);
+  padding: 1rem 0; border-top: 1px solid var(--hair);
+}
+.dl-day:first-child { border-top: 0; }
+.dl-date {
+  position: sticky; top: 6.5rem; align-self: start; margin: 0;
+  font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.dl-date b {
+  display: block; font: 600 1.75rem/1 var(--display); letter-spacing: 0.02em; color: var(--type);
+  margin-bottom: 0.25rem;
+}
+.dl-body > * + * { margin-top: 1.25rem; }
+
+.dl-rows { list-style: none; margin: 0; padding: 0; }
+.dl-rows li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem;
+              align-items: baseline; padding: 0.35rem 0; }
+.dl-rows .status { justify-self: start; font-size: 0.625rem; padding: 0.3rem 0.4rem 0.25rem; color: var(--muted); }
+.dl-rows h3, .dl-card h3 {
+  font: 600 1.0625rem/1.3 var(--display); text-transform: none; letter-spacing: 0; margin: 0;
+}
+.dl-rows p, .dl-card p { margin: 0.1rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); max-width: 44rem; }
+.dl-rows .git { font: 400 0.75rem var(--mono); color: var(--muted); }
+.dl-id { font: 400 0.6875rem var(--mono); color: var(--muted); margin-left: 0.35rem; overflow-wrap: anywhere; }
+/* a design call is the day's headline: brick label, ink rule, a size up */
+.dl-rows li.k-design { border-left: 2px solid var(--type); padding-left: 0.75rem; margin-left: -0.75rem; }
+.dl-rows li.k-design .status { color: var(--brick); }
+.dl-rows li.k-design h3 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.02em; }
+
+.dl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--gap) calc(var(--gap) * 0.75); }
+.dl-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--hair); }
+.dl-card figcaption { padding: 0.5rem 0 0.35rem; }
+.dl-card figcaption code { font-size: 1em; overflow-wrap: anywhere; }
+.dl-card.k-design h3 { text-transform: uppercase; letter-spacing: 0.02em; }
+
+@media (max-width: 600px) {
+  .dl-day { grid-template-columns: 1fr; gap: 0.6rem; }
+  .dl-date { position: static; display: flex; gap: 0.6rem; align-items: baseline; }
+  .dl-date b { font-size: 1.375rem; margin: 0; }
+  .dl-rows li { grid-template-columns: 1fr; row-gap: 0.3rem; }
+  .dl-rows li.k-design { margin-left: 0; }
+  .dl-controls { position: static; }
+  .dl-cards { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dl-cid { display: none; }  /* a doc id in a 160 px caption only breaks mid-word */
+}
+
 /* ---- responsive ---------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .intro-grid, .thanks, .product { grid-template-columns: 1fr; }
@@ -276,3 +352,6 @@ figure.strip img { aspect-ratio: 16 / 3; }
   .keys th[scope="row"] { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* a log row with no picture (Other projects index): text + facts only */
+.release.no-thumb { grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); }
+@media (max-width: 600px) { .release.no-thumb { grid-template-columns: 1fr; } }
