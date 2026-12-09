@@ -29,7 +29,9 @@ edit changes the site and itch together:
 | `itch-out/fields.json` | **generated** — title and short text per page (short is capped at 120 characters; the build stops past it) |
 
 Text tokens only (images are uploaded on itch). Relative links are rewritten to `https://catastropheworks.com/`.
-Whether each live itch page shows the generated text: `python3 ~/Documents/Catastrophe/atlas/atlas.py itch`.
+Check and apply: `python3 tools/itch_apply.py --check` (read-only), then `python3 tools/itch_apply.py <slug>…`
+after the user's OK — it pastes title, short text and description (or the creator bio) and exits 1 unless a
+reload shows exactly the generated text. It never publishes or touches art, uploads or price.
 A change made on itch by hand belongs back in `data/`, or the next paste undoes it.
 
 ## Where the text lives
