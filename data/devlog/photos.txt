@@ -22,3 +22,10 @@
 2026-12-09 | 23 | 2026-12-09_17-16-46_photo |  | 7.36 | Waterfront park beside a dark high-rise, a clock tower and a suspension bridge across the bay, red lanterns lining the street.
 2026-12-09 | 27 | 2026-12-09_19-07-08_downtown-west | downtown-west | 7.51 | High view across blue, teal and purple apartment blocks toward downtown towers and an elevated road, a big cloud overhead.
 2026-12-09 | 28 | 2026-12-09_19-07-32_downtown-west | downtown-west | 7.90 | Sun over the bay with a suspension bridge on the left, palm trees and red lanterns lining a waterfront road below.
+2026-12-10 | 1 | 2026-12-10_09-24-06_downtown-west | downtown-west | 13.51 | Looking down on a green and cream streetcar running between rows of green, purple and blue apartment blocks, with a yellow taxi beside it and leafy trees along the pavements.
+2026-12-10 | 3 | 2026-12-10_09-27-55_downtown-east | downtown-east | 19.52 | Sunset over a city of pastel rooftops in pink, green and lilac, with a tall striped pyramid tower on the left and a huge glowing sun under purple clouds.
+2026-12-10 | 4 | 2026-12-10_11-56-04_photo |  | 20.96 | A tree-covered hill glowing orange at dusk beside a block of red buildings and a quiet road, with the city spreading to a hazy skyline.
+2026-12-10 | 5 | 2026-12-10_11-57-10_photo |  | 21.57 | Hills and trees in black silhouette with the sun setting into a red sky, the city lit faintly orange in the valley beyond.
+2026-12-10 | 6 | 2026-12-10_11-59-49_photo |  | 8.37 | A wide pale plaza with curving dark paths, brick planters, benches and red crates, ringed by trees, with towers and a suspension bridge in the distance.
+2026-12-10 | 7 | 2026-12-10_12-03-38_photo |  | 14.70 | A grassy park with a swing set and benches beside a tall yellow building with arched windows, with colourful row houses and parked cars across the street.
+2026-12-10 | 8 | 2026-12-10_12-06-26_photo |  | 19.05 | Low view down an empty six-lane road toward a big setting sun, with orange-leaved trees along both sides and purple buildings on the left.
