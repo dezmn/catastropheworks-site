@@ -63,5 +63,5 @@ meta.press = Press kit for Catastrophe Works: logos, stills, usage terms and con
 devlog.line = Catastrophe, day by day.
 devlog.lede = Every feature, fix and big design call since the first commit, in the order it happened. Nothing here is polished: these are the work-in-progress frames, the plans and the fixes.
 devlog.how = Most entries are one piece of work, written up as a short spec before it was built. The date is the day it landed.
-devlog.photos = The in-game photos I keep from each day of play, posted that night. Straight out of the game's photo mode, no edits.
+# devlog.photos (not on the page until approved) = The in-game photos I keep from each day of play, posted that night. Straight out of the game's photo mode, no edits.
 devlog.short = The dev timeline for Catastrophe: every feature, fix and big design call since the first commit, with the work-in-progress frames.
