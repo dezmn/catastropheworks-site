@@ -3,3 +3,22 @@
 #   day | n | stem | zone | hour | alt
 #   day = dump day (22:00 the day before -> 22:00), n = the number on that day's sheet,
 #   zone/hour from the photo's sidecar (hour = in-game clock), alt written from looking at the frame.
+2026-12-09 | 1 | 2026-12-09_11-22-57_twin-peaks | twin-peaks | 9.00 | High view over a hillside of pastel row houses in pink, lilac, yellow and orange, the city fading into haze under a pale morning sun.
+2026-12-09 | 2 | 2026-12-09_11-24-24_twin-peaks | twin-peaks | 5.50 | Night view of brightly coloured apartment blocks in red, pink, purple and orange along a curving street, a radio tower lit on the hill behind.
+2026-12-09 | 3 | 2026-12-09_11-25-34_castro-&-dolores | castro-&-dolores | 5.50 | Dusk view down a long park lined with colourful blocks, the sun setting on the horizon under a purple sky with the first stars.
+2026-12-09 | 5 | 2026-12-09_11-27-35_photo |  | 9.41 | High view of a wide downtown intersection with a small plaza and crosswalks, a yellow corner building and pine trees, towers on the skyline.
+2026-12-09 | 7 | 2026-12-09_11-29-32_downtown-west | downtown-west | 17.75 | Low view up a downtown boulevard between tall office blocks under a hazy sun, a two-car streetcar passing on the tracks below.
+2026-12-09 | 8 | 2026-12-09_11-30-59_downtown-west | downtown-west | 19.17 | Orange sunset over downtown seen from an elevated road, a tall tower against the sun and the bay glittering to the right.
+2026-12-09 | 9 | 2026-12-09_11-31-58_photo |  | 20.58 | Rooftop view of red brick buildings glowing in a deep orange sunset, the sun dipping behind a hill with a radio tower.
+2026-12-09 | 11 | 2026-12-09_11-33-17_tutorial | tutorial | 17.75 | A narrow street of tall painted houses in pink, yellow and red with bunting strung overhead and a red pickup parked at the kerb.
+2026-12-09 | 12 | 2026-12-09_11-33-46_tutorial | tutorial | 18.00 | A sunny residential crossroads with a stop sign, crosswalks and pink and purple corner houses under big outlined clouds.
+2026-12-09 | 13 | 2026-12-09_11-38-33_downtown-west | downtown-west | 5.50 | Night street between blue glass office towers and lit pink high-rises, trees along an empty road under a starry sky.
+2026-12-09 | 15 | 2026-12-09_11-40-12_downtown-west | downtown-west | 9.00 | Close-up of two stacks of wooden pallets on a pale plaza, with planters, a streetcar and glass towers behind.
+2026-12-09 | 18 | 2026-12-09_11-45-51_photo |  | 9.00 | A red and white three-legged TV tower rising from a green hilltop, winding roads and pale houses spreading below under a blue sky.
+2026-12-09 | 19 | 2026-12-09_14-27-11_civic-center | civic-center | 13.82 | Daytime view of long yellow civic buildings with arched windows on a tree-lined street, a red car parked out front and colourful blocks behind.
+2026-12-09 | 20 | 2026-12-09_14-31-36_downtown-west | downtown-west | 21.46 | Red-orange sunset over a dense city of lit-window blocks, a pointed tower and a cylindrical high-rise standing against the sun.
+2026-12-09 | 21 | 2026-12-09_14-38-36_photo |  | 7.12 | High view along an elevated freeway through a grid of colourful blocks and green lots, downtown towers on the horizon under a large sun.
+2026-12-09 | 22 | 2026-12-09_17-11-15_civic-center | civic-center | 22.79 | Night view over a vast grid of neon-coloured city blocks lit in blue, pink and orange under a big white moon.
+2026-12-09 | 23 | 2026-12-09_17-16-46_photo |  | 7.36 | Waterfront park beside a dark high-rise, a clock tower and a suspension bridge across the bay, red lanterns lining the street.
+2026-12-09 | 27 | 2026-12-09_19-07-08_downtown-west | downtown-west | 7.51 | High view across blue, teal and purple apartment blocks toward downtown towers and an elevated road, a big cloud overhead.
+2026-12-09 | 28 | 2026-12-09_19-07-32_downtown-west | downtown-west | 7.90 | Sun over the bay with a suspension bridge on the left, palm trees and red lanterns lining a waterfront road below.
