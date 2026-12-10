@@ -1,0 +1,5 @@
+# Daily photo dump: one row per published in-game photo, rendered by {{devlog:photos}}.
+# Written by tools/photo_dump.py (pick / alt / unpick) — edit through the tool, not by hand.
+#   day | n | stem | zone | hour | alt
+#   day = dump day (22:00 the day before -> 22:00), n = the number on that day's sheet,
+#   zone/hour from the photo's sidecar (hour = in-game clock), alt written from looking at the frame.

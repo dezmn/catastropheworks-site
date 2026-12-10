@@ -34,6 +34,8 @@ Tokens (all resolved from site/data/):
     {{devlog:facts}}   the dev timeline's numbers (computed from data/devlog/timeline.txt)
     {{devlog:timeline}} the dev timeline itself: weeks -> days -> entries, CSS-only filter/order.
                        Images come from assets/devlog/ (tools/export_devlog.py); a missing one stops.
+    {{devlog:photos}}  the daily photo dump from data/devlog/photos.txt (tools/photo_dump.py);
+                       a row with alt TODO or a missing WebP stops the build.
 
 Text in data files is plain: [label](url), **bold** and `code` render; everything else is literal.
 Footguns:
@@ -538,13 +540,76 @@ def _webp_size(path: Path) -> tuple[int, int]:
     raise SystemExit(f"{path}: not a WebP")
 
 
+def devlog_photos(ctx: Ctx) -> str:
+    """The daily photo dump (data/devlog/photos.txt, written by tools/photo_dump.py): days newest
+    first, each a grid of the in-game photos the user picked from that night's sheet."""
+    path = DATA / "devlog" / "photos.txt"
+    if not path.exists():
+        return '<p class="meta">No photos yet.</p>'
+    rows = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        c = [x.strip() for x in line.split("|")]
+        r = dict(zip(["day", "n", "stem", "zone", "hour", "alt"], c + [""] * (6 - len(c))))
+        if not r["alt"] or r["alt"] == "TODO":
+            raise SystemExit(f"devlog/photos.txt:{n}: {r['stem']} has no alt text — "
+                             f"tools/photo_dump.py alt {r['day']} {r['n']} \"...\"")
+        rows.append(r)
+    if not rows:
+        return '<p class="meta">No photos yet.</p>'
+    days: dict = {}
+    for r in rows:
+        days.setdefault(r["day"], []).append(r)
+    out = []
+    for day in sorted(days, reverse=True):
+        d = _day(day)
+        figs = []
+        for r in sorted(days[day], key=lambda r: int(r["n"])):
+            small, big = (ROOT / "assets" / "devlog" / "photos" / f"{r['stem']}-{w}.webp" for w in (800, 1600))
+            for p in (small, big):
+                if not p.exists():
+                    raise SystemExit(f"devlog/photos.txt: no {p.relative_to(ROOT)} — run tools/photo_dump.py export")
+            w, h = _webp_size(small)
+            bw, _ = _webp_size(big)
+            cap = [x for x in (r["zone"].replace("-", " ").title(),
+                               _clock(r["hour"]) and f"{_clock(r['hour'])} in-game") if x]
+            ctx.figs += 1
+            figs.append(
+                f'      <figure>\n'
+                f'        <a href="assets/devlog/photos/{r["stem"]}-1600.webp">'
+                f'<img src="assets/devlog/photos/{r["stem"]}-800.webp" '
+                f'srcset="assets/devlog/photos/{r["stem"]}-800.webp {w}w, '
+                f'assets/devlog/photos/{r["stem"]}-1600.webp {bw}w" '
+                f'sizes="(max-width: 600px) 100vw, 30vw" width="{w}" height="{h}" loading="lazy" '
+                f'alt="{esc(r["alt"])}"></a>\n'
+                f'        <figcaption><b>Fig. {ctx.figs}</b>{" · " + esc(" · ".join(cap)) if cap else ""}'
+                f'</figcaption>\n'
+                f'      </figure>')
+        n = len(figs)
+        out.append(f'  <article class="dl-day" id="photos-{day}">\n'
+                   f'    <p class="dl-date"><b>{_md(d)}</b> {d:%a} · {n} {"photo" if n == 1 else "photos"}</p>\n'
+                   f'    <div class="dl-photos">\n' + "\n".join(figs) + '\n    </div>\n  </article>')
+    return '<div class="dl-dumps">\n' + "\n".join(out) + "\n</div>"
+
+
+def _clock(hour: str) -> str:
+    if not hour:
+        return ""
+    h = float(hour) % 24
+    hh, mm = int(h), int(round((h - int(h)) * 60)) % 60
+    return f"{(hh % 12) or 12}:{mm:02d} {'am' if hh < 12 else 'pm'}"
+
+
 def devlog(arg: str, ctx: Ctx) -> str:
     site_only(ctx, "{{devlog}}")
     if arg == "facts":
         return devlog_facts(ctx)
     if arg == "timeline":
         return devlog_timeline(ctx)
-    raise SystemExit(f"{ctx.page}: {{{{devlog:{arg}}}}} — expected devlog:facts or devlog:timeline")
+    if arg == "photos":
+        return devlog_photos(ctx)
+    raise SystemExit(f"{ctx.page}: {{{{devlog:{arg}}}}} — expected devlog:facts, devlog:timeline or devlog:photos")
 
 
 def expand(text: str, ctx: Ctx) -> str:
