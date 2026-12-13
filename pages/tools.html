@@ -1,100 +1,37 @@
 <!-- {"title": "Tools", "desc": "{{str:meta.tools}}", "nav": "tools"} -->
+<section class=hero id=toon-ink><div>
+<h2>01 — Tools · Godot shader pack</h2>
+<h1>Toon Ink</h1>
+<p>{{str:toon-ink.logline}}</p>
+<p>Convert a scene in one click. Add ink outlines, bands of light and screentone shadows without changing the original models.</p><div class=links><a href="https://catastropheworks.itch.io/toon-ink-demo">Try the free browser demo</a><a href="https://catastropheworks.itch.io/toon-ink-godot">Get the pack</a></div></div>
+<figure><div class=wipe><img src="assets/shots/toon-ink-off-1440.webp" alt="The Toon Ink demo scene with the pack switched off: the city block in flat stock Godot materials, no outline, the settings panel on the left with Toon Ink unticked." data-caption=""><img src="assets/shots/toon-ink-on-1440.webp" alt="The same city block with Toon Ink on: banded light, screentone in the shadows and black ink on every edge, the settings panel on the left with Toon Ink ticked." data-caption=""><i></i><input type=range aria-label="Compare stock Godot materials with Toon Ink" min=0 max=100 value=50></div><div class=bar><button value=100>← Ink off</button><button value=50>Split view</button><button value=0>Ink on →</button></div><figcaption>Fig. 01 — Same camera, same models. Drag to compare.</figcaption></figure></section>
+<div class=facts><span><b>Toon Ink</b>1.0.0 · Godot 4.4+</span><span>Source included · Commercial use</span><a href=#tick-perfect>02 Tick Perfect ↓</a><a href=#headless-godot-ci>03 Headless Godot CI ↓</a></div>
 
-<section class="page-head">
-  <div class="wrap">
-    <span class="tick" aria-hidden="true"></span>
-    <p class="label">Tools</p>
-    <h1>The Godot tools I built along the way.</h1>
-    <p class="lede">Each one came out of <a href="games.html">Catastrophe</a> and runs in it every day.
-    Every claim below names its evidence.</p>
-    <ul class="toc">
-      <li><a href="#toon-ink">Toon Ink</a></li>
-      <li><a href="#tick-perfect">Tick Perfect</a></li>
-      <li><a href="#headless-godot-ci">Headless Godot CI</a></li>
-    </ul>
-  </div>
-</section>
+<section class=unit><div class=columns><div>
+<h3>Toon Ink in Catastrophe</h3>
+<p>I use Toon Ink for the city and its characters. These four in-game shots show how the ink lines and shadows hold up as the light changes.</p><a href=games.html>Explore the city in the free beta</a></div><div>
+<details><summary>Lighting, shadows & outlines</summary>{{list:toon-ink-tools-does}}</details>
+<details><summary>Inside the pack</summary>{{list:toon-ink-tools-box}}</details>
+<details><summary>Godot versions & renderer limits</summary>{{list:toon-ink-tools-requirements}}</details>
+<details><summary>Commercial licence</summary>
+<p>{{str:toon-ink.tools-licence}}</p></details></div></div><div class="gallery set">
+<figure><button class=zoom aria-label="Enlarge: Fig. 02 — Dusk"><img src="assets/shots/ti-sf-redbrick-dusk-1600.webp" alt="Dusk over the city from a rooftop: a low sun in a sunburst on an orange sky, comic clouds, red-brick blocks and a curving road below, every edge inked black." data-caption="Fig. 02 — Dusk"></button><figcaption>Fig. 02 — Dusk</figcaption></figure>
+<figure><button class=zoom aria-label="Enlarge: Fig. 03 — Before dawn"><img src="assets/shots/ti-sf-twinpeaks-predawn-1600.webp" alt="Before dawn on a hillside: apartment blocks in purple, red, orange and pink around a curving road, the radio tower on the ridge under heavy banded clouds." data-caption="Fig. 03 — Before dawn"></button><figcaption>Fig. 03 — Before dawn</figcaption></figure>
+<figure><button class=zoom aria-label="Enlarge: Fig. 04 — Night"><img src="assets/shots/ti-sf-downtown-night-1600.webp" alt="Downtown at night: a blue office tower with a few rows of lit windows, pink and violet towers behind it, a tree-lined street below." data-caption="Fig. 04 — Night"></button><figcaption>Fig. 04 — Night</figcaption></figure>
+<figure><button class=zoom aria-label="Enlarge: Fig. 05 — Sunset"><img src="assets/shots/ti-sf-brick-sunset-1600.webp" alt="Sunset down a long street: a pale ornate corner building with a rooftop sign on the right, rows of coloured houses running to the horizon, cars along the kerb." data-caption="Fig. 05 — Sunset"></button><figcaption>Fig. 05 — Sunset</figcaption></figure></div></section>
 
-<section class="section" id="toon-ink">
-  <div class="wrap">
-    <div class="section-head"><p class="label">T-01 · Toon Ink · shader pack</p></div>
-    <div class="product">
-      <div>
-        <h2>{{str:toon-ink.name}}</h2>
-        <p class="logline">{{str:toon-ink.logline}}</p>
-        <p>{{str:toon-ink.short}}</p>
-        <p>{{str:toon-ink.tools-pitch}}</p>
-        <h3>What it does</h3>
-        {{list:toon-ink-tools-does}}
-        <h3>Included</h3>
-        {{list:toon-ink-tools-box}}
-        <h3>Requirements</h3>
-        {{list:toon-ink-tools-requirements}}
-        <h3>Licence</h3>
-        <p>{{str:toon-ink.tools-licence}}</p>
-        <h3>Get it</h3>
-        {{links:toon-ink}}
-      </div>
-      <aside>
-        {{facts:toon-ink}}
-        {{fig:ti-sf-redbrick-dusk}}
-        {{fig:ti-sf-twinpeaks-predawn}}
-        {{fig:ti-sf-downtown-night}}
-        {{fig:ti-sf-brick-sunset}}
-      </aside>
-    </div>
+<section class=unit id=tick-perfect>
+<h2>02 — Replay &amp; CI · In development</h2><div class=columns><div>
+<h3>Tick Perfect</h3>
+<p>Save the last six seconds of gameplay with one key. Lite records the inputs. Pro plays them back and tells you the first tick where the replay drifted.</p><small>Godot 4.4+ · No release yet</small></div><div><small>Replay checks · Pro</small>{{pre:ticks}}
+<details><summary>Lite, Pro & planned co-op</summary>{{list:tick-perfect-tiers}}</details>
+<details><summary>Auditing & recording</summary>{{list:tick-perfect-does}}</details>
+<details><summary>Fixed ticks & CI requirements</summary>{{list:tick-perfect-requirements}}</details></div></div></section>
 
-    <div class="pair">
-      {{fig:toon-ink-off}}
-      {{fig:toon-ink-on}}
-    </div>
-    <p class="meta" style="margin-top:.75rem">The demo scene, same camera and the same models, with
-    the look toggled off and on. No paint-over: the right-hand frame is what the shader does to stock
-    Godot materials.</p>
-  </div>
-</section>
-
-<section class="section" id="tick-perfect">
-  <div class="wrap">
-    <div class="section-head"><p class="label">T-02 · Tick Perfect · replay + CI</p></div>
-    <div class="product">
-      <div>
-        <h2>{{str:tick-perfect.name}}</h2>
-        <p class="logline">{{str:tick-perfect.logline}}</p>
-        <p>{{str:tick-perfect.pitch}}</p>
-        <p>{{str:tick-perfect.short}}</p>
-        <h3>What it does</h3>
-        {{list:tick-perfect-does}}
-        <h3>Lite, Pro and Co-op</h3>
-        {{list:tick-perfect-tiers}}
-        <h3>Requirements</h3>
-        {{list:tick-perfect-requirements}}
-        {{pre:ticks}}
-      </div>
-      <aside>
-        {{facts:tick-perfect}}
-        <p class="draft">licence (MIT both tiers, or MIT Lite + per-seat Pro) is undecided, so no
-        licence or price line is printed here yet.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="headless-godot-ci">
-  <div class="wrap">
-    <div class="section-head"><p class="label">T-03 · Headless Godot CI &amp; Export · build pipeline</p></div>
-    <div class="product">
-      <div>
-        <h2>{{str:headless-ci.name}}</h2>
-        <p class="logline">{{str:headless-ci.logline}}</p>
-        {{pre:ci-pipeline}}
-        <p>{{str:headless-ci.short}}</p>
-        <h3>The problems it solves</h3>
-        {{list:ci-problems}}
-      </div>
-      <aside>
-        {{facts:headless-ci}}
-      </aside>
-    </div>
-  </div>
-</section>
+<section class=unit id=headless-godot-ci>
+<h2>03 — Build pipeline · Coming soon</h2><div class=columns><div>
+<h3>Headless Godot CI &amp; Export</h3>
+<p>From a clean checkout to shippable builds on a machine with no display.</p>
+<p>Three Bash scripts run the same checks on a Linux laptop and on GitHub Actions.</p><small>Godot 4.2+ · Bash · zip</small></div><div>{{pre:ci-pipeline}}
+<details><summary>What the pipeline catches</summary>{{list:ci-problems}}</details>
+<details><summary>Requirements & example project</summary>{{facts:headless-ci}}</details></div></div></section>

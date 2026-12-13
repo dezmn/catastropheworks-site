@@ -1,30 +1,11 @@
-<!-- {"title": "Devlog", "desc": "{{str:meta.devlog}}", "nav": "projects"} -->
+<!-- {"title": "Devlog", "desc": "{{str:meta.devlog}}", "nav": "devlog"} -->
+<section class="hero set"><div>
+<h2>01 — Devlog · Photo diary</h2>
+<h1>Catastrophe,<br>day by day.</h1>
+<p>Work-in-progress photos from San Francisco, plus the features, fixes and design decisions behind the game.</p><div class=links><a href=#photos>Browse photos</a><a href=#timeline>Search the timeline</a></div></div>{{devlog:photos}}
 
-<section class="page-head">
-  <div class="wrap">
-    <span class="tick" aria-hidden="true"></span>
-    <p class="label"><a href="projects.html" style="text-decoration:none">Other projects</a> · Devlog</p>
-    <h1>{{str:devlog.line}}</h1>
-    <div class="intro-grid" style="align-items:start">
-      <div>
-        <p class="lede">{{str:devlog.lede}}</p>
-        <p class="meta">{{str:devlog.how}}</p>
-      </div>
-      <aside>{{devlog:facts}}</aside>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="photos" style="padding-top:clamp(2rem,4vw,3rem)">
-  <div class="wrap">
-    <div class="section-head"><p class="label">01 — Daily photo dump</p></div>
-    {{devlog:photos}}
-  </div>
-</section>
-
-<section class="section" id="timeline" style="padding-top:clamp(2rem,4vw,3rem)">
-  <div class="wrap">
-    <div class="section-head"><p class="label">02 — Dev timeline</p></div>
-    {{devlog:timeline}}
-  </div>
+<section id=timeline class=unit>
+<h2>02 — Development timeline</h2>
+<p>{{str:devlog.how}}</p>
+{{devlog:timeline}}
 </section>
