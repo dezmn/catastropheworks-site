@@ -12,7 +12,12 @@ studio.thanks = Please direct all questions and comments to [hello@catastrophewo
 
 game.name = Catastrophe
 game.title = Catastrophe: SF Beta
-game.tagline = A comic-book rat invasion on a skateable San Francisco. SF Beta: free roam + parkour.
+game.tagline = Skate downhill, grind rails and wall-run across San Francisco in the free SF Beta.
+game.roam = Start on Twin Peaks at dawn. Skate downhill, grind rails and wall-run across San Francisco.
+game.photo = Change the weather, stop for a photo or watch the city lights come on. Try the same street in fog and at sunset.
+game.future = In the full game, the floor is lava. Well, it’s actually rats. Don’t slip.
+game.system = Windows or Linux (64-bit x86), OpenGL 3.3 and about 2 GB of disk space. 6 GB of RAM recommended. Play with a keyboard and mouse or a gamepad.
+game.testing = The Windows build is unsigned. It passed smoke tests under Wine and on a CI runner, but hasn’t been playtested on a Windows PC with a physical GPU. No cloud saves, accounts or telemetry.
 game.line = Too many rats to go around. Gotta go through
 game.logline = You can't be bargained with. You can't be reasoned with. And you absolutely will not stop... ever, until every rat is dead!
 game.twist = The floor is Lava! Well, it's actually rats so don't slip.
