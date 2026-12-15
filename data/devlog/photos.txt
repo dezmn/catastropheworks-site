@@ -1,7 +1,7 @@
 # Daily photo dump: one row per published in-game photo, rendered by {{devlog:photos}}.
 # Written by tools/photo_dump.py (pick / alt / unpick) — edit through the tool, not by hand.
 #   day | n | stem | zone | hour | alt
-#   day = dump day (22:00 the day before -> 22:00), n = the number on that day's sheet,
+#   day = dump day (calendar day, 04:00 -> 04:00), n = the number on that day's sheet,
 #   zone/hour from the photo's sidecar (hour = in-game clock), alt written from looking at the frame.
 2026-12-09 | 1 | 2026-12-09_11-22-57_twin-peaks | twin-peaks | 9.00 | High view over a hillside of pastel row houses in pink, lilac, yellow and orange, the city fading into haze under a pale morning sun.
 2026-12-09 | 2 | 2026-12-09_11-24-24_twin-peaks | twin-peaks | 5.50 | Night view of brightly coloured apartment blocks in red, pink, purple and orange along a curving street, a radio tower lit on the hill behind.
@@ -29,3 +29,7 @@
 2026-12-10 | 6 | 2026-12-10_11-59-49_photo |  | 8.37 | A wide pale plaza with curving dark paths, brick planters, benches and red crates, ringed by trees, with towers and a suspension bridge in the distance.
 2026-12-10 | 7 | 2026-12-10_12-03-38_photo |  | 14.70 | A grassy park with a swing set and benches beside a tall yellow building with arched windows, with colourful row houses and parked cars across the street.
 2026-12-10 | 8 | 2026-12-10_12-06-26_photo |  | 19.05 | Low view down an empty six-lane road toward a big setting sun, with orange-leaved trees along both sides and purple buildings on the left.
+2026-12-14 | 3 | 2026-12-14_11-34-19_downtown-west | downtown-west | 4.45 | Night skyline over downtown from a rooftop, pink clouds and the Bay Bridge behind a dark waterfront.
+2026-12-14 | 4 | 2026-12-14_11-42-00_photo |  | 18.78 | Row houses in orange, red and yellow under a low sun across a wide boulevard with cars and street trees.
+2026-12-14 | 5 | 2026-12-14_11-43-44_tutorial | tutorial | 21.67 | Dense red brick rooftops under a large pale moon in a pink evening sky, a straight street running through them.
+2026-12-14 | 6 | 2026-12-14_11-47-35_castro-&-dolores | castro-&-dolores | 4.71 | Deep blue night over brick rooftops, a billboard on a corner roof and an empty street running to a pink horizon.
