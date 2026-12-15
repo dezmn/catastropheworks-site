@@ -10,14 +10,21 @@ ONE job: move the photos the user picked from tonight's sheet onto the devlog pa
     python3 tools/photo_dump.py alt DAY 3 "text"     # alt text for #3, written from LOOKING at the frame
     python3 tools/photo_dump.py status [DAY]         # what is staged, what still needs alt text
     python3 tools/photo_dump.py publish DAY          # export WebPs, build.py, commit, push main (= deploy)
-    python3 tools/photo_dump.py nightly              # cron entry: sheet for today, or nothing if no photos
+    python3 tools/photo_dump.py morning              # cron entry (07:30): sheet for YESTERDAY, or nothing
+    python3 tools/photo_dump.py devshot SRC "note"   # keep a coding-session screenshot for the sheet
+    python3 tools/photo_dump.py draft DAY 1 2026-12-13:3 --id ID --alt "..." --alt "..." [--text T] [--at "YYYY-MM-DD HH:MM"]
+                                                     # Bluesky draft from the picked numbers (-> studio_post.py)
 
-The loop (agreed with the user 2026-12-10): a cron job runs `nightly` at 22:00 PT and delivers the
-sheet to the Hermes inbox. The user replies with numbers; that reply IS the OK to publish them. The
-agent then runs pick -> alt (per photo, after opening the full frame) -> publish.
+The loop (revised by the user 2026-12-15, because they are never awake at 22:00): a cron job runs
+`morning` at 07:30 PT and delivers YESTERDAY's sheet to the Hermes inbox: in-game F12 photos AND
+devshots (coding-session screenshots kept with `devshot`), numbered, with the day tagged DEV or SCENIC
+and a drafted caption. The user's reply with numbers is the OK for those images AND that caption.
+The agent then, per reply: `pick` (site, photos only) -> look at each full frame -> `alt` ->
+`publish`, and for Bluesky `draft` (alt per picked frame) -> studio_post.py `show` -> `approve` (the
+reply is the approval) -> the 15-min cron posts it at the slot (08:30 PT, or +15 min if later).
 
-A "dump day" runs from 22:00 the day before to 22:00 on DAY (CUTOFF_HOUR), so a photo taken after the
-nightly sheet rolls into the next night's dump instead of being skipped.
+A "dump day" is a calendar day; photos before 04:00 count to the previous day (night owl rule), so
+the morning sheet never splits a late session.
 
 Footguns:
 - Numbers are stable per day: data/devlog/photo-index/<DAY>.json records number -> photo stem the
@@ -49,7 +56,11 @@ INDEX = DATA / "photo-index"
 WEBP = ROOT / "assets" / "devlog" / "photos"
 SHEETS = ROOT.parent / "previews" / "photo-dump"
 FONT = ROOT / "assets" / "fonts" / "SpaceMono-Bold.ttf"
-CUTOFF_HOUR = 22
+NIGHT_END = 4            # photos before 04:00 belong to the previous day
+DEVSHOTS = Path(os.environ.get("CATASTROPHE_DEVSHOTS", Path.home() / "Documents/Catastrophe/devshots"))
+REPOS = [Path.home() / "Documents/GodotProjects/GodotParkourStarter", ROOT]
+SLOT = (8, 30)           # default Bluesky slot, PT: Europe evening (17:30 Paris) + US morning
+TAGS = "#godot #gamedev"
 WIDTHS = (1600, 800)
 OWNED = ("data/devlog/photos.txt", "data/devlog/photos/", "data/devlog/photo-index/",
          "assets/devlog/photos/", "public/")
@@ -58,7 +69,7 @@ HEADER = """\
 # Daily photo dump: one row per published in-game photo, rendered by {{devlog:photos}}.
 # Written by tools/photo_dump.py (pick / alt / unpick) — edit through the tool, not by hand.
 #   day | n | stem | zone | hour | alt
-#   day = dump day (22:00 the day before -> 22:00), n = the number on that day's sheet,
+#   day = dump day (calendar day, 04:00 -> 04:00), n = the number on that day's sheet,
 #   zone/hour from the photo's sidecar (hour = in-game clock), alt written from looking at the frame.
 """
 COLS = ["day", "n", "stem", "zone", "hour", "alt"]
@@ -70,21 +81,60 @@ def dump_day(stem: str) -> str | None:
     if not m:
         return None
     d = dt.date.fromisoformat(m.group(1))
-    return (d + dt.timedelta(days=1) if int(m.group(2)) >= CUTOFF_HOUR else d).isoformat()
+    return (d - dt.timedelta(days=1) if int(m.group(2)) < NIGHT_END else d).isoformat()
 
 
 def photos_for(day: str) -> list[str]:
-    return sorted(p.stem for p in PHOTOS.glob("*.png") if dump_day(p.stem) == day)
+    """In-game photos (plain stems) then devshots ('dev:<stem>'), each sorted by time."""
+    ph = sorted(p.stem for p in PHOTOS.glob("*.png") if dump_day(p.stem) == day)
+    dv = sorted("dev:" + p.stem for p in DEVSHOTS.glob("*.png") if dump_day(p.stem) == day)
+    return ph + dv
+
+
+def is_dev(stem: str) -> bool:
+    return stem.startswith("dev:")
+
+
+def img_path(stem: str) -> Path:
+    return DEVSHOTS / f"{stem[4:]}.png" if is_dev(stem) else PHOTOS / f"{stem}.png"
+
+
+def dev_note(stem: str) -> str:
+    p = DEVSHOTS / f"{stem[4:]}.txt"
+    return p.read_text(encoding="utf-8").strip() if p.exists() else ""
+
+
+def commits_on(day: str) -> int:
+    d0 = dt.date.fromisoformat(day)
+    since, until = f"{day} {NIGHT_END:02d}:00", f"{d0 + dt.timedelta(days=1)} {NIGHT_END:02d}:00"
+    n = 0
+    for repo in REPOS:
+        out = subprocess.run(["git", "log", "--since", since, "--until", until, "--oneline"],
+                             cwd=repo, capture_output=True, text=True).stdout
+        n += len(out.splitlines())
+    return n
+
+
+def day_kind(day: str) -> tuple[str, str]:
+    c = commits_on(day)
+    dev = sum(is_dev(s) for s in photos_for(day))
+    return ("DEV" if c >= 3 or dev else "SCENIC"), f"{c} commits, {dev} devshot(s)"
 
 
 def sidecar(stem: str) -> dict:
     p = PHOTOS / f"{stem}.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+    return json.loads(p.read_text()) if p.exists() and not is_dev(stem) else {}
 
 
 def zone_of(stem: str) -> str:
+    if is_dev(stem):
+        return ""
     z = STAMP.match(stem).group(5)
     return "" if z == "photo" else z
+
+
+def stamp_of(stem: str):
+    return STAMP.match(stem[4:] if is_dev(stem) else stem)
 
 
 def clock(hour) -> str:
@@ -148,7 +198,7 @@ def cmd_sheet(day: str, quiet_if_empty=False) -> int:
     for i, (n, stem) in enumerate(sorted(idx.items())):
         x = pad + (i % cols) * (tw + pad)
         y = 64 + (i // cols) * (th + band + pad)
-        src = PHOTOS / f"{stem}.png"
+        src = img_path(stem)
         if src.exists():
             im = Image.open(src).convert("RGB")
             im.thumbnail((tw, th))
@@ -159,18 +209,28 @@ def cmd_sheet(day: str, quiet_if_empty=False) -> int:
         d.text((x + 10, y + 4), f"{n}", fill=(236, 230, 216), font=big)
         sc = sidecar(stem)
         zone = zone_of(stem).replace("-", " ") or "-"
-        label = f"{STAMP.match(stem).group(2)}:{STAMP.match(stem).group(3)}  {zone}  {clock(sc.get('hour'))}"
+        m = stamp_of(stem)
+        label = (f"{m.group(2)}:{m.group(3)}  DEV  {m.group(5).replace('-', ' ')}" if is_dev(stem)
+                 else f"{m.group(2)}:{m.group(3)}  {zone}  {clock(sc.get('hour'))}")
         if n in published:
             label += "  [posted]"
         d.text((x, y + th + 10), label, fill=(22, 24, 31), font=small)
-        lines.append(f"{n:>3}  {stem}  zone={zone}  in-game={clock(sc.get('hour')) or '-'}"
-                     f"{'  [posted]' if n in published else ''}")
+        lines.append(f"{n:>3}  {stem}  " + (f"note: {dev_note(stem) or '(none)'}" if is_dev(stem) else
+                     f"zone={zone}  in-game={clock(sc.get('hour')) or '-'}")
+                     + ("  [posted]" if n in published else ""))
     SHEETS.mkdir(parents=True, exist_ok=True)
     out = SHEETS / f"{day}-sheet.jpg"
     sheet.save(out, "JPEG", quality=85)
-    print(f"Photo dump for {day}: {len(idx)} photo(s). Reply with the numbers to post "
-          f"(e.g. `photo dump {day}: 1 3 5`), or `none`.")
+    kind, why = day_kind(day)
+    print(f"{day} is a {kind} day ({why}); {len(idx)} frame(s). Reply with the numbers to post "
+          f"(e.g. `{day}: 1 3 5`), or `none`. A reply approves those images AND the caption below; "
+          f"Bluesky posts at {SLOT[0]}:{SLOT[1]:02d} PT, up to 4 images per post.")
     print("\n".join(lines))
+    print("Caption if you pick all photos / all devshots (the picked subset is rebuilt from your numbers):")
+    for label, nums in (("photos", [n for n, s in idx.items() if not is_dev(s)]),
+                        ("devshots", [n for n, s in idx.items() if is_dev(s)])):
+        if nums:
+            print(f"  [{label}] " + caption(day, [idx[n] for n in nums]).replace("\n", " / "))
     print(f"MEDIA:{out}")
     return 0
 
@@ -186,6 +246,9 @@ def cmd_pick(day: str, nums: list[int]) -> int:
     (MASTERS / day).mkdir(parents=True, exist_ok=True)
     for n in nums:
         stem = idx[n]
+        if is_dev(stem):
+            print(f"#{n} is a devshot: Bluesky only, not staged for the site")
+            continue
         if (day, n) in have:
             print(f"#{n} already staged")
             continue
@@ -266,6 +329,95 @@ def export() -> int:
     return 0
 
 
+# ---- devshots + Bluesky drafts ------------------------------------------------------------------
+def cmd_devshot(src: str, note: str) -> int:
+    """Keep ONE coding-session screenshot for tomorrow's sheet. The note is the caption sentence."""
+    from PIL import Image
+    note = " ".join(note.split())
+    if len(note) < 15 or len(note) > 200:
+        raise SystemExit("note: one plain sentence (15-200 chars) saying what the frame shows or what got done")
+    if re.search(r"\b(we|our|ours)\b|!", note, re.I):
+        raise SystemExit("note: no 'we/our' and no '!' (studio voice, brand-kit §2)")
+    sp = Path(src).expanduser()
+    if not sp.exists():
+        raise SystemExit(f"{sp} does not exist")
+    now = dt.datetime.now()
+    slug = re.sub(r"[^a-z0-9]+", "-", note.lower())[:30].strip("-")
+    DEVSHOTS.mkdir(parents=True, exist_ok=True)
+    stem = f"{now:%Y-%m-%d_%H-%M-%S}_{slug}"
+    Image.open(sp).convert("RGB").save(DEVSHOTS / f"{stem}.png")
+    (DEVSHOTS / f"{stem}.txt").write_text(note + "\n", encoding="utf-8")
+    print(f"kept {DEVSHOTS / (stem + '.png')}\n  note: {note}\n  (look at the frame: no keys, mail, tokens, private paths)")
+    return 0
+
+
+def caption(day: str, stems: list[str]) -> str:
+    """Mechanical caption for a pick: devshot notes, or place + in-game time. No links, no hype."""
+    notes = [dev_note(s) for s in stems if is_dev(s) and dev_note(s)]
+    photos = [s for s in stems if not is_dev(s)]
+    parts = []
+    if notes:
+        parts.append(" ".join(dict.fromkeys(n.rstrip(".") + "." for n in notes)))
+    if photos:
+        zones = list(dict.fromkeys(zone_of(s).replace("-", " ").title() for s in photos if zone_of(s) not in ("", "tutorial")))
+        c = clock(sidecar(photos[0]).get("hour")) if len(photos) == 1 else ""
+        line = ", ".join(zones) if zones else "San Francisco"
+        parts.append(line + (f", {c} in-game." if c else "."))
+    tags = TAGS + (" #ScreenshotSaturday" if dt.date.fromisoformat(day).weekday() == 5 and photos else "")
+    return " ".join(parts) + "\n\n" + tags
+
+
+def export_jpeg(stem: str, out: Path) -> None:
+    from PIL import Image
+    im = Image.open(img_path(stem)).convert("RGB")
+    if im.width > 1920:
+        im = im.resize((1920, round(im.height * 1920 / im.width)), Image.LANCZOS)
+    for q in (88, 80, 72, 64):
+        im.save(out, "JPEG", quality=q)
+        if out.stat().st_size <= 950_000:
+            return
+    raise SystemExit(f"{out} stays over the 1 MB Bluesky cap")
+
+
+def slot(now: dt.datetime | None = None) -> str:
+    """Today's slot if it is still ahead (else now+15 min before noon), otherwise tomorrow's slot."""
+    now = now or dt.datetime.now()
+    today = now.replace(hour=SLOT[0], minute=SLOT[1], second=0, microsecond=0)
+    if now < today - dt.timedelta(minutes=15):
+        at = today
+    elif now.hour < 12:
+        at = (now + dt.timedelta(minutes=20)).replace(second=0, microsecond=0)
+    else:
+        at = today + dt.timedelta(days=1)
+    return f"{at:%Y-%m-%d %H:%M}"
+
+
+def cmd_draft(day: str, refs: list[str], alts: list[str], text: str | None, at: str | None, pid: str | None = None) -> int:
+    """refs are numbers on DAY, or DAY:n to borrow a frame from another day's sheet."""
+    picks = []
+    for r in refs:
+        d, _, n = r.rpartition(":")
+        d = d or day
+        idx = index_for(d)
+        if int(n) not in idx:
+            raise SystemExit(f"{d} has no number {n}")
+        picks.append((d, int(n), idx[int(n)]))
+    if not 1 <= len(picks) <= 4:
+        raise SystemExit("a Bluesky post holds 1-4 images: split the picks into two drafts")
+    if len(alts) != len(picks) or any(len(a.split()) < 4 for a in alts):
+        raise SystemExit("one --alt per picked frame, in order, each written from looking at the full frame")
+    stems = [st for _, _, st in picks]
+    media = ROOT.parent / "posts" / "media"
+    media.mkdir(parents=True, exist_ok=True)
+    cmd = [sys.executable, str(Path.home() / ".hermes/scripts/studio_post.py"), "new",
+           "--id", pid or f"photos-{day}", "--text", text or caption(day, stems), "--at", at or slot()]
+    for (d, n, stem), alt in zip(picks, alts):
+        out = media / f"{d}-{n}.jpg"
+        export_jpeg(stem, out)
+        cmd += ["--image", str(out), "--alt", alt]
+    return subprocess.run(cmd).returncode
+
+
 def git(*args, check=True) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, check=check, capture_output=True, text=True).stdout
 
@@ -306,9 +458,17 @@ def main(argv: list[str]) -> int:
         return 2
     cmd, rest = argv[0], argv[1:]
     today = dt.date.today()
-    if cmd == "nightly":
-        # the cron fires AT the cutoff, so "now" already belongs to tomorrow's dump: use the date
-        return cmd_sheet(today.isoformat(), quiet_if_empty=True)
+    if cmd == "morning":
+        return cmd_sheet((today - dt.timedelta(days=1)).isoformat(), quiet_if_empty=True)
+    if cmd == "devshot":
+        return cmd_devshot(rest[0], " ".join(rest[1:]))
+    if cmd == "draft":
+        import argparse
+        ap = argparse.ArgumentParser(prog="photo_dump.py draft")
+        ap.add_argument("day"); ap.add_argument("nums", nargs="+"); ap.add_argument("--id")
+        ap.add_argument("--alt", action="append", default=[]); ap.add_argument("--text"); ap.add_argument("--at")
+        a = ap.parse_args(rest)
+        return cmd_draft(a.day, a.nums, a.alt, a.text, a.at, a.id)
     day = rest[0] if rest and re.fullmatch(r"\d{4}-\d\d-\d\d", rest[0]) else None
     args = rest[1:] if day else rest
     if cmd == "sheet":
