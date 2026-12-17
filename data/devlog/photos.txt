@@ -33,3 +33,6 @@
 2026-12-14 | 4 | 2026-12-14_11-42-00_photo |  | 18.78 | Row houses in orange, red and yellow under a low sun across a wide boulevard with cars and street trees.
 2026-12-14 | 5 | 2026-12-14_11-43-44_tutorial | tutorial | 21.67 | Dense red brick rooftops under a large pale moon in a pink evening sky, a straight street running through them.
 2026-12-14 | 6 | 2026-12-14_11-47-35_castro-&-dolores | castro-&-dolores | 4.71 | Deep blue night over brick rooftops, a billboard on a corner roof and an empty street running to a pink horizon.
+2026-12-16 | 7 | 2026-12-16_10-09-08_downtown-east | downtown-east | 14.00 | A tall dark high-rise tower rising above a dense skyline of pastel and blue office blocks, with the bay and hills on the horizon under a hazy peach sky.
+2026-12-16 | 10 | 2026-12-16_16-07-34_twin-peaks | twin-peaks | 9.69 | Rows of yellow, pink and purple houses with dark roofs step down a hill above the city under a pale sky with a large round sun.
+2026-12-16 | 14 | 2026-12-16_19-32-03_photo |  | 10.21 | A wide view over a neighborhood of pink, yellow, blue and purple apartment blocks around a green park with trees and curving roads under a light blue sky.
