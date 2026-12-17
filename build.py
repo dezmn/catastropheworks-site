@@ -537,7 +537,7 @@ def devlog_photos(ctx: Ctx) -> str:
         if first:
             out.append(figs.pop(0) + '</section>')
             out.append(f'<div class="facts" id="photos"><span><b>Photo diary</b>{d:%B %Y}</span>'
-                       '<span>Times shown in-game</span><a href="games.html">Play the SF Beta</a></div><section class="unit">')
+                       '<span>Times shown in-game</span><a href="games.html">Try the movement sandbox</a></div><section class="unit">')
         if not figs:
             out.append(f'<span id="photos-{day}"></span>')
             continue

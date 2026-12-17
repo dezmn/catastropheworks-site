@@ -59,7 +59,7 @@ headless-ci.licence = Commercial use: yes. Source included: yes.
 headless-ci.short = Three bash scripts around the Godot binary: import, export every preset, verify the artifacts, smoke-test the build, zip. The same scripts run on a laptop and on GitHub Actions.
 
 meta.index = One-person studio in California's Central Valley making a 3d action platformer and releasing the Godot tools built for it. Games and Godot tools, built by hand and tested in-engine.
-meta.games = Catastrophe — a 3d action platformer on a scale model of San Francisco. SF Beta 0.2.1: skate, wall-run and parkour across the real landmarks, with in-game photo mode, day cycle and weather.
+meta.games = Catastrophe — a 3d action platformer on a scale model of San Francisco. Movement Sandbox 0.2.1: skate, wall-run and parkour across the real landmarks, with in-game photo mode, day cycle and weather.
 meta.tools = Godot 4 tools from Catastrophe Works: Toon Ink (toon shading and ink outlines), Tick Perfect (deterministic replay and CI), Headless Godot CI & Export.
 meta.devlog = Catastrophe's devlog: a day-by-day dev timeline of features, fixes and design calls, with the work-in-progress frames.
 meta.press = Press kit for Catastrophe Works: logos, stills, usage terms and contact.
