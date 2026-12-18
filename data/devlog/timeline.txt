@@ -281,3 +281,15 @@
 2026-12-07 | design | Design | design-2026-12-07-4 | The hero is a cyborg cat | The main character becomes a cyborg cat.
 2026-12-06 | task | UI | pause_camera | Photo-mode pause | Pausing freezes the world exactly as lit, with a small corner menu: drag to orbit the camera, or step forward one frame at a time.
 2026-12-08 | design | Design | design-2026-12-08-0 | Flying the pause camera | Hold right-click and use WASD to fly the paused camera, like the Godot editor's viewport.
+2026-12-09 | commit | Camera | S1 | Free camera in photo mode | You can pause halfway through a jump and fly around to the other side of the street to take the picture. Hold right click and use WASD, just like in the Godot editor.
+2026-12-10 | commit | Performance | S2 | That hitch the first time you hit a building | The first time you damaged a building, the game had to get all the pieces ready to break apart. I moved that work to the loading screen. First hits now take 1.5 to 2.5 ms on my test machine.
+2026-12-11 | commit | UI | S3 | Camera settings in the pause menu | It's a lot easier to tell if the camera sensitivity feels right when you can try it out on the spot. The pause menu now has the same settings as the title screen.
+2026-12-11 | commit | Game | S4 | Save slots | You can start another run without saving over the first one.
+2026-12-13 | design | Movement | S5 | Where the ramp ends | I want to be able to skate up a quarter pipe and keep going up the wall. A full loop would need its own section of track.
+2026-12-15 | commit | City | S6 | 555 California Street and St. Mary’s Cathedral | Two more landmarks in San Francisco. You can pick out St. Mary’s by the way the roof folds up in the middle. 555 California is the big dark tower downtown.
+2026-12-15 | commit | Movement | S7 | Skate wheels | Jump off a roof and the wheels keep spinning at the speed you took off at and gradually slow down in the air.
+2026-12-15 | commit | City | S8 | Building corners and ground floors | You spend a lot of time looking at the first couple floors of a building when you’re skating down the street. I went back through all six building styles and redid the bases and corners.
+2026-12-15 | commit | Sky | S9 | Drawing the clouds | I flattened out the bottoms of the clouds and drew the tops in big round shapes. You can see the outline a lot better above the rooftops.
+2026-12-15 | commit | Movement | S10 | Bouncing off rats | In the development build you can land on a rat and bounce right back up. With enough rats in the street you can use them as stepping stones.
+2026-12-15 | commit | Release | S11 | SF Beta 0.3.0 | The new free roam build is up on itch.io for Windows and Linux.
+2026-12-15 | design | City | S12 | Window washing platforms | The window washing platforms make good grapple points, except on the taller buildings where you can’t always reach the roof. I’m planning to hang some of them partway down the building so you can swing up from street level.
